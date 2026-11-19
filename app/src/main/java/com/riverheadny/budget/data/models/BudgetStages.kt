@@ -98,3 +98,28 @@ data class BudgetLineRecord(
             else -> "Other"
         }
 }
+
+
+/** Helpers that match the iOS BudgetStages enum: the newest adopted year and the one before it. */
+class BudgetStagesIndex(private val file: BudgetStagesFile) {
+    fun doc(year: Int, stage: String): BudgetStageDoc? = file.years[year.toString()]?.get(stage)
+
+    val adoptedYears: List<Int>
+        get() = file.years.filterValues { it["adopted"] != null }.keys.mapNotNull { it.toIntOrNull() }.sorted()
+
+    val currentYear: Int? get() = adoptedYears.lastOrNull()
+    val current: BudgetStageDoc? get() = currentYear?.let { doc(it, "adopted") }
+    val priorYear: Int? get() = adoptedYears.dropLast(1).lastOrNull()
+    val prior: BudgetStageDoc? get() = priorYear?.let { doc(it, "adopted") }
+
+    companion object {
+        /** Percent change from `before` to `now`, as the iOS BudgetStages.pct helper computes it. */
+        fun pct(now: Double, before: Double): Double = if (before == 0.0) 0.0 else (now - before) / before * 100
+
+        /** The adoption record in words, kept in step with web/lib/budget-adoption.ts. */
+        fun adoptionNote(year: Int): String? = when (year) {
+            2027 -> "adopted November 17, 2026 (Resolution 2026-995, 5–0)"
+            else -> null
+        }
+    }
+}
