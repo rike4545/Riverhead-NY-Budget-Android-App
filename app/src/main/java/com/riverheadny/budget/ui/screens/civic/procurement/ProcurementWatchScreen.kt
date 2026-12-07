@@ -53,10 +53,14 @@ fun ProcurementWatchScreen() {
             )
             FactRow("Public hearing", "Held July 22, 2025 on the proposed land sale and project terms.")
             FactRow("Land price", "$2.625 million for the Town-owned parcel.")
-            FactRow("Original hotel concept", "76 rooms plus 12 condo units, per early public materials.")
-            FactRow("Later hotel concept", "Grew to roughly 94 rooms as plans evolved — a materially different project than first presented.")
+            FactRow("Original hotel concept", "April 2022: four storeys and 84 rooms as RiverheadLOCAL reported it (76 in the Master Developer Agreement's account), with 3,600 sq ft of museum space and a rooftop bar and pool. The 2025 agreement described 76 rooms plus 12 condo units.")
+            FactRow("Approved hotel", "Five storeys, 94 rooms, no condos, museum or rooftop, approved unanimously by the Town Board on August 4, 2026 (resolution 2026-746).")
             FactRow("Parking", "Public parking capacity for the downtown area is a recurring concern raised at hearings.")
-            FactRow("PILOT status", "A PILOT (payment in lieu of taxes) has been discussed as part of the project's financing, subject to IDA review.")
+            FactRow("PILOT status", "The developer's application to the Riverhead IDA asks for a 20-year PILOT (payment in lieu of taxes), against the agency's 10-year standard. The IDA accepted it for review on August 3, 2026 (resolution #18-26) and held hearings on September 28, October 5 and December 7, 2026. Nothing had been approved as of that hearing.")
+            FactRow("Other IDA exemptions", "Sales tax $1,361,116.47 and mortgage recording tax $147,028.00, in the applicant's own figures.")
+            FactRow("Jobs in the application", "64 new and 9 retained, a $2,462,720 payroll at an average of $38,480; 50 of the 64 are projected for retail tenants not yet identified.")
+            FactRow("Still missing", "The year-by-year PILOT schedule (Exhibit A of the application is blank) and the economic impact analysis, which the agency lists as in process.")
+            FactRow("Public space in the building", "None beyond the lobby. Nothing in the agreement or the site plan approval requires indoor space open to the public; the public amenities are in the Town's square.")
             FactRow("Process structure", "Negotiated directly with one developer rather than run through a competitive RFP.")
             FactRow("Appraisal disclosure", "The basis for the $2.625M figure — and whether it reflects an independent appraisal — has not been fully, plainly disclosed to residents in one place.")
             FactRow("Contract evolution", "Deal terms (unit count, room count, use mix) shifted after the initial public hearing, without an equivalent second round of public notice on the new terms.")
@@ -107,7 +111,7 @@ fun ProcurementWatchScreen() {
                 "What changed between the 76-room/12-condo concept and the ~94-room concept, and when did the Board learn of the change?",
                 "Was a second public hearing held (or planned) to address the revised project terms?",
                 "What is the projected PILOT revenue reduction compared to full property tax over the PILOT term?",
-                "Has the IDA completed its own independent review of the PILOT terms?",
+                "Has the IDA finalized its independent impact study, and will the PILOT schedule be posted before the board votes?",
                 "What parking solution, if any, has been formally adopted to address hearing concerns?",
                 "Were any other developers contacted about this parcel before or during negotiations?",
                 "What affordable-housing or community-benefit commitments, if any, are legally binding in the final agreement?",
@@ -115,7 +119,7 @@ fun ProcurementWatchScreen() {
                 "Is the $2.625M price consistent with recent comparable downtown parcel sales?",
                 "What happens to the parking and traffic study if the hotel's final room count changes again?",
                 "Will the Town publish the final negotiated agreement in full before the closing vote?",
-                "What is the term length of the proposed PILOT, and does it include escalation clauses?",
+                "The application asks for a 20-year PILOT against a 10-year standard: what justifies the longer term, and what would it cost each taxing jurisdiction year by year?",
                 "Who on the Town Board or in Town government had direct negotiating contact with the developer, and when?",
                 "Was a market study done on hotel room demand in downtown Riverhead before this project was approved?",
                 "How does this project's public parking obligation compare to what's required of private downtown developments of similar size?",
