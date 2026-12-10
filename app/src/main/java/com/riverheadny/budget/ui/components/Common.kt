@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -78,7 +80,7 @@ fun HeroCard(eyebrow: String, title: String, body: String) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(eyebrow, color = Color.White.copy(alpha = 0.84f), style = MaterialTheme.typography.labelLarge)
-            Text(title, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(title, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
             Text(body, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.bodyMedium)
         }
     }
@@ -86,7 +88,7 @@ fun HeroCard(eyebrow: String, title: String, body: String) {
 
 @Composable
 fun SectionTitle(title: String) {
-    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy)
+    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy, modifier = Modifier.semantics { heading() })
 }
 
 @Composable
