@@ -22,11 +22,12 @@ val currentCouncilMembers = listOf(
         "Friends of Jerry Halpin", "506796", "2026-11-03",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3086",
     ),
-    // Rothwell is actively running for Supervisor in the Nov 2026 election (same race as
-    // Halpin), not waiting out his council term through 2028 — nextElection reflects that race.
+    // Rothwell ran for Supervisor on Nov 3, 2026 and trailed Halpin 6,779 to 6,152 in the
+    // County's unofficial count; he conceded at the Nov 5 Town Board meeting. His council
+    // seat runs through Dec 31, 2028, so its next election is Nov 7, 2028.
     ScorecardMember(
         "Kenneth Rothwell", "Councilman", "C+", "The Process Hawk",
-        "Friends of Ken Rothwell", "154927", "2026-11-03",
+        "Friends of Ken Rothwell", "154927", "2028-11-07",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=186",
     ),
     ScorecardMember(

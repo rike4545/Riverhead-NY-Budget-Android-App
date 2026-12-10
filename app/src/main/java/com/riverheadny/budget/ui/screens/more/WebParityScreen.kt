@@ -25,6 +25,7 @@ private val groups = listOf(
         WebParityRoute("Where Your Levy Goes", "/taxpayer-impact/", "See how the property-tax levy is allocated."),
         WebParityRoute("What Changed", "/what-changed/", "Review the biggest changes in the current budget."),
         WebParityRoute("Financial Health", "/analytics/", "Explore financial-health indicators and trends."),
+        WebParityRoute("Fiscal History", "/fiscal-history/", "The General Fund budget plan since 2007, recent actual revenues and spending, and the latest debt balance."),
         WebParityRoute("Budget Overview", "/funds/", "Drill into funds, departments, categories, and account lines."),
         WebParityRoute("Program Budget", "/programs/", "Explore spending by program and service area."),
         WebParityRoute("Budget Compare", "/compare/", "Compare adopted fund appropriations across years."),
