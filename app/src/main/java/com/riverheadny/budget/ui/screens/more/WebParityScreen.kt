@@ -54,6 +54,7 @@ private val groups = listOf(
         WebParityRoute("EPCAL at Calverton", "/epcal/", "Where the failed sale of the Town's Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
         WebParityRoute("Downtown Pattern Book", "/pattern-book/", "The 2021 downtown design guide, why it was never written into the zoning code, and why doing that now may be a hard sell."),
         WebParityRoute("Downtown Arts District", "/arts-district/", "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life."),
+        WebParityRoute("Energy Bills and Albany", "/energy-bills/", "What the State Comptroller found about rising utility bills, what it means for LIPA and National Grid customers, and what the Legislature could do."),
         WebParityRoute("The Former Armory and the YMCA", "/armory/", "See what State law allows at the former armory, the bill to lease it to the YMCA, and the Town's letter of intent."),
     )),
     WebParityGroup("Government", listOf(
