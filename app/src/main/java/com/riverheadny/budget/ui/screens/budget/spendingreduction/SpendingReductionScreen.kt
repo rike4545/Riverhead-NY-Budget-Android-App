@@ -1,6 +1,7 @@
 package com.riverheadny.budget.ui.screens.budget.spendingreduction
 
 import android.content.Context
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -26,7 +28,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -355,9 +362,13 @@ private fun RetirementLeverCard() {
 private fun ExpandableCard(title: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.fillMaxWidth().animateContentSize()) {
             Row(
-                modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClickLabel = if (expanded) "Hide details" else "Show details", role = Role.Button) { expanded = !expanded }
+                    .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+                    .padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -465,13 +476,17 @@ private fun ItemSection(
                 color = BrandNavy,
                 style = MaterialTheme.typography.titleMedium,
             )
+            val haptic = LocalHapticFeedback.current
             items.forEach { item ->
                 val selected = isSelected(item.id)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(if (selected) Color(0xFFF0FDF9) else Color(0xFFF8FAFC), RoundedCornerShape(12.dp))
-                        .clickable { onToggle(item.id) }
+                        .toggleable(value = selected, role = Role.Checkbox) {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onToggle(item.id)
+                        }
                         .padding(12.dp),
                 ) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {

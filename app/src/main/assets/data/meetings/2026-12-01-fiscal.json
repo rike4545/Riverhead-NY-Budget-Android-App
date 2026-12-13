@@ -226,6 +226,62 @@
    ],
    "statedCost": 14100000.0,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-2705-000-12506-7",
+       "label": "Private Donations",
+       "amount": 5518376.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-5710-000-12506-5",
+       "label": "Bond Proceeds",
+       "amount": 8100000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-435-000-12506",
+       "label": "Professional Services \u2013 Engineering",
+       "amount": 1374609.0,
+       "side": "to"
+      },
+      {
+       "code": "H01-1-1940-220-000-12506",
+       "label": "Building",
+       "amount": 11297075.0,
+       "side": "to"
+      },
+      {
+       "code": "H01-1-1940-484-000-12506",
+       "label": "Contingencies",
+       "amount": 946692.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-2705-000-82624-7",
+       "label": "Private Donations",
+       "amount": 481624.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-435-000-82624",
+       "label": "Sewer - Prof Svcs \u2013 Engineering",
+       "amount": 41624.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-8-8130-250-000-82624",
+       "label": "Sewer - Infrastructure",
+       "amount": 440000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -236,7 +292,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1028",
@@ -307,6 +368,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82625-8",
+       "label": "Developer Fees",
+       "amount": 74489.41,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82625",
+       "label": "Water - Infrastructure",
+       "amount": 74489.41,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -317,7 +398,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1029",
@@ -360,7 +446,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1030",
@@ -410,7 +501,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1031",
@@ -453,7 +549,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1032",
@@ -496,7 +597,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1033",
@@ -542,6 +648,20 @@
    ],
    "statedCost": 7560.0,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Student Interns",
+    "effective": "2026-12-21",
+    "through": "2027-01-29",
+    "pay": {
+     "basis": "hourly",
+     "amount": 18.0,
+     "maxHoursPerWeek": 35
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, effective for the period of December 21, 2026 through January 29, 2027, the Town Board hereby appoints Ava Occhiogrosso and Nicholas Deieso as Student Intern II in the Engineering Department at the hourly rate of $18.00 and no more than 35 hours per week individually; and be it further, RESOLVED, that the Town Board finds that compensation for services in connection with an internship further the educationa"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -552,7 +672,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1034",
@@ -601,6 +726,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Probationary Police Officer",
+    "effective": "2026-12-02",
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, effective December 2, 2026 Tyler Widercrantz is hereby appointed to the position of Probationary Police Officer for the Town of Riverhead Police Department; and BE IT FURTHER RESOLVED, Justine Kuhnle is currently employed by another agency and is enrolled in the Suffolk County Police Academy. Justine Kuhnle has expressed her desire to accept the position of Probationary Police Officer with the Town of River"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -611,7 +749,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1035",
@@ -665,6 +808,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": "Temporary office assistant",
+    "effective": "2026-12-14",
+    "through": "2027-01-22",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.25
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby reappoints Bailey Miller to the position of temporary office assistant at an hourly rate of pay of $17.25 effective December 14, 2026 through January 22, 2027. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Tax Receiver - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -675,7 +831,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1036",
@@ -726,11 +887,24 @@
      "amount": 28.0,
      "role": "rate",
      "clause": "resolved",
-     "quote": "\u2026Town Board hereby appoints Derek Paulsen to the position of Part- time Harbormaster at an hourly rate of $28.00, effective December 2,\u2026"
+     "quote": "\u2026Town Board hereby appoints Derek Paulsen to the position of Part- time Harbormaster at an hourly rate of $28.00, effective December 2, 2026;\u2026"
     }
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Harbormaster",
+    "effective": "2026-12-02",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 28.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Derek Paulsen to the position of Part- time Harbormaster at an hourly rate of $28.00, effective December 2, 2026; and BE IT FURTHER RESOLVED, That this appointment is contingent upon the candidate successfully passing a drug and alcohol test administered by the Town of Riverhead; and BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Bay Con-Pers Svcs - PT Grant or other Revenue Source: Appropriation Transfer (li) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -741,7 +915,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1037",
@@ -790,11 +969,27 @@
      "amount": 47104.1,
      "role": "rate",
      "clause": "resolved",
-     "quote": "\u2026at a rate of pay as found on Group 4, Step 5 of the CSEA Clerical & Supervisory Salary Schedule which is $47,104.10 per annum. RESOLVED, all\u2026"
+     "quote": "\u2026at a rate of pay as found on Group 4, Step 5 of the CSEA Clerical & Supervisory Salary Schedule which is $47,104.10 per annum; and be it\u2026"
     }
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Mini-Bus Driver",
+    "effective": "2026-12-07",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 47104.1,
+     "group": "4",
+     "step": "5",
+     "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Stephanie Buckman to the position of Mini-Bus effective December 7, 2026 and sets each salary at a rate of pay as found on Group 4, Step 5 of the CSEA Clerical & Supervisory Salary Schedule which is $47,104.10 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Prog For The Aging - Nutrition F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -805,7 +1000,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1038",
@@ -838,6 +1038,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": false,
+    "termYears": 5,
+    "termStart": "2027-01-01",
+    "termEnd": "2031-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that John Hogan is hereby reappointed to serve as a member of the Town of Riverhead Planning Board for a five (5) year term commencing January 1, 2027 and expiring on December 31, 2031; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -848,7 +1059,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1039",
@@ -881,6 +1097,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Audrey Zaweski to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -891,7 +1118,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1040",
@@ -924,6 +1156,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Jeanmarie Costello to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -934,7 +1177,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1041",
@@ -967,6 +1215,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints John Lombardi to the Town of Riverhead Board of Ethics for a one (1) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2026, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -977,7 +1236,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1042",
@@ -1010,6 +1274,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Donna Barnard to the Town of Riverhead Board of Ethics for a one (1) year term which will commence on January 1, 2026 and said term will expire on December 31, 2026, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1020,7 +1295,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1043",
@@ -1053,6 +1333,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints David McKillop to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1063,7 +1354,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1044",
@@ -1127,7 +1423,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1045",
@@ -1160,6 +1461,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Assistant Recreation Superintendent I",
+    "effective": "2026-11-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town of Riverhead hereby ratifies the appointment of Colleen Eastwood to the position of Assistant Recreation Superintendent I effective November 1, 2026 and sets the terms and conditions for employment and authorizes the Town Supervisor to enter into an agreement setting forth terms and conditions of employment with Eastwood in a form substantially similar to the agreement attached hereto; and be "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1170,7 +1481,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1046",
@@ -1213,7 +1529,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1047",
@@ -1246,6 +1567,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Deputy Town Attorney",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Danielle Hurley from her position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1256,13 +1585,18 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "split",
+    "ayes": 4,
+    "nays": 1
+   }
   },
   {
    "number": "2026-1048",
    "numberSource": "printed",
    "seq": 22,
-   "title": "Ratifies the Resignation of a Town Budget Officer",
+   "title": "Accepts the Resignation of a Town Budget Officer",
    "category": "personnel-out",
    "townFiscalImpact": "No",
    "townTreatment": "described",
@@ -1289,6 +1623,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Town Budget Officer",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Debi Burkowsky from her position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1299,7 +1641,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1049",
@@ -1342,7 +1689,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1050",
@@ -1385,7 +1737,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1051",
@@ -1435,7 +1792,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1052",
@@ -1478,7 +1840,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1053",
@@ -1557,7 +1924,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1054",
@@ -1600,7 +1972,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1055",
@@ -1656,7 +2033,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1056",
@@ -1714,7 +2096,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1057",
@@ -1757,7 +2144,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1058",
@@ -1800,7 +2192,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1059",
@@ -1843,7 +2240,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1060",
@@ -1900,7 +2302,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1061",
@@ -1943,7 +2350,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1062",
@@ -2005,7 +2417,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "split",
+    "ayes": 4,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1063",
@@ -2048,7 +2465,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1064",
@@ -2091,7 +2513,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1065",
@@ -2153,7 +2580,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1066",
@@ -2196,7 +2628,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   }
  ]
 }

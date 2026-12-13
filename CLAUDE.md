@@ -8,6 +8,15 @@ a figure here disagrees with the website, the website's data and `web/lib/` are
 right. The iOS app (rike4545/Riverhead-NY-Budget-iOS-App) is the sibling this
 app follows for screens and tab names.
 
+## Project context
+
+- This repo is rike4545/Riverhead-NY-Budget-Android-App. Cloud sessions cannot
+  reach the Android project on the owner's Mac, so always work from this repo
+  and its GitHub branches, not a local checkout.
+- When porting a feature from the iOS app, treat the iOS implementation as the
+  source of truth for layout, data flow and naming. Reuse the Android theme and
+  shared components rather than copying iOS styling.
+
 ## Layout
 
 - `app/src/main/java/com/riverheadny/budget/`: `data/` (loading and models)
@@ -16,7 +25,7 @@ app follows for screens and tab names.
 - `app/src/main/assets/data/`: bundled JSON, copied from the website's
   `web/public/data/`.
 - `ui/screens/more/WebParityScreen.kt`: the catalog of every website page,
-  opened in a web view (91 routes as of November 12, 2026).
+  opened in a web view (96 routes as of December 12, 2026).
 - `scripts/verify-web-parity.mjs`: checks that catalog against the website's
   `web/components/SiteNav.tsx`.
 - `.github/workflows/`: `android.yml` (parity check, then build) and
@@ -37,6 +46,36 @@ node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/components
 A cloud session has no Android SDK, so CI is the compiler there: push to a
 draft PR and read the checks. There are no unit tests yet, so
 `testDebugUnitTest` passes without testing anything.
+
+## Android install and build errors
+
+- Before changing code for an install failure, decide whether the cause is the
+  device or emulator. `INSTALL_FAILED_INSUFFICIENT_STORAGE` and
+  "Requested internal only, but not enough space" mean the device's internal
+  storage is full.
+- Check with `adb shell df -h /data`. Free space on the device, uninstall old
+  builds, or wipe the emulator (Device Manager, then Wipe Data). Say so before
+  proposing a manifest or build change.
+- `android:installLocation="auto"` only lets the system choose external storage
+  where the device has it. It does not free space on a full internal partition.
+
+## Porting iOS screens
+
+- One screen or a small batch per draft PR, branched from `main`. Keep each
+  PR's diff to the screens it adds.
+- Map SwiftUI views to Compose screens. Use `RiverheadTheme` colors from
+  `ui/theme`, `PageColumn`, `LoadStateView` and the currency helpers in
+  `ui/components`, and `MutedText` and `CardSurface` for secondary text and
+  cards.
+- Load data through `AssetRepository` with a model in `data/models`, and a
+  ViewModel that exposes `LoadState`. Do not hard-code data that the iOS app
+  loads from JSON.
+- Register each route in `Routes` (`ui/navigation/RootTab.kt`) and in
+  `RiverheadNavHost.kt`, and link it from the Budget hub or More screen.
+- Figures copied from the iOS source keep their citations. Mark any figure
+  that has not been checked against the Town's record in the PR description.
+- CI is the only compiler here, so read the `build-and-test` log after each push
+  and fix the first error before pushing again.
 
 ## Rules
 
@@ -70,3 +109,21 @@ draft PR and read the checks. There are no unit tests yet, so
 - Frame findings as likely concerns for residents, not legal or audit
   determinations.
 - Never put personal email addresses, keys or tokens in code or data.
+
+## Working state and handoff
+
+Read `CONTEXT.md` before starting: current focus, locked decisions, verify commands, open questions.
+
+Standing rules:
+- Ads: one fixed 320x50 banner only. Do not add native, interstitial, app-open, rewarded or adaptive/large banner ads.
+- Never describe the app as free (app copy, README, store text, PR descriptions, code comments).
+- Do not request or trigger Codex reviews (e.g. "@codex review") on pull requests.
+- Prefer complete, compiling file replacements over fragments; no placeholder or "coming soon" screens.
+- Nothing is done until the checks in `CONTEXT.md` pass. Report plainly when UI tests, device-only or network-dependent checks could not run.
+
+## Session handoff
+When asked to "wrap up" / "session handoff", or before clearing a long session:
+- Update `CONTEXT.md` (focus, decisions, open questions, "Pick up here", date). Keep it short — this repo is public.
+- Then reply in chat with a handoff summary: where it started; what shipped (PRs/commits); key files;
+  running state (simulators, servers) with how to stop them; verification commands and results;
+  deferred items; one-line "pick up here".

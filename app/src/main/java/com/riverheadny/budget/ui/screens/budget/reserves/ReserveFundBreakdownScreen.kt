@@ -1,5 +1,6 @@
 package com.riverheadny.budget.ui.screens.budget.reserves
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,9 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.components.currency
 import com.riverheadny.budget.ui.components.currencyPrecise
@@ -47,9 +51,6 @@ import com.riverheadny.budget.ui.theme.BrandSky
 import com.riverheadny.budget.ui.theme.BrandTeal
 import com.riverheadny.budget.ui.theme.CardSurface
 import com.riverheadny.budget.ui.theme.MutedText
-import androidx.compose.ui.platform.LocalContext
-import android.content.Intent
-import androidx.core.net.toUri
 
 // Ported from the iOS ReserveFundBreakdownView. The iOS view takes its unassigned balance and
 // appropriations from the store, which falls back to these constants. Android does not load
@@ -482,7 +483,7 @@ private fun OscLink(label: String, url: String, onOpen: (String) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onOpen(url) }
+            .clickable(onClickLabel = "Open in browser", role = Role.Button) { onOpen(url) }
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

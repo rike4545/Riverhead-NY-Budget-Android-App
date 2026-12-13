@@ -103,6 +103,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82604-8",
+       "label": "Developer Fees",
+       "amount": 137631.61,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82604",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 137631.61,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -197,6 +217,26 @@
      "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $100,000"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 100000.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5142-400-000-00000",
+       "label": "Snow - Contractual",
+       "amount": 100000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $100,000 to Appropriated Fund Balance in the Highway Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -283,6 +323,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "A04-2705-000-00000-7",
+       "label": "FROM TO \u2013 Gifts and Donations",
+       "amount": 1000.0,
+       "side": "from"
+      },
+      {
+       "code": "A04-3-3120-417-000-00000",
+       "label": "\u2013 Police - Supplies - Program",
+       "amount": 1000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,000 in and the same $1,000 out, both in the Police Athletic League. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -470,6 +530,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Account Clerk",
+    "effective": "2026-03-03",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby removes the provisional status of Kaylee Petraco in the position of Account Clerk effective March 3, 2026 with no other changes to her compensation or benefits; and BE IT FURTHER, RESOLVED, a copy of this resolution be sent to payroll, and "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -539,6 +609,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Building Plans Examiner",
+    "effective": "2026-03-02",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 68161.2,
+     "group": "5",
+     "step": "P",
+     "schedule": "CSEA Administrative salary schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby appoints Andreas Letkovsky to the position of Building Plans Examiner effective March 2, 2026, and sets his salary at a rate of pay as found on Group 5, Step P of the CSEA Administrative salary schedule which is $68,161.20 per annum; and, be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Building Safety Inspection - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -608,6 +694,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Senior Office Assistant",
+    "fromPosition": "Office Assistant",
+    "effective": "2026-03-08",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 50797.88,
+     "group": "8",
+     "step": "P",
+     "schedule": "CSEA Clerical and Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Dominique Prevette\u2019s position, and appoints her to the title of Senior Office Assistant effective March 8, 2026, placing her salary at Group 8 Step P of the CSEA Clerical and Supervisory Salary Schedule which is $50,797.88 per annum; and, be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Building Safety Inspection - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -677,6 +780,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Senior Account Clerk",
+    "fromPosition": "Account Clerk",
+    "effective": "2026-02-22",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 70736.63,
+     "group": "11",
+     "step": "14",
+     "schedule": "CSEA Clerical and Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Melissa Coome\u2019s position, and appoints her to the title of Senior Account Clerk effective February 22, 2026, placing her salary at Group 11 Step 14 of the CSEA Clerical and Supervisory Salary Schedule which is $70,736.63 per annum; and, be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -725,6 +845,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Building Plans Examiner",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jeremy Jones from his position; and, be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -773,6 +901,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-03-01",
+    "termEnd": "2030-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Denise Andrews to the Agricultural Advisory Committee for the Town of Riverhead, for a four (4) year term commencing March 1, 2026, and expires on February 28, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -821,6 +960,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-03-01",
+    "termEnd": "2030-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Walter Gravagna to the Agricultural Advisory Committee for the Town of Riverhead, for a four (4) year term commencing March 1, 2026, and expires on February 28, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -869,6 +1019,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-03-01",
+    "termEnd": "2030-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Matt Wells to the Agricultural Advisory Committee for the Town of Riverhead, for a four (4) year term commencing March 1, 2026, and expires on February 28, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -917,6 +1078,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-03-01",
+    "termEnd": "2030-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Eve Kaplan to the Town of Riverhead Agricultural Advisory Committee, for a four (4) year term commencing March 1, 2026, and will expire on February 28, 2030; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

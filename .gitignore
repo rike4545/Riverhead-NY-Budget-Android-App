@@ -16,3 +16,5 @@ local.properties
 *.pem
 .env.*
 !.env.example
+xcuserdata/
+.DS_Store
