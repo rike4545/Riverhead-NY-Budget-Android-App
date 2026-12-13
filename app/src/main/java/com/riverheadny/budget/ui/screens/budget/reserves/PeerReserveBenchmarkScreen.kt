@@ -30,6 +30,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -363,7 +364,7 @@ private fun OscContextCard() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
+                    .clickable(onClickLabel = "Open in browser", role = Role.Button) { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

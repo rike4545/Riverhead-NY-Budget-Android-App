@@ -21,6 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.HeroCard
@@ -77,7 +80,7 @@ private val concepts = listOf(
     Concept(
         "GASB 54: not all “fund balance” is spendable",
         "Accounting rules sort a fund's balance into five tiers by how tied-up the money is: Nonspendable (can't be spent at all), Restricted (locked by outside law or grant terms), Committed (set aside by the Board's own action), Assigned (earmarked by intent), and Unassigned (genuinely flexible). Only that last tier is the true cushion. Town Law still uses the older phrase “unappropriated unreserved fund balance” — assets minus liabilities, deferred revenues, encumbrances, amounts already appropriated into next year's budget, and amounts reserved by law.",
-        "Riverhead's 2025 General Fund balance was \$33,407,251 in total — but \$2,012,534 is nonspendable, \$17,924 restricted, \$42,435 committed, and \$1,663,273 assigned. The actually-flexible unassigned balance is \$28,829,513 in the 2025 audited statements (accepted September 1, 2026, Resolution 2026-834). The unaudited Annual Financial Report showed \$29,671,084.",
+        "Riverhead's 2025 General Fund balance was \$33,303,051 in total, per the 2025 audit (accepted September 1, 2026, Resolution 2026-834) — but \$2,012,534 is nonspendable, \$17,924 restricted, \$42,435 committed, and \$2,400,645 assigned. The actually-flexible unassigned balance is \$28,829,513. The unaudited Annual Financial Report showed \$29,671,084.",
         "Ask which tiers a fund-balance number includes, how much is unassigned — and whether the Town has adopted a written fund-balance policy, which OSC recommends every local government adopt and review annually.",
         "Town Law §103; GASB Statement No. 54",
     ),
@@ -226,7 +229,11 @@ private fun ConceptCard(c: Concept) {
     Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().animateContentSize()) {
             Row(
-                modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClickLabel = if (expanded) "Hide details" else "Show details", role = Role.Button) { expanded = !expanded }
+                    .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+                    .padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {

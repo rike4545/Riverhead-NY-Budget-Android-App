@@ -236,6 +236,56 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $1,387,034"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 1387034.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-3-3120-101-UNI-00000",
+       "label": "Police Uni Personal Services",
+       "amount": 1188322.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1110-101-NON-00000",
+       "label": "Justice Court Personal Services",
+       "amount": 37180.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1355-101-NON-00000",
+       "label": "Assessors Personal Services",
+       "amount": 48395.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1680-101-NON-00000",
+       "label": "IT Personal Services",
+       "amount": 14569.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9035-805-UNI-00000",
+       "label": "FICA Police Uni",
+       "amount": 90907.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9030-805-NON-00000",
+       "label": "FICA Non-Uni",
+       "amount": 7661.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $1,387,034 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -332,6 +382,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 530050.0,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $530,050.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 530050.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-230-000-12623",
+       "label": "Improvements",
+       "amount": 530050.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -457,6 +527,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "CD4-4089-725-06925-7",
+       "label": "CDBG 2025 Federal Aid",
+       "amount": 20000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2706-000-12622-H",
+       "label": "Suffolk County DTR Round 23",
+       "amount": 19665.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-230-000-12622",
+       "label": "Improvements",
+       "amount": 39665.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -727,6 +823,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-12-07",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Elliot Ward effective December 7, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -796,6 +908,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-11-23",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Darian Trent effective November 23, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -865,6 +993,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Call-In Mini Bus Driver",
+    "effective": "2026-11-18",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 19.25
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective November 18, 2026 this Town Board hereby appoints Michael Mowdy to the position of Call-In Mini Bus Driver, to be paid the rate of $19.25 per hour to the Seniors Department. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Aging - Pers Svc Call-In) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -940,6 +1081,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Water Treatment Plant Operator IIB",
+    "effective": "2026-10-14",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 67552.03,
+     "group": "13",
+     "step": "6",
+     "schedule": "Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that effective on October 14, 2026 this Town Board hereby ratifies the appointment of Paul LaRocco to the position of Water Treatment Plant Operator IIB and changes his salary from Group 13, Step 6 of the Operational and Technical Salary Schedule which is $67,552.03 per annum to Group 16, Step 6A of the same schedule which is $71,575.69 per annum. RESOLVED, that a copy of this resolution be forwarded to pay"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
