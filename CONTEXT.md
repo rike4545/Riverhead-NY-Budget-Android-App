@@ -17,10 +17,10 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 Expected: `BUILD SUCCESSFUL`. Same command as CI (`android.yml`). Data syncs daily from the web repo.
 
 ## Open questions / deferred
-- Open PR #42 ports iOS budget screens (Tax Impact, Fund Balance Trend, ...).
-- Open PRs #35 (JDK 17 patch), #37 (Aikido: backup off), #45/#46 (deps).
+- Navigation Compose stays on 2.9.5: 2.10 needs AGP 9.1 and compileSdk 37.
+- The tax calculator shows General Town and Highway only; sewer, refuse and equalization figures come back once traced to an official 2027 record.
 
 ## Pick up here
-Review PR #42.
+Nothing open. Next: native screens still shown only as web views.
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-13_
