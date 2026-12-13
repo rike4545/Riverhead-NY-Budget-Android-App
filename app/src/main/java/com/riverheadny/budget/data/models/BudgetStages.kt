@@ -100,6 +100,10 @@ data class BudgetLineRecord(
 }
 
 
+/** Funds sorted by code ("A01", "A04", ...), as the iOS fundsByCode helper does. */
+val BudgetStageDoc.fundsByCode: List<Pair<String, BudgetStageFund>>
+    get() = funds.keys.sorted().map { it to funds.getValue(it) }
+
 /** Helpers that match the iOS BudgetStages enum: the newest adopted year and the one before it. */
 class BudgetStagesIndex(private val file: BudgetStagesFile) {
     fun doc(year: Int, stage: String): BudgetStageDoc? = file.years[year.toString()]?.get(stage)
