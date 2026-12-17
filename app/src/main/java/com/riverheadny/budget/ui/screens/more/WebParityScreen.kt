@@ -70,6 +70,7 @@ private val groups = listOf(
         WebParityRoute("School Resource Officers", "/school-resource-officers/", "Review SRO costs and fiscal context."),
         WebParityRoute("Supervisors & Council History", "/town-history/", "Review supervisor and council history."),
         WebParityRoute("Board Elections", "/board-elections/", "Explore Town Board election history."),
+        WebParityRoute("Running for Town Office", "/run-for-office/", "Who can run, the seven Town seats on the November 2027 ballot, how many petition signatures are needed, and the steps and dates."),
         WebParityRoute("Election Map", "/election-map/", "Compare candidates and years across Riverhead’s 22 election districts."),
         WebParityRoute("Campaign Finance", "/campaign-finance/", "Load current NYS campaign-finance filings."),
         WebParityRoute("Donation Map", "/donation-map/", "See where each committee’s itemized contributions came from, by ZIP code."),
