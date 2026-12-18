@@ -75,6 +75,7 @@ private val groups = listOf(
         WebParityRoute("Campaign Finance", "/campaign-finance/", "Load current NYS campaign-finance filings."),
         WebParityRoute("Donation Map", "/donation-map/", "See where each committee’s itemized contributions came from, by ZIP code."),
         WebParityRoute("Board Votes", "/board-votes/", "See how each Town Board member voted when the Board split."),
+        WebParityRoute("Board Attendance", "/board-attendance/", "How many Town Board meetings and votes each member has missed since January 2025, and what an absence changes."),
         WebParityRoute("Candidate Watch", "/candidate-watch/", "Review current candidate information and sourced claims."),
         WebParityRoute("Candidate Proposals", "/candidate-cost-benefit/", "Review candidate proposals through a cost-benefit lens."),
         WebParityRoute("Supervisor’s Promises", "/supervisor-promises/", "Track documented promises against sourced actions."),
