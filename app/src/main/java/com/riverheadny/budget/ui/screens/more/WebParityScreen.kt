@@ -18,6 +18,7 @@ private val groups = listOf(
     WebParityGroup("Start Here", listOf(
         WebParityRoute("My Taxes", "/tax-bill/", "Estimate a property tax bill from assessed value."),
         WebParityRoute("Payroll", "/payroll/", "Explore employee earnings and payroll history."),
+        WebParityRoute("Top Earners and Overtime", "/top-earners/", "How many people the Town paid $100,000 and $200,000 or more, how much was overtime and buy-outs, and how it changed from 2018 to 2025."),
         WebParityRoute("Board Votes", "/meetings/", "Review Town Board votes resolution by resolution."),
         WebParityRoute("Search", "/search/", "Search the public-record index."),
     )),
