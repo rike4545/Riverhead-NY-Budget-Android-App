@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -77,7 +78,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = view
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             label = { Text("Search") },
-            placeholder = { Text("police overtime, Danowski, A01-3-3120, snow removal…") },
+            placeholder = { Text("Name, department or account code") },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
@@ -88,6 +89,19 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = view
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         )
+
+        // Before anything is typed, a few searches are one tap away, as on the website and in the
+        // iOS app. They used to sit in the placeholder, where they could not be tapped.
+        if (query.isBlank()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                SearchExamples.forEach { example ->
+                    SuggestionChip(onClick = { viewModel.setQuery(example) }, label = { Text(example) })
+                }
+            }
+        }
 
         when (val state = indexState) {
             is LoadState.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -148,6 +162,8 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = view
         }
     }
 }
+
+private val SearchExamples = listOf("police overtime", "Danowski", "A01-3-3120", "snow removal")
 
 private fun resultSummary(total: Int, shown: Int, kind: SearchKind?): String {
     val scope = kind?.let { " in ${it.label.lowercase()}" } ?: ""
