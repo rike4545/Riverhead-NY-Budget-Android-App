@@ -2,6 +2,7 @@ package com.riverheadny.budget.data
 
 import android.content.res.AssetManager
 import com.riverheadny.budget.data.models.AfrData
+import com.riverheadny.budget.data.models.AssessmentRollFile
 import com.riverheadny.budget.data.models.BudgetStagesFile
 import com.riverheadny.budget.data.models.Budget2027Prediction
 import com.riverheadny.budget.data.models.BudgetLinesFile
@@ -21,6 +22,7 @@ import com.riverheadny.budget.data.models.FundDetail
 import com.riverheadny.budget.data.models.FundsIndex
 import com.riverheadny.budget.data.models.GeneralFundHistory
 import com.riverheadny.budget.data.models.MeetingDetail
+import com.riverheadny.budget.data.models.MeetingSchedule
 import com.riverheadny.budget.data.models.MeetingsIndex
 import com.riverheadny.budget.data.models.PayrollRecordsFile
 import com.riverheadny.budget.data.models.PayrollSummary
@@ -58,6 +60,8 @@ class AssetRepository(private val assets: AssetManager) {
     private var afrCache: AfrData? = null
     private var taxBillCache: TaxBillData? = null
     private var meetingsIndexCache: MeetingsIndex? = null
+    private var meetingScheduleCache: MeetingSchedule? = null
+    private var assessmentRollCache: AssessmentRollFile? = null
     private var searchIndexCache: SearchIndex? = null
     private var metaCache: DataMeta? = null
     private var predictionCache: Budget2027Prediction? = null
@@ -241,6 +245,18 @@ class AssetRepository(private val assets: AssetManager) {
     suspend fun meetingsIndex(): MeetingsIndex = withContext(Dispatchers.IO) {
         meetingsIndexCache ?: json.decodeFromString<MeetingsIndex>(readAsset("data/meetings/index.json"))
             .also { meetingsIndexCache = it }
+    }
+
+    /** meetings/upcoming.json: the Board's adopted calendar and the meetings still to come. */
+    suspend fun meetingSchedule(): MeetingSchedule = withContext(Dispatchers.IO) {
+        meetingScheduleCache ?: json.decodeFromString<MeetingSchedule>(readAsset("data/meetings/upcoming.json"))
+            .also { meetingScheduleCache = it }
+    }
+
+    /** The 2026 assessment rolls' town-wide totals, for the home screen's typical home. */
+    suspend fun assessmentRoll(): AssessmentRollFile = withContext(Dispatchers.IO) {
+        assessmentRollCache ?: json.decodeFromString<AssessmentRollFile>(readAsset("data/assessment-roll-2026.json"))
+            .also { assessmentRollCache = it }
     }
 
     suspend fun meetingDetail(slug: String): MeetingDetail = withContext(Dispatchers.IO) {

@@ -35,6 +35,27 @@ data class MeetingSummary(
     val contested: Int = 0,
     val failed: Int = 0,
     val tabled: Int = 0,
+    /** "minutes" when the votes come from the Town's published minutes; absent before they do. */
+    val voteSource: String? = null,
+)
+
+// Matches web/public/data/meetings/upcoming.json: the Board's adopted meeting calendar and the
+// meetings still to come. startDateTime carries the Town's posted clock time with a "Z" suffix;
+// it is New York time, not UTC, so it is read as written.
+@Serializable
+data class MeetingSchedule(
+    val scheduleSource: MeetingsSource? = null,
+    val generatedAt: String? = null,
+    val officialScheduleDates: List<String> = emptyList(),
+    val meetings: List<ScheduledMeeting> = emptyList(),
+)
+
+@Serializable
+data class ScheduledMeeting(
+    val slug: String = "",
+    val date: String = "",
+    val startDateTime: String = "",
+    val type: String = "",
 )
 
 // Matches web/public/data/meetings/{slug}.json

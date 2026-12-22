@@ -94,7 +94,8 @@ private fun loadUpcoming(context: Context): List<UpcomingMeeting> = try {
 }
 
 // "2026-08-04T14:00:00Z" -> "Tuesday, August 4, 2026 · 2:00 PM" (clock time as written).
-private fun formatMeeting(iso: String): String {
+// A date alone ("2026-08-04") gives the day without a time. The home screen uses it too.
+internal fun formatMeeting(iso: String): String {
     val date = iso.substringBefore("T")
     val day = runCatching {
         val d = LocalDate.parse(date)
