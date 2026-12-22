@@ -110,6 +110,10 @@ fun HomeScreen(navController: NavController) {
             body = "Services, taxes, budget documents, and clear resident tools in one Android app.",
         )
 
+        // The website's home page opens with these two cards; they read the same data files.
+        TownTaxCard(navController)
+        TownHallCard(navController)
+
         StatusCard()
 
         SectionTitle("Start with your goal")
