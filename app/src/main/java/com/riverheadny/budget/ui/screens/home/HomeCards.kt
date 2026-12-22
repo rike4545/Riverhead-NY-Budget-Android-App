@@ -56,11 +56,11 @@ import kotlin.math.floor
 /** The roll the typical home comes from, as named in the asset path AssetRepository reads. */
 private const val ROLL_YEAR = 2026
 
-// The website's series colours (site.css --rbl-series-blue, -teal, -indigo), light values: this
+// The website's fund colours (web/lib/fund-colors.ts: blue, gold, indigo), light values: this
 // app has only a light theme. Each fund is also named beside its swatch, so colour is never the
 // only way to tell them apart.
 private val SeriesBlue = Color(0xFF2E6FB7)
-private val SeriesTeal = Color(0xFF109184)
+private val SeriesGold = Color(0xFFB98416)
 private val SeriesIndigo = Color(0xFF8158CC)
 
 internal data class TypicalTownTax(
@@ -139,14 +139,20 @@ internal fun voteSummary(m: MeetingSummary): String {
 }
 
 /**
- * The next meeting on or after `today` (Riverhead's date): a scheduled meeting with its posted
- * time, else a date on the Board's adopted calendar, else null.
+ * The next Board meeting as the home card shows it. [posted] is a meeting the Town has posted,
+ * with its time, which the votes screen's Coming up card lists. Otherwise it is a date on the
+ * Board's adopted calendar alone: the votes screen does not list it and it has no agenda yet, so
+ * the card points to the Town's schedule instead.
  */
-internal fun nextMeeting(schedule: MeetingSchedule, today: LocalDate): String? {
+internal data class NextMeeting(val text: String, val posted: Boolean)
+
+/** The next meeting on or after `today` (Riverhead's date), or null when no date lies ahead. */
+internal fun nextMeeting(schedule: MeetingSchedule, today: LocalDate): NextMeeting? {
     val key = today.toString()
     schedule.meetings.map { it.startDateTime }.filter { it.take(10) >= key }.minOrNull()
-        ?.let { return formatMeeting(it) }
-    return schedule.officialScheduleDates.filter { it >= key }.minOrNull()?.let { formatMeeting(it) }
+        ?.let { return NextMeeting(formatMeeting(it), posted = true) }
+    return schedule.officialScheduleDates.filter { it >= key }.minOrNull()
+        ?.let { NextMeeting(formatMeeting(it), posted = false) }
 }
 
 /** "2026-12-15" -> "December 15, 2026". */
@@ -189,9 +195,9 @@ internal fun TownTaxCard(navController: NavController) {
                 color = MutedText,
                 modifier = Modifier.padding(top = 6.dp),
             )
-            SplitBar(listOf(e.generalFund to SeriesBlue, e.highway to SeriesTeal, e.streetLighting to SeriesIndigo))
+            SplitBar(listOf(e.generalFund to SeriesBlue, e.highway to SeriesGold, e.streetLighting to SeriesIndigo))
             FundRow("General Fund", e.generalFund, SeriesBlue)
-            FundRow("Highway Fund", e.highway, SeriesTeal)
+            FundRow("Highway Fund", e.highway, SeriesGold)
             FundRow("Street Lighting", e.streetLighting, SeriesIndigo)
 
             Text(
@@ -270,15 +276,19 @@ internal fun TownHallCard(navController: NavController) {
             if (schedule != null) {
                 SubHeading("Next Board meeting")
                 val next = nextMeeting(schedule, LocalDate.now(ZoneId.of("America/New_York")))
-                if (next != null) {
-                    Text("$next.", style = MaterialTheme.typography.bodyMedium)
+                if (next != null && next.posted) {
+                    Text("${next.text}.", style = MaterialTheme.typography.bodyMedium)
                     TextButton(onClick = { navController.navigate(Routes.MEETINGS_LIST) }) {
                         Text("Agenda and timeline")
                     }
                 } else {
                     val last = schedule.officialScheduleDates.maxOrNull()
                     Text(
-                        "The Town's published schedule lists no meeting after ${last?.let(::longDate) ?: "the last one"} yet.",
+                        if (next != null) {
+                            "${next.text}, on the Board's calendar. No agenda is posted yet."
+                        } else {
+                            "The Town's published schedule lists no meeting after ${last?.let(::longDate) ?: "the last one"} yet."
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     schedule.scheduleSource?.url?.let { url ->
