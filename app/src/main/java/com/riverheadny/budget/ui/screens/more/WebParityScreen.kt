@@ -57,7 +57,7 @@ private val groups = listOf(
         WebParityRoute("Train Station Project", "/train-station/", "The Town's parking lot across from the train station: what has been tried since 1997, where the 2026 request for developers stands, and what to ask before a deal is signed."),
         WebParityRoute("Downtown Arts District", "/arts-district/", "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life."),
         WebParityRoute("Energy Bills and Albany", "/energy-bills/", "What the State Comptroller found about rising utility bills, what it means for LIPA and National Grid customers, and what the Legislature could do."),
-        WebParityRoute("The Former Armory and the YMCA", "/armory/", "See what State law allows at the former armory, the bill to lease it to the YMCA, and the Town's letter of intent."),
+        WebParityRoute("The Former Armory and the YMCA", "/armory/", "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town's letter of intent."),
     )),
     WebParityGroup("Government", listOf(
         WebParityRoute("Resident Answers", "/answers/", "Plain-language answers to common resident questions."),
