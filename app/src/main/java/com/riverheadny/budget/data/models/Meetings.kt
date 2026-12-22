@@ -47,6 +47,8 @@ data class MeetingSchedule(
     val scheduleSource: MeetingsSource? = null,
     val generatedAt: String? = null,
     val officialScheduleDates: List<String> = emptyList(),
+    /** Meetings already held, carried here until their votes are published. */
+    val recent: List<ScheduledMeeting> = emptyList(),
     val meetings: List<ScheduledMeeting> = emptyList(),
 )
 
