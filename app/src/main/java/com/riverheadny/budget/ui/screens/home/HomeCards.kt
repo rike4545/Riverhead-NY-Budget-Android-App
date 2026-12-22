@@ -56,11 +56,11 @@ import kotlin.math.floor
 /** The roll the typical home comes from, as named in the asset path AssetRepository reads. */
 private const val ROLL_YEAR = 2026
 
-// The website's series colours (site.css --rbl-series-blue, -teal, -indigo), light values: this
+// The website's fund colours (web/lib/fund-colors.ts: blue, gold, indigo), light values: this
 // app has only a light theme. Each fund is also named beside its swatch, so colour is never the
 // only way to tell them apart.
 private val SeriesBlue = Color(0xFF2E6FB7)
-private val SeriesTeal = Color(0xFF109184)
+private val SeriesGold = Color(0xFFB98416)
 private val SeriesIndigo = Color(0xFF8158CC)
 
 internal data class TypicalTownTax(
@@ -195,9 +195,9 @@ internal fun TownTaxCard(navController: NavController) {
                 color = MutedText,
                 modifier = Modifier.padding(top = 6.dp),
             )
-            SplitBar(listOf(e.generalFund to SeriesBlue, e.highway to SeriesTeal, e.streetLighting to SeriesIndigo))
+            SplitBar(listOf(e.generalFund to SeriesBlue, e.highway to SeriesGold, e.streetLighting to SeriesIndigo))
             FundRow("General Fund", e.generalFund, SeriesBlue)
-            FundRow("Highway Fund", e.highway, SeriesTeal)
+            FundRow("Highway Fund", e.highway, SeriesGold)
             FundRow("Street Lighting", e.streetLighting, SeriesIndigo)
 
             Text(
