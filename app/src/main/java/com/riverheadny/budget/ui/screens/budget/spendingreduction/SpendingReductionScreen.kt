@@ -191,7 +191,7 @@ fun SpendingReductionScreen() {
         HeroCard(
             eyebrow = "Budget",
             title = "2027 Spending Reduction",
-            body = "Riverhead's 2027 budget is on track to pierce the state tax cap. Here's the plainest way to close the gap — the plan first, then the detail as far as you want it.",
+            body = "The Town Board adopted a 2027 budget that stays under a 2% line. This screen keeps the app's September model, which projected a gap, and the package it put together to close it.",
         )
 
         // Answer first: the real cap gap and the plan that closes it.
@@ -225,7 +225,7 @@ fun SpendingReductionScreen() {
                     ) {}
                 }
                 Text(
-                    "${(rawCoverage * 100).toInt()}% of the ${currency(payrollPressureGap)} modeled 2027 payroll-pressure gap${if (rawCoverage >= 1.0) " — fully covered" else ""} — the smaller of the two gaps; the ~\$2.62M cap-piercing gap above is the one that actually binds.",
+                    "${(rawCoverage * 100).toInt()}% of the ${currency(payrollPressureGap)} modeled 2027 payroll-pressure gap${if (rawCoverage >= 1.0) " — fully covered" else ""} — the smaller of the model's two gaps; the ~\$2.32M gap above was the larger one.",
                     color = MutedText,
                     style = MaterialTheme.typography.labelSmall,
                 )
@@ -252,7 +252,7 @@ fun SpendingReductionScreen() {
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
-                "PBA and SOA contracts both expire 12/31/2026 (CSEA is already locked through a ratified 2026-2029 agreement). New York law routes police/fire bargaining impasses to binding arbitration rather than legislative resolution, and comparable Long Island police contracts have taken 1-3+ years past expiration to settle — so the PBA/SOA figures above will likely remain placeholder estimates through the 2027 budget cycle, with any successor terms applied retroactively once reached.",
+                "PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026 the Board approved 2027–2030 stipulations for both, 3.75% a year plus \$500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA figures above are the September model’s placeholders, kept as they were.",
                 color = Color(0xFF334155),
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -304,10 +304,15 @@ private fun CapGapCard(
 ) {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("The real constraint", color = MutedText, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-            Text("Two different “gaps” — and which one actually binds", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("What happened", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text(CloseTheGap2027.Outcome.summary, color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall)
             Text(
-                "There are two numbers. The payroll-pressure gap (${currency(payrollPressureGap)}) is the recurring cost of standing still. The one that actually forces a decision is bigger: the projected 2027 levy overshoots New York's 2% property-tax cap by about ${currency(capGap)} (a ~${CloseTheGap2027.predictedLevyPct}% levy against a ~${CloseTheGap2027.capBasePct}% ceiling). That is the real overage to resolve.",
+                "Everything below is this app’s September model, kept as it was made before the Tentative: a projection from recent cost trends and contract raises, not a Town figure and not what happened.",
+                color = MutedText, style = MaterialTheme.typography.bodySmall,
+            )
+            Text("The September model’s two “gaps”", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text(
+                "There are two numbers. The payroll-pressure gap (${currency(payrollPressureGap)}) is the recurring cost of standing still. The larger one was how far the model's 2027 levy ran past a flat 2% increase: about ${currency(capGap)} (a ~${CloseTheGap2027.predictedLevyPct}% levy against a ~${CloseTheGap2027.capBasePct}% line).",
                 color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall,
             )
             Text("Closing it without piercing the cap", color = BrandNavy, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
@@ -344,7 +349,7 @@ private fun RetirementLeverCard() {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Retirement incentive · ${ri.eligibleTotal} eligible", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             Text(
-                "The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (${ri.resolutions}). The Town projects ${currency(ri.projectedSavingsLow)}–${currency(ri.projectedSavingsHigh)} in savings over ${ri.savingsWindow}.",
+                "The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (${ri.resolutions}). In July the Town projected ${currency(ri.projectedSavingsLow)}–${currency(ri.projectedSavingsHigh)} in savings over ${ri.savingsWindow}.",
                 color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall,
             )
             ri.eligible.forEach { u ->
@@ -390,7 +395,7 @@ private fun ExpandableCard(title: String, content: @Composable androidx.compose.
 private fun SplitBoardCard() {
     ExpandableCard("Will it pass a divided board? The politics") {
             Text(
-                "Closing the gap has to pass a divided board: a Democratic Supervisor with a four-member Republican Council majority. Under NY Town Law the Supervisor prepares the tentative budget and the Council adopts it, so a durable plan needs both. These levers are ordered by how well each survives that split — least partisan first.",
+                "Closing the gap had to pass a divided board: a Democratic Supervisor with a four-member Republican Council majority. Under NY Town Law the Supervisor prepares the tentative budget and the Council adopts it, so a durable plan needs both. These levers are ordered by how well each survives that split — least partisan first.",
                 color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall,
             )
             CloseTheGap2027.paths.forEachIndexed { i, p ->

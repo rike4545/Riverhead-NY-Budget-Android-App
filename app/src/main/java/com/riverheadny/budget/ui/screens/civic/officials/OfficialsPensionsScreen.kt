@@ -183,7 +183,7 @@ fun OfficialsPensionsScreen() {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("The 2026 Supervisor election", fontWeight = FontWeight.SemiBold, color = BrandNavy)
                 Text(
-                    "Jerry Halpin was re-elected on November 3, 2026, over Council Member Kenneth Rothwell, 6,779 to 6,152 in the County’s unofficial count. The new two-year term starts January 1, 2027. New York’s move to even-year local elections put the office on the ballot just a year after the last race.",
+                    "Jerry Halpin leads Council Member Kenneth Rothwell, 6,779 to 6,152, in the County’s unofficial count of the November 3, 2026 election. The new two-year term starts January 1, 2027. New York’s move to even-year local elections put the office on the ballot just a year after the last race.",
                     style = MaterialTheme.typography.bodySmall, color = Color.DarkGray,
                 )
                 Text(

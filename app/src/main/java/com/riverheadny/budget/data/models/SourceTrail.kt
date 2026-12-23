@@ -142,7 +142,7 @@ object SourceTrail {
             tier = SourceTier.Modeled,
             document = "Computed by this app from the sources above",
             url = null,
-            caveat = "A projection, not a Town forecast. The Town has adopted no 2027 budget. Reserve use is treated as one-time capacity, never as recurring revenue.",
+            caveat = "A projection made in September 2026, not a Town forecast. The Town Board adopted the 2027 budget on November 17, 2026, and the model is kept as it was made. Reserve use is treated as one-time capacity, never as recurring revenue.",
         ),
     )
 }

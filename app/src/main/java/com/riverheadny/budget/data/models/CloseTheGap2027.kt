@@ -8,13 +8,27 @@ package com.riverheadny.budget.data.models
  * Two different "gaps" appear in the 2027 planning views and measure different
  * things:
  *  - payroll-pressure gap ($936,727): the recurring cost of standing still.
- *  - cap-piercing gap    ($2,619,382): how far the projected 2027 levy overshoots
- *    what NY's 2% property-tax cap allows — the number that forces a decision.
+ *  - cap-piercing gap    ($2,316,256): how far the September model's 2027 levy
+ *    overshot a flat 2% increase.
+ *
+ * These are the website's September model (data/budget-2027-prediction.json, copied
+ * from its budget-2027-prediction-september.json), kept as it was made before the
+ * Tentative: a projection from recent cost trends and contract raises, not a Town
+ * figure. [Outcome] holds what the Town Board adopted on November 17, 2026.
  */
 object CloseTheGap2027 {
-    const val capPiercingGap = 2_619_382.0
-    const val predictedLevyPct = 6
+    const val capPiercingGap = 2_316_256.0
+    const val predictedLevyPct = 5.5
     const val capBasePct = 2
+
+    /**
+     * What the Town Board adopted, from the 2027 Adopted Budget's Summary page (levy
+     * across all funds) and the November 17, 2026 minutes.
+     */
+    object Outcome {
+        const val summary =
+            "The Town Board adopted the 2027 budget on November 17, 2026 (Resolution 2026-995, 5–0) with a levy across all funds of \$66,516,005, up 1.79% from 2026. That is \$134,813 under the 2% reference line and \$2,451,069 below the September model, so the gap the model projected did not happen. The six October 20 amendments cut \$643,858 from the Supervisor’s Tentative."
+    }
 
     data class RetirementUnit(val unit: String, val count: Int, val benefit: String)
 
@@ -30,7 +44,7 @@ object CloseTheGap2027 {
         const val projectedSavingsHigh = 800_000.0
         const val savingsWindow = "the rest of 2026 and the full 2027 budget year"
         const val note =
-            "The savings figure is the Town's own projection; the final number depends on how many of the 53 eligible employees actually retire by the September 1, 2026 deadline, and on how each vacated post is refilled. Source: RiverheadLOCAL, July 9, 2026."
+            "The savings figure is the Town's own estimate from July. Ten of the 53 eligible employees took the incentive, three CSEA members and seven PBA members, and the Supervisor's 2027 budget letter counts \$819,000 of General Fund savings for 2027. Sources: RiverheadLOCAL, July 9, 2026; 2027 Tentative Budget, Supervisor's letter."
     }
 
     enum class Standing(val label: String) {
@@ -67,13 +81,13 @@ object CloseTheGap2027 {
             "Use a modest, disclosed one-time fund-balance appropriation for the residual only",
             "whatever gap remains after the recurring measures above",
             Standing.ONE_TIME,
-            "An easy vote — it raises no tax and cuts no service — but it spends one-time money on recurring cost, so it can only bridge a transitional remainder. Appropriating the full \$2.62M would burn ~8.8% of the \$29.7M unassigned fund balance — the truly flexible cushion — for something that recurs.",
+            "An easy vote — it raises no tax and cuts no service — but it spends one-time money on recurring cost, so it can only bridge a transitional remainder. Appropriating the model's full \$2.32M would have used ~8.0% of the \$28.8M unassigned fund balance (2025 audit) — the truly flexible cushion — for something that recurs.",
         ),
         GapPath(
             "If the Board still wants the spending, override the cap — deliberately and in public",
             "the full gap, by raising the legal ceiling",
             Standing.DELIBERATE,
-            "The cap can be exceeded legally: adopt the override local law first, in the open, with the 60% vote on the record — as Riverhead did in 2023, 2024, and 2026. The problem to avoid is piercing the cap by accident; a disclosed, on-purpose override is a legitimate choice, not a violation.",
+            "The cap can be exceeded legally: adopt the override local law first, in the open, with the 60% vote on the record — as Riverhead did for the 2023, 2024, 2025 and 2026 budgets. The problem to avoid is piercing the cap by accident; a disclosed, on-purpose override is a legitimate choice, not a violation.",
         ),
         GapPath(
             "The blunt shortcut: an across-the-board 2.5% cut",

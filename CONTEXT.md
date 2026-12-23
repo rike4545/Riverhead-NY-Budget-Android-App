@@ -10,6 +10,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 ## Decisions locked
 - Canonical data comes from the web repo (`sync-web-data.yml`); don't hand-edit synced data.
 - The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
+- The 2027 model (`budget-2027-prediction.json`, `budget-2027-lines.json`) is a copy of the website's archived September model (`budget-2027-*-september.json`), kept as it was made. The daily sync does not touch it, and screens that show it say what the Board adopted.
 
 ## Verify (run before calling anything done)
 ```bash
@@ -21,10 +22,9 @@ Expected: `BUILD SUCCESSFUL`. Same command as CI (`android.yml`). Data syncs dai
 ## Open questions / deferred
 - Navigation Compose stays on 2.9.5: 2.10 needs AGP 9.1 and compileSdk 37.
 - The tax calculator shows General Town and Highway only; sewer, refuse and equalization figures come back once traced to an official 2027 record.
-- Two sentences still call the 2027 police contracts unsettled, but the Board approved both on November 17, 2026 (Resolutions 2026-1020 and 2026-1021): `SpendingReductionScreen.kt` ("About this package & scope") and `CandidateCostBenefitScreen.kt`. The website's wording is right; copy it.
 - GitHub lists this repo as public, but `CLAUDE.md` still calls it private and warns about billed Actions minutes.
 
 ## Pick up here
-No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: the two sentences above, then native screens for pages that still open on the website.
+No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: native screens for pages that still open on the website.
 
 _Last updated: 2026-12-23_
