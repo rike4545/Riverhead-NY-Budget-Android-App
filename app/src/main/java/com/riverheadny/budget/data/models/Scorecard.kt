@@ -2,42 +2,47 @@ package com.riverheadny.budget.data.models
 
 import kotlinx.serialization.Serializable
 
-/** Static Town Board roster — grades are informal and hardcoded, matching iOS. Filer IDs are real NY BOE COMMCAND filer IDs. Terms and next elections come from office-terms.json (OfficeTerms.kt). */
+/** One of a member's committees, or their own candidate filing, by its number on the State Board of Elections' list. */
+data class Committee(val name: String, val filerId: String)
+
+/** Static Town Board roster — grades are informal and hardcoded, matching iOS. A member's committees are every one they have had for a Town race, as on the website. Terms and next elections come from office-terms.json (OfficeTerms.kt). */
 data class ScorecardMember(
     val name: String,
     val role: String,
     val grade: String,
     val superlative: String,
-    val committeeName: String,
-    val filerId: String,
+    val committees: List<Committee>,
     /** Official Town headshot, same source iOS uses. */
     val photoUrl: String? = null,
-)
+) {
+    val filerIds: List<String> get() = committees.map { it.filerId }
+}
 
 val currentCouncilMembers = listOf(
     ScorecardMember(
         "Honorable Jerome Halpin", "Riverhead Town Supervisor", "B-", "The Budget Referee",
-        "Friends of Jerry Halpin", "506796",
+        listOf(Committee("Friends of Jerry Halpin", "506796")),
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3086",
     ),
     ScorecardMember(
         "Kenneth Rothwell", "Councilman", "C+", "The Process Hawk",
-        "Friends of Ken Rothwell", "154927",
+        listOf(Committee("Friends of Ken Rothwell", "154927"), Committee("Ken Rothwell Supervisor filing", "154926")),
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=186",
     ),
     ScorecardMember(
         "Joann Waski", "Councilwoman", "B-", "The Community Anchor",
-        "Friends of Joann Waski", "320293",
+        listOf(Committee("Friends of Joann Waski", "320293")),
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=195",
     ),
     ScorecardMember(
         "Robert \"Bob\" Kern", "Councilman", "C", "The Detail Driver",
-        "Friends of Robert Kern", "527501",
+        listOf(Committee("Friends of Robert Kern", "527501"), Committee("Friends of Bob Kern", "154941")),
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3106",
     ),
     ScorecardMember(
         "Denise Merrifield", "Councilwoman", "C", "The Community Listener",
-        "Committee to Elect Denise Merrifield", "319756",
+        // Two committees share this name: a new one, and the one from the 2023 race.
+        listOf(Committee("Committee to Elect Denise Merrifield", "602664"), Committee("Committee to Elect Denise Merrifield", "319756")),
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=193",
     ),
 )
@@ -53,6 +58,7 @@ data class RaisedRow(
 @Serializable
 data class ContributionRow(
     val filer_id: String,
+    val filing_sched_abbrev: String? = null,
     val cntrbr_type_desc: String? = null,
     val flng_ent_name: String? = null,
     val flng_ent_first_name: String? = null,
@@ -77,11 +83,15 @@ data class LoanTotalRow(
     val amount: String? = null,
 )
 
+/** One committee's report and schedule. Every report is listed, so a latest one with nothing owed reads as nothing. */
 @Serializable
-data class OutstandingLoanRow(
+data class ReportScheduleRow(
     val filer_id: String,
     val election_year: String? = null,
-    val amount: String? = null,
+    val filing_desc: String? = null,
+    val filing_sched_abbrev: String? = null,
+    /** What is still owed, on Schedule N rows. */
+    val still_owed: String? = null,
 )
 
 data class TopContribution(
@@ -143,7 +153,8 @@ data class ScorecardResult(
     val scottPointeContributions: List<TopContribution>,
     val loansReceivedTotal: Double?,
     val outstandingLoanBalance: Double?,
-    val outstandingLoanYear: String?,
+    /** The report the balance is read from, e.g. "2026 27-Day Post-General". */
+    val outstandingLoanReport: String?,
     val daysUntilElection: Long?,
     /** Direct contributions by calendar/election year, most recent first, excluding the current cycle. */
     val historicalByYear: List<CycleBreakdown>,

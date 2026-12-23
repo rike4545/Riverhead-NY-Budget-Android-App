@@ -8,9 +8,9 @@ import com.riverheadny.budget.data.models.EmployeeDonorMatch
 import com.riverheadny.budget.data.models.IndividualContributionRow
 import com.riverheadny.budget.data.models.LoanTotalRow
 import com.riverheadny.budget.data.models.OfficeTerms
-import com.riverheadny.budget.data.models.OutstandingLoanRow
 import com.riverheadny.budget.data.models.PayrollRecordRaw
 import com.riverheadny.budget.data.models.RaisedRow
+import com.riverheadny.budget.data.models.ReportScheduleRow
 import com.riverheadny.budget.data.models.ScorecardMember
 import com.riverheadny.budget.data.models.ScorecardResult
 import com.riverheadny.budget.data.models.TopContribution
@@ -65,7 +65,7 @@ class ScorecardRepository {
         terms: OfficeTerms? = null,
     ): List<ScorecardResult> =
         withContext(Dispatchers.IO) {
-            val filerIds = members.map { it.filerId }.distinct()
+            val filerIds = members.flatMap { it.filerIds }.distinct()
             val inClause = filerIds.joinToString(",") { "'$it'" }
 
             val raisedRows = fetchRows<RaisedRow>(
@@ -76,12 +76,13 @@ class ScorecardRepository {
                     "\$group" to "filer_id",
                 ),
             )
-            val contributionRows = fetchRows<ContributionRow>(
+            // Schedules A to C are gifts; G is transfers, read here to see which came from the member's own committees.
+            val itemizedRows = fetchRows<ContributionRow>(
                 resource = "4j2b-6a2j.json",
                 params = mapOf(
-                    "\$select" to "filer_id,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,sched_date",
-                    "\$where" to "filer_id in ($inClause) and $electionYearClause and filing_sched_abbrev in('A','B','C')",
-                    "\$limit" to "5000",
+                    "\$select" to "filer_id,filing_sched_abbrev,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,sched_date",
+                    "\$where" to "filer_id in ($inClause) and $electionYearClause and filing_sched_abbrev in('A','B','C','G')",
+                    "\$limit" to "50000",
                 ),
             )
             // Per (filer, election_year, contributor type) so current-cycle and historical
@@ -105,30 +106,24 @@ class ScorecardRepository {
                     "\$group" to "filer_id",
                 ),
             )
-            // Schedule N = Outstanding Liabilities/Loans, re-reported as a running balance every
-            // filing year — summing across years double-counts, so we take only the most recent
-            // election_year's balance. Its sched_date is NOT reliable for finding "most recent":
-            // NY BOE carries the loan's original transaction date forward on every re-report, so a
-            // balance re-stated in a 2026 filing can still show a 2021 sched_date.
-            val outstandingRows = fetchRows<OutstandingLoanRow>(
+            // Every report and schedule, with what Schedule N says is still owed (CampaignMath.kt).
+            val reportRows = fetchRows<ReportScheduleRow>(
                 resource = "e9ss-239a.json",
                 params = mapOf(
-                    "\$select" to "filer_id,election_year,sum(org_amt) as amount",
-                    "\$where" to "filer_id in ($inClause) and $electionYearClause and filing_sched_abbrev='N'",
-                    "\$group" to "filer_id,election_year",
-                    "\$order" to "election_year DESC",
+                    "\$select" to "filer_id,election_year,filing_desc,filing_sched_abbrev,sum(owed_amt) as still_owed",
+                    "\$where" to "filer_id in ($inClause) and $electionYearClause",
+                    "\$group" to "filer_id,election_year,filing_desc,filing_sched_abbrev",
+                    "\$limit" to "50000",
                 ),
             )
 
-            val raisedByFiler = raisedRows.associateBy { it.filer_id }
-            val contributionsByFiler = contributionRows.groupBy { it.filer_id }
-            val typeRowsByFiler = typeRows.groupBy { it.filer_id }
-            val loanTotalByFiler = loanTotalRows.associateBy { it.filer_id }
-            val latestOutstandingByFiler = outstandingRows.groupBy { it.filer_id }.mapValues { it.value.first() }
-
             members.map { member ->
-                val rows = contributionsByFiler[member.filerId].orEmpty()
-                val memberTypeRows = typeRowsByFiler[member.filerId].orEmpty()
+                val ids = member.filerIds.toSet()
+                val itemized = itemizedRows.filter { it.filer_id in ids }
+                val rows = itemized.filter { it.filing_sched_abbrev != "G" }
+                val memberTypeRows = typeRows.filter { it.filer_id in ids }
+                val raised = raisedRows.filter { it.filer_id in ids }
+                val loansReceived = loanTotalRows.filter { it.filer_id in ids }.mapNotNull { it.amount?.toDoubleOrNull() }
                 val currentCycle = buildCycleBreakdown(
                     label = currentCycleYear,
                     rows = memberTypeRows.filter { it.election_year == currentCycleYear },
@@ -138,18 +133,19 @@ class ScorecardRepository {
                     .groupBy { it.election_year ?: "Unknown" }
                     .map { (year, rows) -> buildCycleBreakdown(label = year, rows = rows) }
                     .sortedByDescending { it.label }
-                val outstanding = latestOutstandingByFiler[member.filerId]
+                val owed = owedAtLatestReport(reportRows.filter { it.filer_id in ids })
 
                 ScorecardResult(
                     member = member,
-                    lifetimeRaisedTotal = raisedByFiler[member.filerId]?.total_raised?.toDoubleOrNull(),
-                    lastReported = raisedByFiler[member.filerId]?.last_reported,
+                    lifetimeRaisedTotal = raised.mapNotNull { it.total_raised?.toDoubleOrNull() }
+                        .takeIf { it.isNotEmpty() }?.sum()?.minus(ownTransfers(itemized, member.committees)),
+                    lastReported = raised.mapNotNull { it.last_reported }.maxOrNull(),
                     currentCycle = currentCycle,
                     petrocelliContributions = rows.filter { isPetrocelliContribution(it) }.map { it.toTopContribution() },
                     scottPointeContributions = rows.filter { isScottPointeRelatedContribution(it) }.map { it.toTopContribution() },
-                    loansReceivedTotal = loanTotalByFiler[member.filerId]?.amount?.toDoubleOrNull(),
-                    outstandingLoanBalance = outstanding?.amount?.toDoubleOrNull(),
-                    outstandingLoanYear = outstanding?.election_year,
+                    loansReceivedTotal = loansReceived.takeIf { it.isNotEmpty() }?.sum(),
+                    outstandingLoanBalance = owed?.amount,
+                    outstandingLoanReport = owed?.report,
                     daysUntilElection = terms?.nextElection(member.name)?.let(::daysUntil),
                     historicalByYear = historicalByYear,
                 )
@@ -262,16 +258,16 @@ class ScorecardRepository {
         members: List<ScorecardMember> = currentCouncilMembers,
         payrollRecords: List<PayrollRecordRaw>,
     ): List<EmployeeDonorMatch> = withContext(Dispatchers.IO) {
-        val filerIds = members.map { it.filerId }.distinct()
+        val filerIds = members.flatMap { it.filerIds }.distinct()
         val inClause = filerIds.joinToString(",") { "'$it'" }
-        val committeeByFiler = members.associateBy({ it.filerId }, { it.committeeName to it.name })
+        val committeeByFiler = members.flatMap { m -> m.committees.map { it.filerId to (it.name to m.name) } }.toMap()
 
         val contributions = fetchRows<IndividualContributionRow>(
             resource = "4j2b-6a2j.json",
             params = mapOf(
                 "\$select" to "filer_id,election_year,filing_desc,flng_ent_first_name,flng_ent_last_name,org_amt,sched_date,cntrbr_type_desc",
                 "\$where" to "filer_id in ($inClause) and $electionYearClause and filing_sched_abbrev in('A','B','C') and cntrbr_type_desc='Individual'",
-                "\$limit" to "5000",
+                "\$limit" to "50000",
             ),
         )
 

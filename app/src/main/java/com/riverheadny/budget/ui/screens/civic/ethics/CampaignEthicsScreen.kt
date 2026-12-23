@@ -31,17 +31,14 @@ import com.riverheadny.budget.ui.screens.civic.InfoSectionCard
 
 private data class DonationExample(val label: String, val amount: Int)
 
-// Riverhead Town-race contribution limits under NY Election Law § 14-114, computed by the
-// Business Council of NYS from the registered-voter-count formula. Published August 2022, so it
-// reflects that cycle's registered-voter count, not necessarily the current one — voter rolls
-// (and therefore these dollar caps) shift over time, so treat this as a concrete recent
-// reference point rather than this exact cycle's number. Confirm the current figure with the
-// Suffolk County Board of Elections' own Comprehensive Limits Report before relying on it.
+// The Town of Riverhead line of the Suffolk County Board of Elections' "Campaign Contribution
+// Limit Index for 2026" (April 23, 2026). The County sets the limits each year from its voter
+// counts. The same figures as the website's lib/campaign-finance.ts.
 private data class ContributionLimit(val individual: Double, val family: Double)
-private const val LIMITS_AS_OF_YEAR = 2022
-private val generalElectionLimit = ContributionLimit(individual = 1109.30, family = 5546.50)
-private val democraticPrimaryLimit = ContributionLimit(individual = 1000.00, family = 1538.00)
-private val republicanPrimaryLimit = ContributionLimit(individual = 1000.00, family = 2000.75)
+private const val LIMITS_AS_OF_YEAR = 2026
+private val generalElectionLimit = ContributionLimit(individual = 1219.30, family = 6096.50)
+private val democraticPrimaryLimit = ContributionLimit(individual = 1000.00, family = 1685.75)
+private val republicanPrimaryLimit = ContributionLimit(individual = 1000.00, family = 2148.50)
 
 private val examples = listOf(
     DonationExample("Donation #1", 225),
@@ -240,7 +237,7 @@ fun CampaignEthicsScreen() {
 
         InfoSectionCard("What NY Law Actually Limits") {
             Text(
-                "This is the general shape of the law (NY Election Law § 14-114) — those formulas produce an actual dollar cap once you know the district's registered-voter count. For a Riverhead Town race, the Business Council of New York State computed that cap as of $LIMITS_AS_OF_YEAR:",
+                "This is the general shape of the law (NY Election Law § 14-114) — those formulas produce an actual dollar cap once you know the district's registered-voter count. For a Riverhead Town race, the Suffolk County Board of Elections' $LIMITS_AS_OF_YEAR index gives:",
                 style = MaterialTheme.typography.bodyMedium,
             )
             ContributionLimitRow("General election", generalElectionLimit)
@@ -264,7 +261,7 @@ fun CampaignEthicsScreen() {
             )
             HighlightBox(
                 title = "Treat this as a reference point",
-                message = "Registered-voter counts (and therefore these dollar caps) shift over time. Confirm the up-to-date figure with the Suffolk County Board of Elections' own Comprehensive Limits Report before treating any specific donor or committee as over or under the line. Source: Business Council of New York State, \"NYS Campaign Contribution Limits\".",
+                message = "The County sets these every year from its voter counts, so check the index for the year of the race before treating any donor or committee as over or under the line. Source: Suffolk County Board of Elections, \"Campaign Contribution Limit Index for 2026\" (April 23, 2026).",
             )
         }
 

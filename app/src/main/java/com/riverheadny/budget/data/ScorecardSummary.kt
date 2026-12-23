@@ -22,7 +22,7 @@ fun buildCandidateSummary(result: ScorecardResult): String {
     } ?: ""
 
     sentences += if (cycle.donorCount > 0) {
-        "${member.name.shortName()} has raised ${currency(cycle.raised)} from ${cycle.donorCount} donor${if (cycle.donorCount == 1) "" else "s"} this cycle$electionClause."
+        "${member.name.shortName()} has raised ${currency(cycle.raised)} in ${cycle.donorCount} itemized contribution${if (cycle.donorCount == 1) "" else "s"} this cycle$electionClause."
     } else {
         "${member.name.shortName()} has no reported contributions for the ${cycle.label} cycle yet$electionClause."
     }
@@ -38,7 +38,7 @@ fun buildCandidateSummary(result: ScorecardResult): String {
     sentences += when {
         (result.outstandingLoanBalance ?: 0.0) > 0 ->
             "The campaign is carrying ${currency(result.outstandingLoanBalance!!)} in outstanding loans" +
-                (result.outstandingLoanYear?.let { " as of the $it filing." } ?: ".")
+                (result.outstandingLoanReport?.let { " as of its $it report." } ?: ".")
         (result.loansReceivedTotal ?: 0.0) > 0 ->
             "The campaign has taken loans totaling ${currency(result.loansReceivedTotal!!)} over time, none currently outstanding."
         else -> "No campaign loans on file."
