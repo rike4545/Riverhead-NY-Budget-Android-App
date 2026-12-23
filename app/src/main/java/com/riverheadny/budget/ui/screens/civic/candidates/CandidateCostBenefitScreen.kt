@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.PageColumn
+import com.riverheadny.budget.ui.components.SupervisorResultCard
 import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.CardSurface
 import com.riverheadny.budget.ui.theme.MutedText
@@ -149,8 +150,10 @@ fun CandidateCostBenefitScreen() {
         HeroCard(
             eyebrow = "Civic",
             title = "Candidate proposals: cost & benefit",
-            body = "November 3, 2026 · Town Supervisor · the only Town seat on this ballot. $DISCLAIMER",
+            body = "November 3, 2026 · Town Supervisor · the only Town seat on that ballot. $DISCLAIMER",
         )
+
+        SupervisorResultCard()
 
         CANDIDATES.forEach { CandidateCard(it) }
         SynthesisCard()

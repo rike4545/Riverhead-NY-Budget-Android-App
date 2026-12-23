@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.PageColumn
+import com.riverheadny.budget.ui.components.rememberOfficeTerms
 import com.riverheadny.budget.ui.theme.BrandCoral
 import com.riverheadny.budget.ui.theme.BrandGold
 import com.riverheadny.budget.ui.theme.BrandMint
@@ -149,7 +150,10 @@ fun OfficialsPensionsScreen() {
             PensionStatus.Review -> 4
         }
     }
-    val pensionCount = officials.count { it.status == PensionStatus.Pension }
+    // The list also covers a former Supervisor, who is not counted as in office.
+    val inOffice = officials.filterNot { it.office.startsWith("Former") }
+    val pensionCount = inOffice.count { it.status == PensionStatus.Pension }
+    val terms = rememberOfficeTerms()
 
     PageColumn {
         HeroCard(
@@ -159,8 +163,8 @@ fun OfficialsPensionsScreen() {
         )
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            StatTile("Officials reviewed", officials.size.toString())
-            StatTile("Collect a pension while serving", pensionCount.toString())
+            StatTile("In office now", inOffice.size.toString())
+            StatTile("Of them collect a pension", pensionCount.toString())
         }
 
         ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
@@ -173,7 +177,21 @@ fun OfficialsPensionsScreen() {
             }
         }
 
-        ordered.forEach { OfficialCard(it) }
+        ordered.forEach { OfficialCard(it, terms?.endsLine(it.name)) }
+
+        ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("The 2026 Supervisor election", fontWeight = FontWeight.SemiBold, color = BrandNavy)
+                Text(
+                    "Jerry Halpin was re-elected on November 3, 2026, over Council Member Kenneth Rothwell, 6,779 to 6,152 in the County’s unofficial count. The new two-year term starts January 1, 2027. New York’s move to even-year local elections put the office on the ballot just a year after the last race.",
+                    style = MaterialTheme.typography.bodySmall, color = Color.DarkGray,
+                )
+                Text(
+                    "Sources: Suffolk County Board of Elections, unofficial results for November 3, 2026 · NYS Board of Elections, even-year local-elections guidance (2025).",
+                    color = MutedText, style = MaterialTheme.typography.labelSmall,
+                )
+            }
+        }
     }
 }
 
@@ -186,13 +204,14 @@ private fun StatTile(label: String, value: String) {
 }
 
 @Composable
-private fun OfficialCard(o: Official) {
+private fun OfficialCard(o: Official, termLine: String?) {
     ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(o.name, fontWeight = FontWeight.Bold, color = BrandNavy)
                     Text("${o.office} · ${o.party}", color = MutedText, style = MaterialTheme.typography.labelSmall)
+                    termLine?.let { Text(it, color = MutedText, style = MaterialTheme.typography.labelSmall) }
                 }
             }
             Text(
