@@ -102,9 +102,10 @@ private val topics = listOf(
                 WebParityRoute("A 0% or 1% levy for 2027", "/zero-percent-2027/", "What holding the 2027 levy increase to zero or one percent would take."),
                 WebParityRoute("IDA tax breaks", "/ida/", "What the Riverhead Industrial Development Agency’s projects were spared in taxes, paid back in PILOTs and reported in jobs."),
             )),
-            WebParitySection("Other household bills", listOf(
+            WebParitySection("Household budgets", listOf(
                 WebParityRoute("Energy bills and Albany", "/energy-bills/", "What the State Comptroller found about rising utility bills, what it means for LIPA and National Grid customers, and what the Legislature could do."),
                 WebParityRoute("Optimum cable franchise and Verizon", "/cable-franchise/", "The 2016 Optimum franchise terms, the fees the Town receives, when it is due for renewal, and whether Verizon could compete."),
+                WebParityRoute("Social Security and Riverhead", "/social-security/", "What the 2026 Trustees Report says about a shortfall in 2032, and what it would mean for Riverhead households and the Town."),
             )),
         ),
     ),
@@ -121,6 +122,7 @@ private val topics = listOf(
             )),
             WebParitySection("Forecasts and what-ifs", listOf(
                 WebParityRoute("2027 forecast", "/predict-2027/", "This site’s September model beside the Tentative, Preliminary and adopted 2027 budget."),
+                WebParityRoute("Three-year outlook, 2028 to 2030", "/three-year-outlook/", "This site’s own projection of the General Fund: what today’s services would cost, with sliders to test it."),
                 WebParityRoute("Ways to cut 2027 spending", "/spending-reduction-2027/", "How the retirement incentive and sourced line trims could have closed the gap the website’s September model projected."),
                 WebParityRoute("Try your own budget", "/scenarios/", "Close the gap between projected 2027 spending and the tax cap with your own mix of trims, savings and revenue."),
             )),
@@ -145,6 +147,7 @@ private val topics = listOf(
                 WebParityRoute("Savings and reserves", "/reserves/", "The Town’s savings, its own minimum, the rules of nearby towns, and what spending some would do."),
                 WebParityRoute("How savings were used", "/fund-balance-draws/", "Every 2026 resolution that spent savings beyond what the adopted budget set aside."),
                 WebParityRoute("Projects and borrowing", "/capital-debt/", "Every bond and note outstanding, the repayment schedule, and a borrowing calculator."),
+                WebParityRoute("Capital spending, 2019 to 2025", "/capital-spending/", "Where \$41.5 million went, who paid for it, and how the Town’s reports to the State compare with the audits."),
                 WebParityRoute("Credit rating", "/credit-rating/", "Riverhead’s Moody’s rating beside other Suffolk towns, and what moves a rating."),
             )),
             WebParitySection("Results over time", listOf(
@@ -232,10 +235,11 @@ private val topics = listOf(
                 WebParityRoute("Downtown Pattern Book", "/pattern-book/", "The 2021 downtown design guide, why it was never written into the zoning code, and why doing that now may be a hard sell."),
                 WebParityRoute("Downtown Arts District", "/arts-district/", "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life."),
             )),
-            WebParitySection("Other Town sites", listOf(
+            WebParitySection("Elsewhere in Town", listOf(
                 WebParityRoute("EPCAL at Calverton", "/epcal/", "Where the failed sale of the Town’s Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
                 WebParityRoute("New Justice Court at 200 Howell", "/justice-court/", "The plan to turn the former Town Hall into the Justice Court, its \$6.5 million bond, and the grants that could help."),
                 WebParityRoute("The former armory and the YMCA", "/armory/", "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent."),
+                WebParityRoute("WoodSpring Suites rezoning", "/woodspring-hotel/", "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows."),
             )),
             WebParitySection("Plans and housing", listOf(
                 WebParityRoute("Comprehensive Plan tracker", "/comprehensive-plan/", "Which 2024 Comprehensive Plan recommendations the Town Board has adopted, and which show no action."),

@@ -60,7 +60,7 @@ record, the **Source Trail** (which document backs each number), retirement
 waivers, and links to the Town's own pages.
 
 ### The website's pages
-**All topics,** in the More tab, lists all 102 entries in the website's menu
+**All topics,** in the More tab, lists all 106 entries in the website's menu
 (December 23, 2026) under its nine topics and in its colors, with a search of their
 names and descriptions. A page opens on the website. *Search all records* opens the
 app's own search, which covers budget lines, pay, votes and the pages of the Town's
