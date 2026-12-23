@@ -1,43 +1,74 @@
 #!/usr/bin/env node
-// Keep Android's fallback directory in exact parity with the canonical web nav.
-// The web app owns the route list; this check reads SiteNav.tsx directly so a
-// new, removed, or renamed destination cannot silently disappear on Android.
+// Keep Android's list of the website's pages the same as the website's menu.
+// The website owns the menu (web/lib/site-menu.ts); this reads it directly, so a
+// page that is added or removed there cannot silently be missing here. A missing
+// or extra page fails the check. A page that only has another name or place on
+// the website is listed, and does not fail it.
 
 import { readFileSync } from 'node:fs';
 
-const siteNavPath = process.argv[2] ?? 'web-source/web/components/SiteNav.tsx';
+const menuPath = process.argv[2] ?? 'web-source/web/lib/site-menu.ts';
 const androidPath = 'app/src/main/java/com/riverheadny/budget/ui/screens/more/WebParityScreen.kt';
 
 function unique(values) {
   return [...new Set(values)];
 }
 
-const siteNav = readFileSync(siteNavPath, 'utf8');
-const start = siteNav.indexOf('const PRIMARY:');
-const end = siteNav.indexOf('const linkStyle');
-if (start < 0 || end <= start) {
-  throw new Error(`Could not locate PRIMARY and GROUPS in ${siteNavPath}`);
+/** Each page in order, as { title, path, place }, from a pattern that finds a topic, a section or a page. */
+function pages(source, pattern) {
+  let topic = '';
+  let section = '';
+  const found = [];
+  for (const { groups } of source.matchAll(pattern)) {
+    if (groups.topic) { topic = groups.topic; section = ''; }
+    else if (groups.section) section = groups.section;
+    else found.push({ title: groups.title, path: groups.path, place: [topic, section].filter(Boolean).join(' > ') });
+  }
+  return found;
 }
-const navSource = siteNav.slice(start, end);
-const webRoutes = [...navSource.matchAll(/\$\{base\}(\/[^\x60]+)/g)].map((match) => match[1]);
-const androidSource = readFileSync(androidPath, 'utf8');
-const androidRoutes = [...androidSource.matchAll(/WebParityRoute\(\s*"[^"]+"\s*,\s*"([^"]+)"/g)]
-  .map((match) => match[1]);
 
-const webUnique = unique(webRoutes);
-const androidUnique = unique(androidRoutes);
-const duplicateWeb = webRoutes.filter((route, index) => webRoutes.indexOf(route) !== index);
-const duplicateAndroid = androidRoutes.filter((route, index) => androidRoutes.indexOf(route) !== index);
-const missing = webUnique.filter((route) => !androidUnique.includes(route));
-const extra = androidUnique.filter((route) => !webUnique.includes(route));
+const menu = readFileSync(menuPath, 'utf8');
+const start = menu.indexOf('export const PRIMARY');
+const end = menu.indexOf('export const QUICK');
+if (start < 0 || end <= start) {
+  throw new Error(`Could not find PRIMARY and GROUPS in ${menuPath}`);
+}
+const web = pages(
+  menu.slice(start, end),
+  /\{ label: '(?<topic>[^']+)', key:|\{ title: '(?<section>[^']+)', links:|\['(?<title>[^']+)', `\$\{base\}(?<path>\/[^`]+)`\]/g,
+);
+const android = pages(
+  readFileSync(androidPath, 'utf8'),
+  /WebParityTopic\(\s*"(?<topic>[^"]+)"|WebParitySection\(\s*"(?<section>[^"]+)"|WebParityRoute\(\s*"(?<title>[^"]+)"\s*,\s*"(?<path>[^"]+)"/g,
+);
+// Counted a second way, so a page written in some other form is noticed rather than skipped.
+const links = (menu.slice(start, end).match(/\$\{base\}\//g) ?? []).length;
+if (web.length !== links) {
+  throw new Error(`Read ${web.length} pages from ${menuPath}, which links to ${links}`);
+}
 
-console.log(`Canonical web navigation: ${webRoutes.length} routes (${webUnique.length} unique)`);
-console.log(`Android fallback catalog: ${androidRoutes.length} routes (${androidUnique.length} unique)`);
-if (duplicateWeb.length || duplicateAndroid.length || missing.length || extra.length) {
-  if (duplicateWeb.length) console.error(`Duplicate web routes: ${unique(duplicateWeb).join(', ')}`);
-  if (duplicateAndroid.length) console.error(`Duplicate Android routes: ${unique(duplicateAndroid).join(', ')}`);
-  if (missing.length) console.error(`Missing on Android: ${missing.join(', ')}`);
-  if (extra.length) console.error(`No longer in web navigation: ${extra.join(', ')}`);
+const webRoutes = web.map((page) => page.path);
+const androidRoutes = android.map((page) => page.path);
+const repeated = (routes) => unique(routes.filter((route, index) => routes.indexOf(route) !== index));
+const problems = [
+  ['Twice in the website menu', repeated(webRoutes)],
+  ['Twice on Android', repeated(androidRoutes)],
+  ['Missing on Android', webRoutes.filter((route) => !androidRoutes.includes(route))],
+  ['No longer in the website menu', androidRoutes.filter((route) => !webRoutes.includes(route))],
+].filter(([, routes]) => routes.length);
+
+console.log(`Website menu: ${web.length} pages`);
+console.log(`Android: ${android.length} pages`);
+
+for (const page of android) {
+  const same = web.find((other) => other.path === page.path);
+  if (!same) continue;
+  if (same.title !== page.title) console.log(`Named differently: ${page.path} is “${same.title}” on the website, “${page.title}” here`);
+  if (same.place !== page.place) console.log(`Placed differently: ${page.path} is under ${same.place} on the website, ${page.place} here`);
+}
+
+if (problems.length) {
+  for (const [what, routes] of problems) console.error(`${what}: ${routes.join(', ')}`);
   process.exit(1);
 }
-console.log('Android fallback catalog exactly matches the canonical web navigation.');
+console.log('Android lists every page in the website menu.');

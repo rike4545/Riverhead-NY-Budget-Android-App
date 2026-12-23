@@ -28,7 +28,7 @@ jobs:
           path: web-source
 
       - name: Verify Android web-feature parity
-        run: node scripts/verify-web-parity.mjs web-source/web/components/SiteNav.tsx
+        run: node scripts/verify-web-parity.mjs web-source/web/lib/site-menu.ts
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6

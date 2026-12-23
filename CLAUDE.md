@@ -24,10 +24,15 @@ app follows for screens and tab names.
   NavHost, with one ViewModel per data screen.
 - `app/src/main/assets/data/`: bundled JSON, copied from the website's
   `web/public/data/`.
-- `ui/screens/more/WebParityScreen.kt`: the catalog of every website page,
-  opened in a web view (96 routes as of December 12, 2026).
+- `ui/screens/more/WebParityScreen.kt`: the catalog of every website page, in
+  the website's nine topics and their colors (102 pages as of December 23,
+  2026). A page opens in the browser.
 - `scripts/verify-web-parity.mjs`: checks that catalog against the website's
-  `web/components/SiteNav.tsx`.
+  menu, `web/lib/site-menu.ts`. A missing or extra page fails; a different name
+  or place is only listed.
+- `data/models/OfficeTerms.kt`: who holds each elected office, and until when,
+  read from the synced `office-terms.json`. Never type a term's dates into a
+  screen.
 - `.github/workflows/`: `android.yml` (parity check, then build) and
   `sync-web-data.yml` (daily copy of shared datasets from the website).
 - `.claude/agents/`: `riverhead-domain-expert` (figures and framing) and
@@ -37,7 +42,7 @@ app follows for screens and tab names.
 
 ```bash
 # Parity check (node only). Needs a checkout of the website repo.
-node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/components/SiteNav.tsx
+node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/lib/site-menu.ts
 
 # Build and unit tests (needs JDK 17 and the Android SDK)
 ./gradlew --no-daemon testDebugUnitTest assembleDebug
@@ -87,8 +92,9 @@ draft PR and read the checks. There are no unit tests yet, so
 - This repo is private, so CI bills Actions minutes. A job that ends in seconds
   with no runner means the account's minutes or spending limit ran out, not that
   the code failed.
-- Don't hand-edit `assets/data/budget-supplement/{lines,outliers,reductions}.json`
-  or `assets/data/payroll/{records,titles-by-year}.json`. The daily sync
+- Don't hand-edit `assets/data/budget-supplement/{lines,outliers,reductions}.json`,
+  `assets/data/payroll/{records,titles-by-year}.json` or
+  `assets/data/office-terms.json`. The daily sync
   overwrites them from the website, whose `shared-data/manifest.json` lists
   them. Other bundled data is copied by hand, so check it against the website's
   current file before trusting it.
