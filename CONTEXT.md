@@ -21,10 +21,10 @@ Expected: `BUILD SUCCESSFUL`. Same command as CI (`android.yml`). Data syncs dai
 ## Open questions / deferred
 - Navigation Compose stays on 2.9.5: 2.10 needs AGP 9.1 and compileSdk 37.
 - The tax calculator shows General Town and Highway only; sewer, refuse and equalization figures come back once traced to an official 2027 record.
-- Two sentences still call the 2027 police contracts unsettled, but the Board approved both on November 17, 2026 (Resolutions 2026-1020 and 2026-1021): `SpendingReductionScreen.kt` ("About this package & scope") and `CandidateCostBenefitScreen.kt`. The website's wording is right; copy it.
+- `CandidateCostBenefitScreen.kt`, `BudgetGuideScreen.kt`, `SpendingReductionScreen.kt` and `CloseTheGap2027.kt` still present the 2027 levy as about $2.62M over the cap, a projection from before the budget was adopted on November 17, 2026. iOS and the website have the adopted wording.
 - GitHub lists this repo as public, but `CLAUDE.md` still calls it private and warns about billed Actions minutes.
 
 ## Pick up here
-No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: the two sentences above, then native screens for pages that still open on the website.
+No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: native screens for pages that still open on the website.
 
 _Last updated: 2026-12-23_

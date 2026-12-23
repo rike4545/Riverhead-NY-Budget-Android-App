@@ -50,7 +50,7 @@ private val CANDIDATES = listOf(
                 "Keep a tight lid on Town spending.",
                 "Directly attacks the ~\$2.62M by which the 2027 levy is projected to pierce the 2% tax cap. The app already identifies ~\$2.1M in firm, individually-sourced recurring trims — so “hold the line” is not an empty slogan; the line items exist.",
                 "Most of the budget base is personnel and mandated costs (pension, debt service, insurance) a freeze can't touch. Real restraint means audits, held vacancies, and deferred equipment — each trading a dollar saved for a service or a delayed repair.",
-                "The two largest cost drivers — the PBA and SOA contracts — expire 12/31/2026 and settle through binding arbitration, not a Supervisor's pen. Much of the 2027 payroll pressure is locked until those settle.",
+                "The two largest cost drivers, the PBA and SOA contracts, expire 12/31/2026. On November 17, 2026 the Board approved 2027–2030 stipulations for both: 3.75% a year, plus \$500 in 2027 (Resolutions 2026-1020 and 2026-1021). Those raises are now set by contract, not a Supervisor's pen.",
             ),
             CBPlank(
                 "Grow new tax dollars through economic development instead of raising the levy.",
@@ -114,7 +114,7 @@ private val CANDIDATES = listOf(
 
 private val COMMON = listOf(
     "Both run on tax-base growth over levy increases, and both promise spending restraint — on fiscal strategy they are more alike than different.",
-    "Both face the same unnamed constraint: the ~\$2.62M by which the 2027 levy is projected to pierce the tax cap, and the PBA/SOA contracts expiring 12/31/2026 that settle by binding arbitration.",
+    "Both face the same unnamed constraint: the ~\$2.62M by which the 2027 levy is projected to pierce the tax cap, and the PBA/SOA contracts expiring 12/31/2026 (settled on November 17, 2026: 3.75% a year plus \$500 in 2027).",
 )
 private val DIVERGENCE = listOf(
     "The incumbent's platform is mostly “hold and grow” — restraint plus development — which maps onto the identified trims but is slow on the revenue side.",
@@ -136,7 +136,7 @@ private val PRINCIPLES = listOf(
     "Adopt a rolling multi-year forecast" to "A 3–5 year projection of revenues, payroll, pension, and debt turns a surprise at adoption into a problem seen 18 months out, when small corrections still work.",
     "Set — and respect — a fund-balance target" to "The ~\$33.4M General Fund balance is a genuine strength; GFOA guidance is to hold at least ~two months of operating expenditures. That cushion is for emergencies and cash flow, not for buying down recurring costs.",
     "Treat a cap override as an exception, decided in the open" to "A deliberate override local law, adopted in public with the 60% vote on the record and a stated reason, is very different from backing into an increase. Overriding routinely is how the discipline erodes.",
-    "Go at the real cost drivers, with the data" to "The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. Prepare early and with comparables for the PBA/SOA arbitrations expiring 12/31/2026.",
+    "Go at the real cost drivers, with the data" to "The 2026 retirement incentive, police-overtime normalization, and the audited line-item increases in the Budget Supplement are where the recurring dollars are. The PBA and SOA contracts were settled on November 17, 2026 for 2027–2030, so prepare early and with comparables for the round after that.",
     "Diversify revenue honestly — but don't bank it early" to "Economic development, cost-aligned fees, and grants are legitimate offsets. The discipline is timing: base growth is real but slow, so it belongs in the multi-year plan, not as a same-year plug.",
 )
 private const val CITIZEN =
