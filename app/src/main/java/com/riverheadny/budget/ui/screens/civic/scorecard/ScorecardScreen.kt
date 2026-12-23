@@ -5,7 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -261,6 +264,7 @@ private fun MemberPhoto(member: ScorecardMember) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CurrentCycleCard(result: ScorecardResult, townPopulation: Int?) {
     val cycle = result.currentCycle
@@ -274,29 +278,24 @@ private fun CurrentCycleCard(result: ScorecardResult, townPopulation: Int?) {
     ) {
         Text("${cycle.label} ELECTION CYCLE", color = BrandNavy, fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelMedium)
 
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Column {
                 Text("Raised this cycle", color = MutedText, style = MaterialTheme.typography.labelSmall)
                 Text(currency(cycle.raised), fontWeight = FontWeight.Black, color = BrandNavy, style = MaterialTheme.typography.titleLarge)
             }
             result.lastReported?.let {
-                Column(horizontalAlignment = Alignment.End) {
+                Column {
                     Text("Last reported", color = MutedText, style = MaterialTheme.typography.labelSmall)
                     Text(it.take(10), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        KpiRow {
             KpiTile("Days to next election", daysToElectionLabel(result.daysUntilElection))
-            KpiTile(
-                // Itemized contributions, not people: one donor who gives twice is two.
-                "Average contribution",
-                cycle.avgDonationPerDonor?.let { currency(it) } ?: "—",
-                "${cycle.donorCount} itemized contribution${if (cycle.donorCount == 1) "" else "s"} this cycle",
-            )
+            KpiTile("Average contribution", cycle.avgDonationPerDonor?.let { currency(it) } ?: "—", contributionCount(cycle))
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        KpiRow {
             KpiTile("Raised per resident", perCapita?.let { "$${"%.2f".format(it)}" } ?: "—", townPopulation?.let { "of ${"%,d".format(it)} residents" })
             KpiTile("Lifetime total raised", result.lifetimeRaisedTotal?.let { currency(it) } ?: "—")
         }
@@ -316,13 +315,9 @@ private fun YearCard(year: CycleBreakdown) {
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        KpiRow {
             KpiTile(year.label, currency(year.raised))
-            KpiTile(
-                "Average contribution",
-                year.avgDonationPerDonor?.let { currency(it) } ?: "—",
-                "${year.donorCount} contribution${if (year.donorCount == 1) "" else "s"}",
-            )
+            KpiTile("Average contribution", year.avgDonationPerDonor?.let { currency(it) } ?: "—", contributionCount(year))
         }
         if (year.typeBreakdown.isNotEmpty()) {
             ContributorTypeBreakdownRow(year.typeBreakdown, year.raised)
@@ -356,6 +351,7 @@ private fun LoansCard(result: ScorecardResult) {
                         "Still owed" + (result.outstandingLoanReport?.let { " ($it report)" } ?: ""),
                         color = Color.DarkGray,
                         style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp), // the amount keeps its space, and this wraps
                     )
                     Text(currency(outstanding), color = Color(0xFF475569), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
                 }
@@ -381,9 +377,17 @@ private fun SummaryCallout(summary: String) {
     }
 }
 
+/** Itemized contributions, not people: one donor who gives twice is two. */
+private fun contributionCount(cycle: CycleBreakdown) = "${cycle.donorCount} contribution${if (cycle.donorCount == 1) "" else "s"}"
+
+/** Two figures side by side in equal halves, so neither one squeezes the other on a small phone or with large text. */
 @Composable
-private fun KpiTile(label: String, value: String, caption: String? = null) {
-    Column(modifier = Modifier.padding(4.dp)) {
+private fun KpiRow(tiles: @Composable RowScope.() -> Unit) =
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), content = tiles)
+
+@Composable
+private fun RowScope.KpiTile(label: String, value: String, caption: String? = null) {
+    Column(modifier = Modifier.weight(1f).padding(vertical = 4.dp)) {
         Text(label, color = MutedText, style = MaterialTheme.typography.labelSmall)
         Text(value, fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.bodyMedium)
         caption?.let { Text(it, color = MutedText, style = MaterialTheme.typography.labelSmall) }
@@ -408,6 +412,7 @@ private fun ContributorTypeBreakdownRow(breakdown: List<com.riverheadny.budget.d
                     "${bucket.type} (${bucket.donorCount})",
                     color = Color.DarkGray,
                     style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 Text(
                     currency(bucket.amount) + (share?.let { " (${"%.0f".format(it)}%)" } ?: ""),
