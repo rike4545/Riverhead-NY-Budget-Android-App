@@ -87,14 +87,14 @@ private val concepts = listOf(
     Concept(
         "One-time money vs. recurring costs",
         "Reserve draws, asset sales, settlements, and one-off grants help exactly once. Payroll, benefits, and routine services come back every year. Balancing a recurring cost with one-time money works this year and rebuilds the same hole next year. State law lets a town carry over a “reasonable amount” of fund balance and spend it mid-year, but only when actual and expected revenues plus that carryover genuinely exceed what the budget assumed.",
-        "Riverhead's unassigned fund balance could erase the entire projected 2027 tax-cap gap on paper — and the gap would return in 2028.",
+        "Riverhead's \$28.8M unassigned fund balance (of a \$33.3M General Fund balance, 2025 audit) could have erased this app’s whole September-model cap gap on paper, but it is one-time money against a cost that returns every year.",
         "Which part of this plan disappears after one year, and which costs still remain?",
         "Chapter 528 of the Laws of 2000",
     ),
     Concept(
         "The tax cap, and what an override actually is",
         "New York limits how much a town can raise its levy each year — the lesser of 2% or inflation, with adjustments for tax-base growth and certain exclusions. The Board can legally exceed it, but only by adopting an override local law first, in public, with a 60% vote. One step is easy to miss: the Town's chief fiscal officer must file a tax-cap form with the State Comptroller BEFORE the budget is adopted, so the levy limit is on record with the State ahead of the vote.",
-        "Riverhead adopted overrides in 2023, 2024, and 2026, and on current trends the 2027 levy pierces the cap again by about \$2.62M.",
+        "Riverhead adopted override laws for the 2023, 2024, 2025 and 2026 budgets. For 2027 this app’s September model projected the levy about \$2.32M over a 2% line, but the budget adopted on November 17, 2026 raised the levy across all funds 1.79%, and no override law is in the record. The question returns with the 2028 budget.",
         "What would this budget look like under the cap, what does the override fund — and what levy limit did the Town file with the Comptroller before adoption night?",
         "General Municipal Law §3-c (enacted 2011, effective for fiscal years beginning 2012)",
     ),

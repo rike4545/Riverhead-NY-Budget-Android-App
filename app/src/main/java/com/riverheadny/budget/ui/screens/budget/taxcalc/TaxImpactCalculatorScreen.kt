@@ -325,7 +325,7 @@ private fun SourcesCard() {
         )
         Text("• Base levy: the $BASE_LEVY_YEAR adopted General Fund tax levy of ${usd(BASE_LEVY)}.", style = MaterialTheme.typography.labelSmall, color = MutedText)
         Text("• Total taxable AV: derived from the levy ÷ rate. County, school, fire district, and special district levies are separate and are NOT included.", style = MaterialTheme.typography.labelSmall, color = MutedText)
-        Text("• This calculator models the General Fund levy only. The actual 2027 budget will include a formal tax cap calculation. Confirm your assessed value on your tax bill; it may differ from the slider default.", style = MaterialTheme.typography.labelSmall, color = MutedText)
+        Text("• This calculator models the General Fund levy only. The Town files its tax cap calculation with the State Comptroller and doesn't print it in the budget. Confirm your assessed value on your tax bill; it may differ from the slider default.", style = MaterialTheme.typography.labelSmall, color = MutedText)
     }
 }
 

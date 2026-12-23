@@ -121,7 +121,7 @@ private val topics = listOf(
             )),
             WebParitySection("Forecasts and what-ifs", listOf(
                 WebParityRoute("2027 forecast", "/predict-2027/", "This site’s September model beside the Tentative, Preliminary and adopted 2027 budget."),
-                WebParityRoute("Ways to cut 2027 spending", "/spending-reduction-2027/", "How the retirement incentive and sourced line trims could close the projected tax-cap gap."),
+                WebParityRoute("Ways to cut 2027 spending", "/spending-reduction-2027/", "How the retirement incentive and sourced line trims could have closed the gap the website’s September model projected."),
                 WebParityRoute("Try your own budget", "/scenarios/", "Close the gap between projected 2027 spending and the tax cap with your own mix of trims, savings and revenue."),
             )),
             WebParitySection("Neighboring towns", listOf(

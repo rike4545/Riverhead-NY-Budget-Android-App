@@ -76,7 +76,7 @@ private val townSupervisorCandidates = listOf(
             CandidateLink("Website", "https://www.friendsofkenrothwell.com/"),
             CandidateLink("Facebook", "https://www.facebook.com/p/Friends-of-Ken-Rothwell-Riverhead-Town-Council-100065600135011/"),
         ),
-        background = "Current Town Councilman (appointed Jan. 2021, elected since) and licensed funeral director. Nominated by the Riverhead Republican Committee in February 2026 and also seeking the Conservative Party line. Note: his campaign website still shows content from his prior Town Council races as of this writing, not yet fully updated for the Supervisor race.",
+        background = "Current Town Councilman (appointed Jan. 2021, elected since) and licensed funeral director. Nominated by the Riverhead Republican Committee in February 2026, and ran on the Republican and Conservative lines.",
         platform = listOf(
             "Lower the cost of taxes — the campaign's stated top issue.",
             "Make each Town department more self-sustaining to reduce the burden on taxpayers.",

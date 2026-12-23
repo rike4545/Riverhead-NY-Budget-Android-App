@@ -6,11 +6,14 @@ import kotlinx.serialization.Serializable
  * The line-by-line 2027 projection built from the 2026 Adopted Budget
  * (data/budget-2027-prediction.json and data/budget-2027-lines.json).
  *
- * This is a model, not a Town document — the Town has adopted no 2027 budget. The file carries
+ * This is a model made in September 2026, before the Town Board adopted the 2027 budget on
+ * November 17, 2026, and not a Town document. Both files are copies of the website's archived
+ * September model (budget-2027-prediction-september.json and budget-2027-lines-september.json);
+ * the daily sync does not touch them. The file carries
  * its own disclaimer and per-category assumptions, and both are shown on screen rather than
  * summarised away, because the assumptions are the part a resident should be able to argue with.
  *
- * Its `capGap.gap` is the same $2,619,382 that [CloseTheGap2027.capPiercingGap] hardcodes for the
+ * Its `capGap.gap` is the same $2,316,256 that [CloseTheGap2027.capPiercingGap] hardcodes for the
  * simulator, so the two views cannot drift into telling different stories.
  */
 @Serializable

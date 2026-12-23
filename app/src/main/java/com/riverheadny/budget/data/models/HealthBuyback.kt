@@ -179,7 +179,7 @@ object HealthBuybackData {
         ),
         BuybackControl(
             "Bargain it at the next police contract, not before",
-            "The buy-back is a negotiated term, so none of the above can be imposed mid-contract. The PBA agreement adopted in 2023 runs through 2026, which puts the schedule on the table for the successor agreement. Any 2027 budget that assumes savings here is assuming a bargaining outcome that has not happened.",
+            "The buy-back is a negotiated term, so none of the above can be imposed mid-contract. The PBA agreement adopted in 2023 runs through 2026. The Board approved its 2027–2030 successor on November 17, 2026 (Resolution 2026-1020), but the agenda attached only its pay and night-differential tables, so whether the buy-back schedule changed is not public. If it did not, the next opening is the contract after 2030.",
             "The Town has changed police health terms before: the 2018 agreement introduced a 15% active-employee premium contribution where the Town had previously paid 100%.",
             BuybackControlStatus.ABSENT,
         ),
