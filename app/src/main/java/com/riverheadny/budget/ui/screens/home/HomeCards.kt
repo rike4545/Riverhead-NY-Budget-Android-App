@@ -142,7 +142,8 @@ internal fun voteSummary(m: MeetingSummary): String {
  * The next Board meeting as the home card shows it. [posted] is a meeting the Town has posted,
  * with its time, which the votes screen's Coming up card lists. Otherwise it is a date on the
  * Board's adopted calendar alone: the votes screen does not list it and it has no agenda yet, so
- * the card points to the Town's schedule instead.
+ * the card points to the Town's schedule instead. A date with a posted meeting is never
+ * calendar-only, even once that meeting has been held.
  */
 internal data class NextMeeting(val text: String, val posted: Boolean)
 
@@ -151,7 +152,8 @@ internal fun nextMeeting(schedule: MeetingSchedule, today: LocalDate): NextMeeti
     val key = today.toString()
     schedule.meetings.map { it.startDateTime }.filter { it.take(10) >= key }.minOrNull()
         ?.let { return NextMeeting(formatMeeting(it), posted = true) }
-    return schedule.officialScheduleDates.filter { it >= key }.minOrNull()
+    val postedDays = (schedule.meetings + schedule.recent).map { it.startDateTime.take(10) }.toSet()
+    return schedule.officialScheduleDates.filter { it >= key && it !in postedDays }.minOrNull()
         ?.let { NextMeeting(formatMeeting(it), posted = false) }
 }
 

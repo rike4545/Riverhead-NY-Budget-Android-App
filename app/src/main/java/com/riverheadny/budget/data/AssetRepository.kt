@@ -24,6 +24,7 @@ import com.riverheadny.budget.data.models.GeneralFundHistory
 import com.riverheadny.budget.data.models.MeetingDetail
 import com.riverheadny.budget.data.models.MeetingSchedule
 import com.riverheadny.budget.data.models.MeetingsIndex
+import com.riverheadny.budget.data.models.OfficeTerms
 import com.riverheadny.budget.data.models.PayrollRecordsFile
 import com.riverheadny.budget.data.models.PayrollSummary
 import com.riverheadny.budget.data.models.PageShard
@@ -62,6 +63,7 @@ class AssetRepository(private val assets: AssetManager) {
     private var meetingsIndexCache: MeetingsIndex? = null
     private var meetingScheduleCache: MeetingSchedule? = null
     private var assessmentRollCache: AssessmentRollFile? = null
+    private var officeTermsCache: OfficeTerms? = null
     private var searchIndexCache: SearchIndex? = null
     private var metaCache: DataMeta? = null
     private var predictionCache: Budget2027Prediction? = null
@@ -257,6 +259,12 @@ class AssetRepository(private val assets: AssetManager) {
     suspend fun assessmentRoll(): AssessmentRollFile = withContext(Dispatchers.IO) {
         assessmentRollCache ?: json.decodeFromString<AssessmentRollFile>(readAsset("data/assessment-roll-2026.json"))
             .also { assessmentRollCache = it }
+    }
+
+    /** office-terms.json: who holds each elected office, and until when, as on the website. */
+    suspend fun officeTerms(): OfficeTerms = withContext(Dispatchers.IO) {
+        officeTermsCache ?: json.decodeFromString<OfficeTerms>(readAsset("data/office-terms.json"))
+            .also { officeTermsCache = it }
     }
 
     suspend fun meetingDetail(slug: String): MeetingDetail = withContext(Dispatchers.IO) {

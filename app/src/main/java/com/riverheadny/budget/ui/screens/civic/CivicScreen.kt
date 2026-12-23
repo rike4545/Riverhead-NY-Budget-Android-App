@@ -46,7 +46,7 @@ private val civicRealDataShortcuts = listOf(
     CivicRealDataShortcut("Procurement Watch", "Sourced facts and open questions on the Town Square deal", Icons.Filled.Gavel, Routes.PROCUREMENT_WATCH),
     CivicRealDataShortcut("Campaign Donation Ethics", "How the \$1,000 aggregation rule actually works", Icons.Filled.VolunteerActivism, Routes.CAMPAIGN_ETHICS),
     CivicRealDataShortcut("Officials & Pensions", "Which elected officials also collect a public pension, and how much", Icons.Filled.Savings, Routes.OFFICIALS_PENSIONS),
-    CivicRealDataShortcut("Candidate Watch", "Who's running in November 2026, campaign links, and platforms", Icons.Filled.Campaign, Routes.CANDIDATE_WATCH),
+    CivicRealDataShortcut("Candidate Watch", "Who ran in November 2026, the unofficial result, campaign links, and platforms", Icons.Filled.Campaign, Routes.CANDIDATE_WATCH),
     CivicRealDataShortcut("Candidate Proposals: Cost & Benefit", "Every plank weighed evenly, plus a neutral fiscal view of the Town's tax increases", Icons.Filled.Campaign, Routes.CANDIDATE_COST_BENEFIT),
     CivicRealDataShortcut("How the Board Was Elected", "Each member's winning vote count vs. town population and registered voters", Icons.AutoMirrored.Filled.ListAlt, Routes.BOARD_ELECTIONS),
     CivicRealDataShortcut("Plurality & Oversight", "Why competitive representation makes budgets and contracts survive scrutiny", Icons.Filled.HowToVote, Routes.PLURALITY),

@@ -32,7 +32,8 @@ class ScorecardViewModel : ViewModel() {
         _state.value = LoadState.Loading
         viewModelScope.launch {
             _state.value = try {
-                val results = repository.fetchScorecard()
+                val terms = runCatching { assetRepository.officeTerms() }.getOrNull()
+                val results = repository.fetchScorecard(terms = terms)
                 val population = runCatching { assetRepository.community().population?.estimate2024 }.getOrNull()
                 val employeeDonorMatches = runCatching {
                     repository.fetchEmployeeDonorMatches(payrollRecords = assetRepository.payrollRecords().records)

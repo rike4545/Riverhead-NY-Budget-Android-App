@@ -24,6 +24,7 @@ import com.riverheadny.budget.data.models.OfficeQualifications
 import com.riverheadny.budget.data.models.OfficeRequirement
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.PageColumn
+import com.riverheadny.budget.ui.components.rememberOfficeTerms
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.MutedText
@@ -56,8 +57,8 @@ private val members = listOf(
         "Top vote-getter for the two open council seats with 4,992 votes (29.9%) in a four-way race."),
 )
 
-private const val NOTE = "Vote counts are the winning candidate's own total, from the Suffolk County Board of Elections' final certified results (including the 2025 supervisor recount). The registered-voter denominator is the November 2025 figure; the 2023 winners are compared against it as an approximate reference. Percentages are the winner's votes divided by each denominator — not a turnout rate."
-private const val SOURCES = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census."
+private const val NOTE = "Vote counts are the winning candidate's own total, from the Suffolk County Board of Elections' final certified results (including the 2025 supervisor recount). The registered-voter denominator is the November 2025 figure; the 2023 winners are compared against it as an approximate reference. Percentages are the winner's votes divided by each denominator — not a turnout rate. The 2026 Supervisor figures are the County's unofficial count and are not certified."
+private const val SOURCES = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025/2026 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census."
 private const val PRIOR_NOTE = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g. Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
 
 private data class ElectionCandidate(val name: String, val party: String, val votes: Int, val won: Boolean)
@@ -65,6 +66,12 @@ private data class ElectionRace(val office: String, val seats: Int, val note: St
 private data class PriorElection(val year: Int, val turnoutNote: String, val races: List<ElectionRace>)
 
 private val priorElections = listOf(
+    PriorElection(2026, "Unofficial: 12,938 votes in the race.", listOf(
+        ElectionRace("Supervisor", 1, "Jerry Halpin leads by 627 votes, for a two-year term from January 1, 2027. The County has not certified the count.", listOf(
+            ElectionCandidate("Jerome (Jerry) Halpin", "D/TF", 6_779, true),
+            ElectionCandidate("Kenneth T. Rothwell", "R/C", 6_152, false),
+        )),
+    )),
     PriorElection(2025, "7,879 of 24,429 voted for supervisor (32.3%).", listOf(
         ElectionRace("Supervisor", 1, "Jerry Halpin flipped the seat for the Democrats by 37 votes, confirmed on a full manual recount.", listOf(
             ElectionCandidate("Jerome (Jerry) Halpin", "D/TF", 3_958, true),
@@ -94,7 +101,7 @@ private val priorElections = listOf(
             ElectionCandidate("Yvette Aguiar", "R/C", 4_647, true),
             ElectionCandidate("Laura M. Jens-Smith", "D/WF/I", 3_940, false),
         )),
-        ElectionRace("Councilman", 2, "Timothy Hubbard — later supervisor, defeated in 2025 — first won a council seat here.", listOf(
+        ElectionRace("Councilman", 2, "Timothy Hubbard, first elected in 2015, was re-elected here, and was later Supervisor from 2024 to 2025.", listOf(
             ElectionCandidate("Timothy C. Hubbard", "R/C", 4_924, true),
             ElectionCandidate("Frank R. Beyrodt Jr.", "R/C", 4_564, true),
             ElectionCandidate("Diane E. Tucci", "D", 3_634, false),
@@ -127,7 +134,8 @@ fun BoardElectionsScreen() {
             }
         }
 
-        members.forEach { MemberCard(it) }
+        val terms = rememberOfficeTerms()
+        members.forEach { MemberCard(it, terms?.endsLine(it.name)) }
 
         Text("Recent general elections", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
         priorElections.forEach { PriorElectionCard(it) }
@@ -259,7 +267,7 @@ private fun StatTile(label: String, value: String, sub: String) {
 }
 
 @Composable
-private fun MemberCard(m: ElectionMember) {
+private fun MemberCard(m: ElectionMember, termLine: String?) {
     ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -267,6 +275,7 @@ private fun MemberCard(m: ElectionMember) {
                 Text(m.electionLabel, style = MaterialTheme.typography.labelSmall, color = MutedText)
             }
             Text("${m.office} · ${m.party}", style = MaterialTheme.typography.labelSmall, color = MutedText)
+            termLine?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MutedText) }
 
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("%,d".format(m.votes), fontWeight = FontWeight.Black, color = BrandNavy, style = MaterialTheme.typography.headlineSmall)

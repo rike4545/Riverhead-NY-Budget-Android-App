@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CheckCircle
@@ -87,9 +88,9 @@ private val inAppShortcuts = listOf(
         Routes.SOURCE_TRAIL,
     ),
     MoreShortcut(
-        "Riverhead Budget Live parity",
-        "Open all $webParityRouteCount current web features, including features that are not native on Android yet",
-        Icons.Filled.Link,
+        "All topics",
+        "Every page on the website, $webParityRouteCount of them, by topic: taxes, the budget, votes, elections and more",
+        Icons.AutoMirrored.Filled.ListAlt,
         Routes.WEB_PARITY,
     ),
     MoreShortcut(

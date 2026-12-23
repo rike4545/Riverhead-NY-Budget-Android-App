@@ -2,7 +2,7 @@ package com.riverheadny.budget.data.models
 
 import kotlinx.serialization.Serializable
 
-/** Static Town Board roster — grades are informal and hardcoded, matching iOS. Filer IDs are real NY BOE COMMCAND filer IDs. */
+/** Static Town Board roster — grades are informal and hardcoded, matching iOS. Filer IDs are real NY BOE COMMCAND filer IDs. Terms and next elections come from office-terms.json (OfficeTerms.kt). */
 data class ScorecardMember(
     val name: String,
     val role: String,
@@ -10,8 +10,6 @@ data class ScorecardMember(
     val superlative: String,
     val committeeName: String,
     val filerId: String,
-    /** ISO yyyy-MM-dd, matches web's campaign-finance.json nextElection field. */
-    val nextElection: String,
     /** Official Town headshot, same source iOS uses. */
     val photoUrl: String? = null,
 )
@@ -19,30 +17,27 @@ data class ScorecardMember(
 val currentCouncilMembers = listOf(
     ScorecardMember(
         "Honorable Jerome Halpin", "Riverhead Town Supervisor", "B-", "The Budget Referee",
-        "Friends of Jerry Halpin", "506796", "2026-11-03",
+        "Friends of Jerry Halpin", "506796",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3086",
     ),
-    // Rothwell ran for Supervisor on Nov 3, 2026 and trailed Halpin 6,779 to 6,152 in the
-    // County's unofficial count; he conceded at the Nov 5 Town Board meeting. His council
-    // seat runs through Dec 31, 2028, so its next election is Nov 7, 2028.
     ScorecardMember(
         "Kenneth Rothwell", "Councilman", "C+", "The Process Hawk",
-        "Friends of Ken Rothwell", "154927", "2028-11-07",
+        "Friends of Ken Rothwell", "154927",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=186",
     ),
     ScorecardMember(
         "Joann Waski", "Councilwoman", "B-", "The Community Anchor",
-        "Friends of Joann Waski", "320293", "2027-11-02",
+        "Friends of Joann Waski", "320293",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=195",
     ),
     ScorecardMember(
         "Robert \"Bob\" Kern", "Councilman", "C", "The Detail Driver",
-        "Friends of Robert Kern", "527501", "2028-11-07",
+        "Friends of Robert Kern", "527501",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3106",
     ),
     ScorecardMember(
         "Denise Merrifield", "Councilwoman", "C", "The Community Listener",
-        "Committee to Elect Denise Merrifield", "319756", "2027-11-02",
+        "Committee to Elect Denise Merrifield", "319756",
         "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=193",
     ),
 )

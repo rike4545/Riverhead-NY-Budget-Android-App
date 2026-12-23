@@ -8,6 +8,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 
 ## Decisions locked
 - Canonical data comes from the web repo (`sync-web-data.yml`); don't hand-edit synced data.
+- The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
 
 ## Verify (run before calling anything done)
 ```bash
@@ -21,6 +22,6 @@ Expected: `BUILD SUCCESSFUL`. Same command as CI (`android.yml`). Data syncs dai
 - The tax calculator shows General Town and Highway only; sewer, refuse and equalization figures come back once traced to an official 2027 record.
 
 ## Pick up here
-Nothing open. Next: native screens still shown only as web views.
+PR #68 (the next-meeting fix, the topic menu, terms of office and the 2026 result) waits for the website's PR #256: until that merges, the parity check fails and the build does not run. Then re-run the check. The changed screens have not been seen on a device: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: native screens still shown only as web pages.
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-23_

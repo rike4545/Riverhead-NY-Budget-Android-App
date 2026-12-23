@@ -7,6 +7,7 @@ import com.riverheadny.budget.data.models.CycleBreakdown
 import com.riverheadny.budget.data.models.EmployeeDonorMatch
 import com.riverheadny.budget.data.models.IndividualContributionRow
 import com.riverheadny.budget.data.models.LoanTotalRow
+import com.riverheadny.budget.data.models.OfficeTerms
 import com.riverheadny.budget.data.models.OutstandingLoanRow
 import com.riverheadny.budget.data.models.PayrollRecordRaw
 import com.riverheadny.budget.data.models.RaisedRow
@@ -14,6 +15,7 @@ import com.riverheadny.budget.data.models.ScorecardMember
 import com.riverheadny.budget.data.models.ScorecardResult
 import com.riverheadny.budget.data.models.TopContribution
 import com.riverheadny.budget.data.models.currentCouncilMembers
+import com.riverheadny.budget.data.models.riverheadToday
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -57,7 +59,11 @@ class ScorecardRepository {
         "ken" to "myers", "grant" to "anderson",
     )
 
-    suspend fun fetchScorecard(members: List<ScorecardMember> = currentCouncilMembers): List<ScorecardResult> =
+    /** Live totals for each member. Without the terms file, the days to the next election are left blank. */
+    suspend fun fetchScorecard(
+        members: List<ScorecardMember> = currentCouncilMembers,
+        terms: OfficeTerms? = null,
+    ): List<ScorecardResult> =
         withContext(Dispatchers.IO) {
             val filerIds = members.map { it.filerId }.distinct()
             val inClause = filerIds.joinToString(",") { "'$it'" }
@@ -144,7 +150,7 @@ class ScorecardRepository {
                     loansReceivedTotal = loanTotalByFiler[member.filerId]?.amount?.toDoubleOrNull(),
                     outstandingLoanBalance = outstanding?.amount?.toDoubleOrNull(),
                     outstandingLoanYear = outstanding?.election_year,
-                    daysUntilElection = daysUntil(member.nextElection),
+                    daysUntilElection = terms?.nextElection(member.name)?.let(::daysUntil),
                     historicalByYear = historicalByYear,
                 )
             }
@@ -182,7 +188,7 @@ class ScorecardRepository {
     }
 
     private fun daysUntil(isoDate: String): Long? = try {
-        ChronoUnit.DAYS.between(LocalDate.now(), LocalDate.parse(isoDate))
+        ChronoUnit.DAYS.between(LocalDate.parse(riverheadToday()), LocalDate.parse(isoDate))
     } catch (e: DateTimeParseException) {
         null
     }

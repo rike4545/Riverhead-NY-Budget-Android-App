@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.PageColumn
+import com.riverheadny.budget.ui.components.SupervisorResultCard
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.MutedText
@@ -36,6 +37,8 @@ private data class CandidateLink(val label: String, val url: String)
 private data class Candidate(
     val name: String,
     val party: String,
+    /** The ballot line in words, where the party code alone would mislead. */
+    val partyLabel: String? = null,
     val incumbent: Boolean,
     val links: List<CandidateLink>,
     val background: String,
@@ -48,12 +51,12 @@ private val electionCalendar = listOf(
     "Filing Deadline (Independents)" to "June 15, 2026",
     "Filing Deadline (Other Parties)" to "July 2026",
     "Primary (held)" to "June 23, 2026",
-    "General Election" to "November 3, 2026",
+    "General Election (held)" to "November 3, 2026",
 )
 
 private val townSupervisorCandidates = listOf(
     Candidate(
-        name = "Jerome (Jerry) Halpin", party = "D", incumbent = true,
+        name = "Jerome (Jerry) Halpin", party = "D", partyLabel = "Democratic line · not enrolled in a party", incumbent = true,
         links = listOf(
             CandidateLink("Website", "https://www.votejerryhalpin.com/"),
             CandidateLink("Facebook", "https://www.facebook.com/p/Vote-Jerry-Halpin-61573816546076/"),
@@ -85,7 +88,7 @@ private val townSupervisorCandidates = listOf(
     ),
 )
 
-private const val NO_RACE_NOTE = "No Town Council seats are on the ballot in November 2026. Bob Kern and Kenneth Rothwell won three-year council terms in the November 2025 election that run through December 31, 2028 — Rothwell's council seat doesn't expire this cycle even though he's running for Supervisor, so it would need to be filled separately (by appointment or special election) if he wins. Joann Waski and Denise Merrifield's seats aren't up until 2027."
+private const val NO_RACE_NOTE = "No Town Council seats were on the ballot in November 2026. Bob Kern and Kenneth Rothwell won three-year council terms in the November 2025 election that run through December 31, 2028; Rothwell kept his council seat while running for Supervisor. Joann Waski's and Denise Merrifield's seats are up in 2027."
 
 @Composable
 fun CandidateWatchScreen() {
@@ -93,8 +96,10 @@ fun CandidateWatchScreen() {
         HeroCard(
             eyebrow = "Civic",
             title = "2026 Candidate Watch",
-            body = "Who's running for Riverhead Town office in the November 2026 general election, their campaign links, and their stated platforms — sourced from each campaign's own website and social media plus local news coverage.",
+            body = "Who was on the November 3, 2026 ballot for Riverhead Town office, the unofficial result, and each candidate's campaign links and stated platform — sourced from each campaign's own website and social media plus local news coverage.",
         )
+
+        SupervisorResultCard()
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Town Supervisor", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
@@ -119,7 +124,7 @@ fun CandidateWatchScreen() {
 
         ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFFFF7ED))) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Only the Supervisor seat is on this ballot", fontWeight = FontWeight.Bold, color = Color(0xFF7C2D12))
+                Text("Only the Supervisor seat was on this ballot", fontWeight = FontWeight.Bold, color = Color(0xFF7C2D12))
                 Text(NO_RACE_NOTE, style = MaterialTheme.typography.bodySmall, color = Color(0xFF7C2D12))
             }
         }
@@ -149,7 +154,7 @@ private fun CandidateCard(c: Candidate) {
                     fg = if (c.incumbent) Color.White else BrandNavy,
                     bg = if (c.incumbent) BrandNavy else BrandNavy.copy(alpha = 0.12f),
                 )
-                Badge(text = partyName(c.party), fg = partyColor, bg = partyColor.copy(alpha = 0.14f))
+                Badge(text = c.partyLabel ?: partyName(c.party), fg = partyColor, bg = partyColor.copy(alpha = 0.14f))
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
