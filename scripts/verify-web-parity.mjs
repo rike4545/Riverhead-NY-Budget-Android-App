@@ -5,7 +5,7 @@
 // or extra page fails the check. A page that only has another name or place on
 // the website is listed, and does not fail it.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const menuPath = process.argv[2] ?? 'web-source/web/lib/site-menu.ts';
 const androidPath = 'app/src/main/java/com/riverheadny/budget/ui/screens/more/WebParityScreen.kt';
@@ -27,6 +27,10 @@ function pages(source, pattern) {
   return found;
 }
 
+if (!existsSync(menuPath)) {
+  console.error(`${menuPath} is not on the website's main branch yet. This pull request waits for the website's: merge that one first, then re-run this check. Nothing here needs fixing.`);
+  process.exit(1);
+}
 const menu = readFileSync(menuPath, 'utf8');
 const start = menu.indexOf('export const PRIMARY');
 const end = menu.indexOf('export const QUICK');
