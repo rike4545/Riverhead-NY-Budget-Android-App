@@ -25,6 +25,6 @@ Expected: `BUILD SUCCESSFUL`. Same command as CI (`android.yml`). Data syncs dai
 - GitHub lists this repo as public, but `CLAUDE.md` still calls it private and warns about billed Actions minutes.
 
 ## Pick up here
-No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch and Officials & Pensions. Next: native screens for pages that still open on the website.
+No one has seen PR #68's screens on a device yet: look at All topics, one topic, Candidate Watch, Officials & Pensions and the Town Board Scorecard, whose campaign figures now come from every committee a member has had (`CampaignMath.kt`, the same rules as the website). Next: native screens for pages that still open on the website.
 
 _Last updated: 2026-12-23_

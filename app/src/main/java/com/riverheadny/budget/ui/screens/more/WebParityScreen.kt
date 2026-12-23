@@ -267,8 +267,8 @@ private val topics = listOf(
                 WebParityRoute("Running for Town office", "/run-for-office/", "Who can run, the seven Town seats on the November 2027 ballot, how many petition signatures are needed, and the steps and dates."),
             )),
             WebParitySection("Money and law", listOf(
-                WebParityRoute("Campaign finance", "/campaign-finance/", "Every current and recent Board member’s campaign committee, live from New York State data."),
-                WebParityRoute("Donation map", "/donation-map/", "Where each committee’s itemized contributions came from, by ZIP code."),
+                WebParityRoute("Campaign finance", "/campaign-finance/", "What all 13 elected officials’ committees, both party committees and recent former Board members raised and owe, and which committees are open."),
+                WebParityRoute("Donation map", "/donation-map/", "Where the itemized contributions to each official and party committee came from, by ZIP code."),
                 WebParityRoute("Election law case", "/election-law-case/", "What the Town spent fighting New York’s even-year election law, and how the case ended."),
             )),
         ),

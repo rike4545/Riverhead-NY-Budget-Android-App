@@ -187,7 +187,11 @@ private fun MemberCard(result: ScorecardResult, townPopulation: Int?) {
                 GradeBadge(member.grade)
             }
 
-            Text("Committee: ${member.committeeName} (Filer ID ${member.filerId})", color = MutedText, style = MaterialTheme.typography.labelSmall)
+            Text(
+                (if (member.committees.size == 1) "Committee: " else "Committees: ") + member.committees.joinToString("; ") { "${it.name} (filer ${it.filerId})" },
+                color = MutedText,
+                style = MaterialTheme.typography.labelSmall,
+            )
 
             SummaryCallout(buildCandidateSummary(result))
 
@@ -207,6 +211,11 @@ private fun MemberCard(result: ScorecardResult, townPopulation: Int?) {
                     Text(toggleLabel, color = BrandNavy, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
                 }
                 if (showHistory) {
+                    Text(
+                        "By the year of the report. A gift made late in one year is often in the next January's report, and counts in that report's year.",
+                        color = MutedText,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                     result.historicalByYear.forEach { yearBreakdown -> YearCard(yearBreakdown) }
                 }
             }
@@ -281,9 +290,10 @@ private fun CurrentCycleCard(result: ScorecardResult, townPopulation: Int?) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             KpiTile("Days to next election", daysToElectionLabel(result.daysUntilElection))
             KpiTile(
-                "Avg. donation per donor",
+                // Itemized contributions, not people: one donor who gives twice is two.
+                "Average contribution",
                 cycle.avgDonationPerDonor?.let { currency(it) } ?: "—",
-                "${cycle.donorCount} donor${if (cycle.donorCount == 1) "" else "s"} this cycle",
+                "${cycle.donorCount} itemized contribution${if (cycle.donorCount == 1) "" else "s"} this cycle",
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -309,9 +319,9 @@ private fun YearCard(year: CycleBreakdown) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             KpiTile(year.label, currency(year.raised))
             KpiTile(
-                "Avg. donation per donor",
+                "Average contribution",
                 year.avgDonationPerDonor?.let { currency(it) } ?: "—",
-                "${year.donorCount} donor${if (year.donorCount == 1) "" else "s"}",
+                "${year.donorCount} contribution${if (year.donorCount == 1) "" else "s"}",
             )
         }
         if (year.typeBreakdown.isNotEmpty()) {
@@ -343,7 +353,7 @@ private fun LoansCard(result: ScorecardResult) {
             if (outstanding != null && outstanding > 0) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
-                        "Currently outstanding" + (result.outstandingLoanYear?.let { " (as of $it filing)" } ?: ""),
+                        "Still owed" + (result.outstandingLoanReport?.let { " ($it report)" } ?: ""),
                         color = Color.DarkGray,
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -351,7 +361,7 @@ private fun LoansCard(result: ScorecardResult) {
                 }
             }
             Text(
-                "Local candidate committees are almost always self-funded through loans like these.",
+                "Each report repeats the loans still open, so what is owed comes from the latest one alone.",
                 color = MutedText,
                 style = MaterialTheme.typography.labelSmall,
             )
