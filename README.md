@@ -1,58 +1,144 @@
-# Riverhead NY Budget Android App
+# Riverhead NY Budget App for Android
 
-Native Android companion to the Riverhead NY Budget App, built with Kotlin and Jetpack Compose.
+**The Town of Riverhead's budgets, taxes, payroll and Town Board decisions, in a
+native Android app.**
 
-An independent public fiscal intelligence app for exploring Riverhead Town budgets, taxes, payroll, campaign finance, capital projects, and civic accountability tools — built for Android using publicly available Town and New York State records.
+An independent, unofficial app for residents of the Town of Riverhead, New York,
+built from the Town's own records and New York State's open data. It is the
+Android companion to the [iPhone app](https://github.com/rike4545/Riverhead-NY-Budget-iOS-App)
+and to [Riverhead Budget Live](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/),
+the website both apps take their data from.
 
 ## Status
 
-In active development, not yet published. Split out from the iOS repo's former `AndroidFork/` folder into its own repository, then rebuilt with a real app architecture, six data-backed budget screens, and a full civic-accountability suite.
+In development, and not on Google Play yet. All five tabs work, with more than 50
+screens between them. The newest ones, from December 23, 2026 (All topics and its
+topic pages, and the terms of office on the election screens and the Scorecard),
+have been built by GitHub but not yet checked on a phone.
 
-## What is included
+---
 
-- Five-tab app shell matching the iOS app: Home, Budget, Civic, Tools, More — Navigation Compose with a single flat NavHost, one ViewModel per data screen.
-- Real bundled data (copied from the web platform's own ETL output at `web/public/data/*`): funds, department/line-item budgets, payroll, general fund history, tax cap/levy history, community/tax-base context, Annual Financial Report actuals, and every Town Board meeting/resolution/roll-call vote since 2025.
-- Six real, data-backed Budget Hub screens:
-  - **Funds Explorer** — all 19 town funds, real 2026 appropriations, department → line-item drilldown
-  - **General Fund History** — appropriations, levy, and revenues, 2005-2025
-  - **Tax Cap & Overrides** — the state 2% cap and Riverhead's override history, including the 2018-2022 override-law lapse
-  - **My Tax Bill** — a real assessed-value tax calculator using the Town's own published 2025/2026 rate table
-  - **Fund Balance** — the real 2025 AFR unassigned General Fund balance against reserve-policy targets
-  - **Payroll Explorer** — real actual employee earnings 2018-2025, headcount, top earners
-- Two 2027 planning tools, built on the same reconciled constants as iOS/web:
-  - **2027 Spending Reduction** — a real, sourced, toggleable $1.27M recurring savings package measured against the modeled payroll-pressure gap
-  - **2027 Budget Simulator** — adjust levy growth, COLA, savings, and service investments against real appropriations/fund-balance data to test whether a scenario is structurally balanced
-- A full civic-accountability suite in the Civic tab:
-  - **Town Board Scorecard** — the app's one live network feature, fetching real campaign-contribution totals from NY State's Board of Elections Open Data API for the current five-member Town Board, cross-checked against Petrocelli and Scott's Pointe related-party watch lists
-  - **Town Board Votes** — every meeting since January 2025, resolution-by-resolution, with mover/seconder and full per-member roll-call votes
-  - **Procurement Watch** — sourced facts and open questions on the Town Square land-sale/procurement process
-  - **Campaign Donation Ethics** — how the Town's $1,000 campaign-contribution aggregation rule actually works
-- **Every website page, reachable from the app.** The More tab's *All topics* screen lists all 102 entries in the website's menu (as of December 23, 2026) under its nine topics and in its colors, with a search across their names and descriptions. A page opens on the website; *Search all records* opens the app's own search. The newest are Paid parking downtown, A 90-day communications plan and the Train station project. On every pull request, CI runs `scripts/verify-web-parity.mjs` against the website's menu (`web/lib/site-menu.ts`) and fails if a page is missing or extra, so a website page added without its Android entry, or the reverse, cannot merge unnoticed.
-- **Terms of office from one file.** The Scorecard, *Officials & Pensions* and *How the Board Was Elected* take when a term ends, and when a seat is next on the ballot, from `office-terms.json`, the file the website uses.
-- Riverhead-inspired color system, hero cards, link cards, and resident-facing disclaimer language.
-- Official Riverhead links for town services, Channel 22, payments, departments, financial reports, and feedback.
+## What is in it
+
+### Home
+The Town tax on a typical home at the adopted 2027 rates, and the latest from Town
+Hall. Then the question you came with: what a budget word means, what the budget
+does to your tax bill, where the money goes, what to ask at a meeting, how your
+Board member voted, or where a number came from. Links to Town services follow.
+
+### Budget
+- **Where the money is:** all 19 funds in the 2027 adopted budget, down to
+  departments and lines; the General Fund from 2005 to 2027; fund balance against
+  the Town's 15% floor; reserves beside other Suffolk towns; and the Community
+  Preservation Fund.
+- **What it costs you:** your Town tax at the adopted 2027 rate, a calculator for
+  levy changes, the tax cap and Riverhead's overrides, housing, the credit rating
+  and debt.
+- **What the record shows:** tests on the Town's published figures with the
+  arithmetic shown, lines that are budgeted too low or come and go, what changed
+  from year to year, snow costs, and road spending per mile.
+- **Who works here:** payroll, job titles, overtime, separation pay, health
+  insurance buy-backs, police pay steps, and pay in other towns.
+- **The 2027 model:** this app's own projection, spending cuts and simulator, made
+  in September 2026, before the Board adopted the budget on November 17. Each
+  screen sets the model beside what was adopted.
+
+### Civic
+- **Town Board Scorecard,** with campaign filings read live from the State Board of
+  Elections. Its grades are informal, not official findings.
+- **Town Board Votes:** every meeting since January 2025, with who moved each
+  resolution and how each member voted.
+- **Candidate Watch,** with the unofficial November 3 Supervisor result, the
+  candidates' proposals weighed for cost and benefit, and how the Board was
+  elected.
+- **Procurement Watch, Campaign Donation Ethics, Officials & Pensions, Plurality &
+  Oversight** and **Defamation Risk Analysis.**
+
+### Tools and More
+A guide to budget words, a toolkit for turning a concern into a question on the
+record, the **Source Trail** (which document backs each number), retirement
+waivers, and links to the Town's own pages.
+
+### The website's pages
+**All topics,** in the More tab, lists all 102 entries in the website's menu
+(December 23, 2026) under its nine topics and in its colors, with a search of their
+names and descriptions. A page opens on the website. *Search all records* opens the
+app's own search, which covers budget lines, pay, votes and the pages of the Town's
+financial documents.
+
+On every pull request a check compares that list with the website's menu, and fails
+if a page is missing or extra.
+
+---
+
+## Where the figures come from
+
+The data is inside the app: JSON files built by the website's pipeline from the
+Town's budgets, audits, payroll and meeting records. A daily job copies the shared
+ones here (`.github/workflows/sync-web-data.yml`). Don't edit those by hand;
+`shared-data/manifest.json` in the
+[website's repository](https://github.com/rike4545/Riverhead-NY-Budget-Web-App)
+lists them. The website is the source of truth: where a figure here disagrees with
+it, the website is right.
+
+- **Terms of office** come from one shared file, `office-terms.json`, so the app
+  and the website say the same thing about when a term ends.
+- **Only the Scorecard needs a connection.** Every other screen works from the data
+  in the app. Links to the website and the Town open in your browser.
+
+---
 
 ## Build
 
-Open this repository in Android Studio, or run:
+You need JDK 17 and the Android SDK (API 36). Open the repository in Android
+Studio, or run:
 
 ```sh
-./gradlew assembleDebug
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-The debug APK is generated at:
+The debug app is written to `app/build/outputs/apk/debug/app-debug.apk`. It runs on
+Android 8.0 (API 26) and later.
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
+To compare the page list with the website's menu, with only Node and a checkout of
+the website beside this one:
+
+```sh
+node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/lib/site-menu.ts
 ```
 
-Verified on a real emulator (Pixel device profile, API 36) — not just a compile check. The Scorecard screen requires network access; every other screen works fully offline from bundled data.
+GitHub runs both on every pull request. There are no unit tests yet, so the test
+step passes without testing anything.
 
-## Notes
+## How it is put together
 
-This is a native Android port, not a line-for-line SwiftUI translation. The 2027 Budget Simulator in particular is a single consolidated screen carrying the same real formulas as iOS's much larger Lab/Simulator views, rather than a full port of their multi-thousand-line district-by-district fiscal-stress lens. Home, Tools, and More still carry placeholder cards for features not yet ported (search, some Civic Command Center extras) — see the iOS and web repos for what those look like when built out.
+- Kotlin and Jetpack Compose, with one navigation graph and one view model for each
+  screen that loads data.
+- `app/src/main/java/com/riverheadny/budget/`: `data/` loads and models the data,
+  and `ui/screens/` holds the screens by tab.
+- `app/src/main/assets/data/`: the bundled data.
+- `CLAUDE.md` has the working rules for Claude Code, and `CONTEXT.md` says where the
+  work stands.
 
-## Also Available
+It is a native port, not a line-for-line copy of the iPhone app. The budget
+simulator is one screen with the same formulas, where the iPhone app has several.
+Some of the iPhone app's tools are not here yet, among them Ask AI, the capital
+projects map and the contract cost estimator.
 
-- **[Riverhead NY Budget iOS App](https://github.com/rike4545/Riverhead-NY-Budget-iOS-App)** — the native iOS app this project is ported from.
-- **[Riverhead Budget Live (Web)](https://github.com/rike4545/Riverhead-NY-Budget-Web-App)** — the browser-based companion platform.
+---
+
+## Important disclaimer
+
+This app is not produced by, affiliated with, or endorsed by the Town of Riverhead,
+its officials, or its departments, or by any campaign, candidate or party. It gives
+no legal, financial or emergency advice, and it cannot guarantee that its source
+data is accurate, complete or current. For official information, go to
+[townofriverheadny.gov](https://www.townofriverheadny.gov).
+
+## License
+
+This project is licensed under the [Creative Commons Attribution 4.0
+International license](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+You may share and adapt it if you give credit, link to the license and say what you
+changed. [LICENSE](LICENSE) has the full text. Third-party files keep their own
+licenses.
