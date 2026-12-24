@@ -221,6 +221,7 @@ private val topics = listOf(
                 WebParityRoute("A 90-day communications plan", "/communications-plan/", "A 90-day proposal to make Town news regular and easy to find, beside what the Town tells residents now."),
                 WebParityRoute("Open Meetings Law", "/open-meetings/", "What the law requires of the Town’s boards, how the Board’s own rules compare, and what the records show."),
                 WebParityRoute("Officials on social media", "/official-social-media/", "When an official’s social media account counts as government speech, and what that means for blocking residents."),
+                WebParityRoute("Is the Town’s website accessible?", "/town-website/", "What a federal rule asks of the Town’s website by April 26, 2028, what a test of it found, and how to fix each problem."),
             )),
         ),
     ),
@@ -245,6 +246,7 @@ private val topics = listOf(
                 WebParityRoute("Comprehensive Plan tracker", "/comprehensive-plan/", "Which 2024 Comprehensive Plan recommendations the Town Board has adopted, and which show no action."),
                 WebParityRoute("2003 and 2024 plans compared", "/comprehensive-plans/", "The 2003 Comprehensive Plan beside the 2024 update, subject by subject, in each plan’s own words."),
                 WebParityRoute("Community Housing Plan", "/housing-plan/", "The 0.5% transfer tax for housing that four East End towns adopted, and the housing plan Riverhead would need first."),
+                WebParityRoute("Vacant homes in Riverhead", "/housing-vacancy/", "How many Riverhead homes are vacant and why, beside Suffolk and the other towns, and what the Town can do."),
             )),
             WebParitySection("Open space", listOf(
                 WebParityRoute("Community Preservation Fund", "/community-preservation-fund/", "What the 2% transfer tax has brought in, what the fund still owes, and whether the rate is still enough."),
@@ -281,6 +283,7 @@ private val topics = listOf(
                 WebParityRoute("Start here", "/guide/", "A plain-English guide to every tool on the site, and a 30-second budget primer."),
                 WebParityRoute("Guided tour", "/explore/", "A plain-English tour of where the Town’s money comes from, where it goes, and who decides."),
                 WebParityRoute("Questions residents ask", "/answers/", "Plain answers to the questions residents ask, each with the figure and the page that proves it."),
+                WebParityRoute("Accessibility of this site", "/accessibility/", "What the website does to work for people with disabilities, and how to report something that does not work."),
             )),
             WebParitySection("Explained", listOf(
                 WebParityRoute("Glossary of terms", "/glossary/", "Plain-English meanings of the budget, tax, accounting, debt, pay and Town Board words used here."),
@@ -298,6 +301,7 @@ private val topics = listOf(
                 WebParityRoute("Fiscal impact statement helper", "/fiscal-impact-helper/", "For Town staff: pick a department and up to ten journal entries, reconcile them, and print the Fiscal Impact Statement."),
                 WebParityRoute("Resolution builder", "/resolution-builder/", "For Town staff: draft a Town Board resolution in the Town’s layout, with a budget table, checks and a printable copy."),
                 WebParityRoute("Know your rights (ICE)", "/know-your-rights/", "Your rights if immigration agents come to your home, workplace or car, and who to call."),
+                WebParityRoute("Weather and warnings", "/weather/", "What the National Weather Service says about Riverhead now: warnings first, then today, the week ahead and the water."),
             )),
         ),
     ),

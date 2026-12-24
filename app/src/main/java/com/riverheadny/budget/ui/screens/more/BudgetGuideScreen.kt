@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -174,7 +175,7 @@ fun BudgetGuideScreen() {
         // 30-second primer
         Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
             Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("A 30-second budget primer", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+                Text("A 30-second budget primer", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
                     "A town budget has two sides that must balance. On one side are appropriations — what the Town plans to spend. On the other is how that spending is paid for: mostly revenues (fees, state aid, charges) plus the property tax levy. When those still aren't enough, the Town can dip into savings (fund balance). The Town keeps money in separate funds — general services, highway, water, sewer — and each fund has its own balanced budget.",
                     color = Color(0xFF1F3A52), style = MaterialTheme.typography.bodyMedium,
@@ -185,7 +186,7 @@ fun BudgetGuideScreen() {
         // How the budget gets made
         Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
             Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("How the budget gets made", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+                Text("How the budget gets made", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
                     "Four public stages on a calendar set by State law — these are deadlines, not customs.",
                     color = MutedText, style = MaterialTheme.typography.bodySmall,
@@ -207,7 +208,7 @@ fun BudgetGuideScreen() {
             }
         }
 
-        Text("Budget words, explained", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+        Text("Budget words, explained", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         glossary.forEach { g ->
             Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))) {
                 Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -217,7 +218,7 @@ fun BudgetGuideScreen() {
             }
         }
 
-        Text("Going deeper: the ideas behind the words", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp))
+        Text("Going deeper: the ideas behind the words", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
         Text("Optional — tap any card to open it.", color = MutedText, style = MaterialTheme.typography.bodySmall)
         concepts.forEach { ConceptCard(it) }
     }

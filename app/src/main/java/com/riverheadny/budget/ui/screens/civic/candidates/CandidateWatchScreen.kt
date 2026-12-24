@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -102,7 +104,7 @@ fun CandidateWatchScreen() {
         SupervisorResultCard()
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Town Supervisor", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+            Text("Town Supervisor", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
         Text(
             "1 seat · ${townSupervisorCandidates.size} candidates · Election Nov 3, 2026",
@@ -146,7 +148,7 @@ private fun CandidateCard(c: Candidate) {
     val partyColor = if (isDem) Color(0xFF1E40AF) else Color(0xFFB91C1C)
     ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(c.name, fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+            Text(c.name, fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
 
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Badge(

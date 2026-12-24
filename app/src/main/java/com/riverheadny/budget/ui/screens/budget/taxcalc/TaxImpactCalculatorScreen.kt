@@ -23,11 +23,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.CardSurface
+import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
 import java.text.NumberFormat
 import java.util.Locale
@@ -112,7 +118,7 @@ private fun TaxCard(title: String, subtitle: String? = null, content: @Composabl
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MutedText) }
             content()
         }
@@ -148,7 +154,7 @@ private fun InputsCard(
             Text("Your assessed value", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text(usd(assessedValue), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = BrandBlue)
         }
-        Slider(value = assessedValue.toFloat(), onValueChange = { onAssessedValue((it / 1_000).toInt() * 1_000.0) }, valueRange = 10_000f..200_000f)
+        Slider(value = assessedValue.toFloat(), onValueChange = { onAssessedValue((it / 1_000).toInt() * 1_000.0) }, valueRange = 10_000f..200_000f, modifier = Modifier.semantics { contentDescription = "Your assessed value"; stateDescription = usd(assessedValue) })
         HorizontalDivider()
 
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -157,14 +163,14 @@ private fun InputsCard(
                 "${num(levyChangePct, 1)}%",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = if (levyChangePct >= 0) Color(0xFFEF6C00) else Color(0xFF2E7D32),
+                color = if (levyChangePct >= 0) CautionAmber else Color(0xFF256B29),
             )
         }
-        Slider(value = levyChangePct.toFloat(), onValueChange = { onLevyChange((it * 10).toInt() / 10.0) }, valueRange = -5f..10f)
+        Slider(value = levyChangePct.toFloat(), onValueChange = { onLevyChange((it * 10).toInt() / 10.0) }, valueRange = -5f..10f, modifier = Modifier.semantics { contentDescription = "Proposed levy change"; stateDescription = "${num(levyChangePct, 1)}%" })
         Row {
             Text("Dollar change in levy", style = MaterialTheme.typography.labelSmall, color = MutedText, modifier = Modifier.weight(1f))
             val rawDelta = BASE_LEVY * (levyChangePct / 100)
-            Text(usd(rawDelta), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = if (rawDelta >= 0) Color(0xFFEF6C00) else Color(0xFF2E7D32))
+            Text(usd(rawDelta), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = if (rawDelta >= 0) CautionAmber else Color(0xFF256B29))
         }
         HorizontalDivider()
 
@@ -172,7 +178,7 @@ private fun InputsCard(
             Text("Reserve draw (levy offset)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text(usd(reserveOffset), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = if (reserveOffset > 0) BrandBlue else MutedText)
         }
-        Slider(value = reserveOffset.toFloat(), onValueChange = { onReserveOffset((it / 50_000).toInt() * 50_000.0) }, valueRange = 0f..5_000_000f)
+        Slider(value = reserveOffset.toFloat(), onValueChange = { onReserveOffset((it / 50_000).toInt() * 50_000.0) }, valueRange = 0f..5_000_000f, modifier = Modifier.semantics { contentDescription = "Reserve draw"; stateDescription = usd(reserveOffset) })
         Text(
             "Appropriating fund balance reduces the net levy, lowering the rate. $1M deployed ≈ ${num(1_000_000 / TOTAL_TAXABLE_AV * 1_000, 4)} per $1,000 AV rate reduction.",
             style = MaterialTheme.typography.labelSmall,
@@ -196,8 +202,8 @@ private fun ImpactCard(
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
                 color = when {
-                    annualImpact > 0 -> Color(0xFFC62828)
-                    annualImpact < 0 -> Color(0xFF2E7D32)
+                    annualImpact > 0 -> Color(0xFFB3261E)
+                    annualImpact < 0 -> Color(0xFF256B29)
                     else -> MutedText
                 },
             )
@@ -207,13 +213,13 @@ private fun ImpactCard(
         Text(
             "${if (monthlyImpact >= 0) "+" else ""}${usd(monthlyImpact, 2)} / month",
             style = MaterialTheme.typography.bodyMedium,
-            color = if (annualImpact > 0) Color(0xFFC62828) else Color(0xFF2E7D32),
+            color = if (annualImpact > 0) Color(0xFFB3261E) else Color(0xFF256B29),
         )
         HorizontalDivider()
         MetricRow("Net levy (proposed)", usd(netLevy), MaterialTheme.colorScheme.onSurface)
-        MetricRow("Levy change from base", (if (levyDelta >= 0) "+" else "") + usd(levyDelta), if (levyDelta >= 0) Color(0xFFEF6C00) else Color(0xFF2E7D32))
+        MetricRow("Levy change from base", (if (levyDelta >= 0) "+" else "") + usd(levyDelta), if (levyDelta >= 0) CautionAmber else Color(0xFF256B29))
         MetricRow("New General Town rate", "${num(newGeneralTownRate, 4)} per $1,000", MaterialTheme.colorScheme.onSurface)
-        MetricRow("Rate change", (if (rateChange >= 0) "+" else "") + num(rateChange, 4), if (rateChange >= 0) Color(0xFFEF6C00) else Color(0xFF2E7D32))
+        MetricRow("Rate change", (if (rateChange >= 0) "+" else "") + num(rateChange, 4), if (rateChange >= 0) CautionAmber else Color(0xFF256B29))
         if (reserveOffset > 0) {
             HorizontalDivider()
             val saving = -(reserveOffset / TOTAL_TAXABLE_AV * 1_000) * (assessedValue / 1_000)
@@ -267,7 +273,7 @@ private fun MathToggle(showing: Boolean, onToggle: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clickable(onClick = onToggle),
+            .clickable(role = Role.Button, onClick = onToggle),
     )
 }
 

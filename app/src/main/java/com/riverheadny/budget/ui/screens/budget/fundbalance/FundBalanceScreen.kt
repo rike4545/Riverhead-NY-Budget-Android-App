@@ -45,7 +45,7 @@ fun FundBalanceScreen(viewModel: FundBalanceViewModel = viewModel()) {
                     Text(currency(data.unassignedFundBalance2025), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = BrandMint)
                     Text(
                         "${if (yoyChange >= 0) "+" else ""}${currency(yoyChange)} vs. 2024",
-                        color = if (yoyChange >= 0) BrandMint else Color(0xFFB45309),
+                        color = if (yoyChange >= 0) BrandMint else Color(0xFF984408),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

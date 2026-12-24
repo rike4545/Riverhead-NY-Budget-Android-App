@@ -67,7 +67,7 @@ private fun FundRow(fund: FundSummary, onClick: () -> Unit) {
                 Text(currency(fund.expenditureTotal2026), fontWeight = FontWeight.Bold)
                 Text(
                     if (fund.reconciled) "Reconciled ✓" else "Variance: ${currency(fund.reconciliationVariance2026)}",
-                    color = if (fund.reconciled) BrandMint else Color(0xFFB45309),
+                    color = if (fund.reconciled) BrandMint else Color(0xFF984408),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

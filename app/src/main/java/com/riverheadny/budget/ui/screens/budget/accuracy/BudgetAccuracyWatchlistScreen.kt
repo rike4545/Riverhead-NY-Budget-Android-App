@@ -24,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.data.models.CyclicalAccount
@@ -196,8 +198,10 @@ private fun UnderCard(a: UnderBudgetedAccount) {
 private fun Series(series: Map<String, Double>, tint: androidx.compose.ui.graphics.Color) {
     val years = series.keys.sorted()
     val ceiling = (series.values.maxOrNull() ?: 0.0).coerceAtLeast(1.0)
+    // The bars carry no figures of their own, so a screen reader gets each year's amount in one sentence.
+    val inWords = years.joinToString("; ") { "$it, ${currency(series[it] ?: 0.0)}" }
     Row(
-        Modifier.fillMaxWidth().height(52.dp),
+        Modifier.fillMaxWidth().height(52.dp).clearAndSetSemantics { contentDescription = inWords },
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.Bottom,
     ) {

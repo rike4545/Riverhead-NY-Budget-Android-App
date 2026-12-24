@@ -17,6 +17,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.data.models.SnowOverrun
@@ -61,6 +64,10 @@ fun SnowOverrunScreen() {
                     onValueChange = { projected = it },
                     valueRange = 100_000f..700_000f,
                     steps = 119,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Projected snow spend"
+                        stateDescription = currency(projected.toDouble())
+                    },
                 )
                 HorizontalDivider()
                 row("Projected overrun", currency(overrun), tint = BrandCoral)

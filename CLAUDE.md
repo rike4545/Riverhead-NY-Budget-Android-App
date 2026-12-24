@@ -25,7 +25,7 @@ app follows for screens and tab names.
 - `app/src/main/assets/data/`: bundled JSON, copied from the website's
   `web/public/data/`.
 - `ui/screens/more/WebParityScreen.kt`: the catalog of every website page, in
-  the website's nine topics and their colors (106 pages as of December 23,
+  the website's nine topics and their colors (110 pages as of December 24,
   2026). A page opens in the browser.
 - `scripts/verify-web-parity.mjs`: checks that catalog against the website's
   menu, `web/lib/site-menu.ts`. A missing or extra page fails; a different name
@@ -72,6 +72,11 @@ draft PR and read the checks. There are no unit tests yet, so
   `ui/theme`, `PageColumn`, `LoadStateView` and the currency helpers in
   `ui/components`, and `MutedText` and `CardSurface` for secondary text and
   cards.
+- Accessibility (WCAG 2.1 AA): words use `MutedText` or a `Brand` color from
+  `ui/theme`, each at least 4.5 to 1 on a card and on the page. A card's title is
+  `Modifier.semantics { heading() }`. Each `Slider` and `Switch` has a
+  `contentDescription`, and a slider a `stateDescription` with its amount. A chart
+  that prints no figures says them in a `contentDescription`.
 - Load data through `AssetRepository` with a model in `data/models`, and a
   ViewModel that exposes `LoadState`. Do not hard-code data that the iOS app
   loads from JSON.

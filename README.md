@@ -60,14 +60,23 @@ record, the **Source Trail** (which document backs each number), retirement
 waivers, and links to the Town's own pages.
 
 ### The website's pages
-**All topics,** in the More tab, lists all 106 entries in the website's menu
-(December 23, 2026) under its nine topics and in its colors, with a search of their
+**All topics,** in the More tab, lists all 110 entries in the website's menu
+(December 24, 2026) under its nine topics and in its colors, with a search of their
 names and descriptions. A page opens on the website. *Search all records* opens the
 app's own search, which covers budget lines, pay, votes and the pages of the Town's
 financial documents.
 
 On every pull request a check compares that list with the website's menu, and fails
 if a page is missing or extra.
+
+### Working for everyone
+The app aims for WCAG 2.1 AA, the standard a
+[federal rule](https://www.ada.gov/resources/2024-03-08-web-rule/) sets for state
+and local government websites and apps. It is not a government app, so the rule does
+not bind it. Words have at least 4.5 to 1 contrast, text follows the phone's font
+size, section titles are headings, and each slider, switch and chart says what it is
+and what it shows. That comes from reading the code: no one has used the app with
+TalkBack yet, which is the test that counts.
 
 ---
 

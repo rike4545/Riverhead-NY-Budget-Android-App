@@ -15,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.HeroCard
@@ -166,7 +168,7 @@ private fun CandidateCard(c: CBCandidate) {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Text(c.name, fontWeight = FontWeight.Black, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = 8.dp))
+                Text(c.name, fontWeight = FontWeight.Black, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = 8.dp).semantics { heading() })
                 val chipColor = if (c.isDem) Color(0xFF1E40AF) else Color(0xFFB91C1C)
                 Text(
                     if (c.incumbent) "Incumbent" else "Challenger",
@@ -180,10 +182,10 @@ private fun CandidateCard(c: CBCandidate) {
                     Text("${i + 1}.  ${p.proposal}", fontWeight = FontWeight.Bold, color = Color(0xFF1E293B), style = MaterialTheme.typography.bodyMedium)
                     CBLine("Benefit", p.benefit, Color(0xFF166534), Color(0xFFDCFCE7))
                     CBLine("Cost", p.cost, Color(0xFFB91C1C), Color(0xFFFEE2E2))
-                    CBLine("Tradeoff", p.tradeoff, Color(0xFFB45309), Color(0xFFFEF3C7))
+                    CBLine("Tradeoff", p.tradeoff, Color(0xFF984408), Color(0xFFFEF3C7))
                 }
             }
-            Text("Platform sources: ${c.sources}", color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall)
+            Text("Platform sources: ${c.sources}", color = MutedText, style = MaterialTheme.typography.labelSmall)
         }
     }
 }
@@ -203,10 +205,10 @@ private fun CBLine(label: String, text: String, color: Color, bg: Color) {
 private fun SynthesisCard() {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Where the platforms converge — and diverge", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+            Text("Where the platforms converge — and diverge", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text("What they share", fontWeight = FontWeight.Bold, color = Color(0xFF166534), style = MaterialTheme.typography.labelMedium)
             COMMON.forEach { Text("•  $it", color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall) }
-            Text("Where they differ", fontWeight = FontWeight.Bold, color = Color(0xFFB45309), style = MaterialTheme.typography.labelMedium)
+            Text("Where they differ", fontWeight = FontWeight.Bold, color = Color(0xFF984408), style = MaterialTheme.typography.labelMedium)
             DIVERGENCE.forEach { Text("•  $it", color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall) }
             Text(
                 SCORECARD, color = Color(0xFF1E293B), fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall,
@@ -220,11 +222,11 @@ private fun SynthesisCard() {
 private fun NeutralCard() {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Beyond the campaigns: a neutral fiscal view", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+            Text("Beyond the campaigns: a neutral fiscal view", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(NEUTRAL_INTRO, color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall)
             HISTORY.forEach {
                 Text(
-                    it, color = Color(0xFFB45309), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelSmall,
+                    it, color = Color(0xFF984408), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.background(Color(0xFFFEF3C7), RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 4.dp),
                 )
             }
@@ -238,7 +240,7 @@ private fun NeutralCard() {
                 "And as a resident: $CITIZEN", color = Color(0xFF1E293B), style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.background(Color(0xFFECFEFF), RoundedCornerShape(10.dp)).padding(12.dp),
             )
-            Text(NEUTRAL_SOURCES, color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall)
+            Text(NEUTRAL_SOURCES, color = MutedText, style = MaterialTheme.typography.labelSmall)
         }
     }
 }

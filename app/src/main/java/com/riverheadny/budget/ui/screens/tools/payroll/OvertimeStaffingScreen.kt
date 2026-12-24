@@ -20,6 +20,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -73,6 +75,7 @@ fun OvertimeStaffingScreen(viewModel: OvertimeStaffingViewModel = viewModel()) {
                 fontWeight = FontWeight.Bold,
                 color = BrandNavy,
                 style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
             )
             Text(
                 "A rank is flagged when its overtime covers at least one full position's worth of straight-time hours in " +
@@ -88,7 +91,7 @@ fun OvertimeStaffingScreen(viewModel: OvertimeStaffingViewModel = viewModel()) {
             }
 
             // Every sworn rank, for context on which ones are fine.
-            Text("All sworn ranks", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+            Text("All sworn ranks", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     data.trends.forEach { t ->

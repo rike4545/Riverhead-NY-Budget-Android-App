@@ -17,6 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -117,7 +119,7 @@ private fun UpcomingCard(meetings: List<UpcomingMeeting>) {
     val rest = meetings.drop(1)
     ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFF0FDF4))) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Coming up", fontWeight = FontWeight.Bold, color = Color(0xFF14532D), style = MaterialTheme.typography.titleMedium)
+            Text("Coming up", fontWeight = FontWeight.Bold, color = Color(0xFF14532D), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text("Show up before the vote, not after.", color = Color(0xFF166534), style = MaterialTheme.typography.labelMedium)
 
             Text("NEXT MEETING", color = Color(0xFF166534), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
@@ -165,9 +167,9 @@ private fun MeetingRow(meeting: MeetingSummary, onClick: () -> Unit) {
                 if (meeting.tabled > 0) add("${meeting.tabled} tabled")
             }
             if (flags.isNotEmpty()) {
-                Text(flags.joinToString(" · "), color = Color(0xFFB45309), style = MaterialTheme.typography.labelSmall)
+                Text(flags.joinToString(" · "), color = Color(0xFF984408), style = MaterialTheme.typography.labelSmall)
             } else {
-                Text("All unanimous", color = Color(0xFF1F7A5C), style = MaterialTheme.typography.labelSmall)
+                Text("All unanimous", color = Color(0xFF1A6A4F), style = MaterialTheme.typography.labelSmall)
             }
         }
     }

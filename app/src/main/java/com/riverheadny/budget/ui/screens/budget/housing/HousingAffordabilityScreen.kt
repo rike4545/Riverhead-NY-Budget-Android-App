@@ -31,7 +31,7 @@ import com.riverheadny.budget.ui.theme.BrandCoral
 import com.riverheadny.budget.ui.theme.BrandTeal
 import com.riverheadny.budget.ui.theme.MutedText
 
-private val Grey = Color(0xFF8A8A8E)
+private val Grey = MutedText
 
 @Composable
 fun HousingAffordabilityScreen() {

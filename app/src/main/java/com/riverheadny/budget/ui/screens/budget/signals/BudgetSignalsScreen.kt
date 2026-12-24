@@ -32,8 +32,8 @@ import com.riverheadny.budget.ui.theme.BrandSky
 import com.riverheadny.budget.ui.theme.MutedText
 
 private enum class Severity(val label: String, val color: Color) {
-    HIGH("High", Color(0xFFC62828)),
-    ELEVATED("Elevated", Color(0xFFE07A1F)),
+    HIGH("High", Color(0xFFB3261E)),
+    ELEVATED("Elevated", Color(0xFF984408)),
     WATCH("Watch", BrandSky),
 }
 

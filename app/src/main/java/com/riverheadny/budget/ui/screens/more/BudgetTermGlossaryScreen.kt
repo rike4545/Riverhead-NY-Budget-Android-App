@@ -17,6 +17,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.theme.CardSurface
@@ -70,7 +72,7 @@ fun BudgetTermGlossaryScreen() {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(entry.term, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(entry.term, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     Text(entry.shortDefinition, style = MaterialTheme.typography.bodyMedium)
                     Text("Why it matters: ${entry.whyItMatters}", style = MaterialTheme.typography.bodySmall, color = MutedText)
                     Text("Example: ${entry.example}", style = MaterialTheme.typography.labelMedium, color = MutedText)

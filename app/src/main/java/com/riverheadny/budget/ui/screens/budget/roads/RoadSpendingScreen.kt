@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.data.models.RoadSpending
@@ -64,6 +66,7 @@ fun RoadSpendingScreen() {
             fontWeight = FontWeight.Bold,
             color = BrandNavy,
             style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
         )
         ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -82,6 +85,7 @@ fun RoadSpendingScreen() {
             fontWeight = FontWeight.Bold,
             color = BrandNavy,
             style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
         )
         ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -144,7 +148,7 @@ private fun TownBar(town: RoadSpendingTown) {
                 modifier = Modifier
                     .fillMaxWidth(fraction = (town.spendPerMile / RoadSpending.maxSpendPerMile).toFloat())
                     .height(14.dp)
-                    .background(if (isRiverhead) BrandBlue else Color(0xFF94A3B8), RoundedCornerShape(4.dp)),
+                    .background(if (isRiverhead) BrandBlue else Color(0xFF64748B), RoundedCornerShape(4.dp)),
             )
         }
         Text(

@@ -1,7 +1,6 @@
 package com.riverheadny.budget.ui.components
 
 import android.content.Intent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -26,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -39,8 +37,6 @@ import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandCoral
 import com.riverheadny.budget.ui.theme.BrandGold
 import com.riverheadny.budget.ui.theme.BrandNavy
-import com.riverheadny.budget.ui.theme.BrandSky
-import com.riverheadny.budget.ui.theme.BrandTeal
 import com.riverheadny.budget.ui.theme.CardSurface
 import java.text.NumberFormat
 import java.util.Locale
@@ -75,7 +71,6 @@ fun HeroCard(eyebrow: String, title: String, body: String) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(listOf(BrandNavy, BrandSky, BrandTeal, BrandGold)))
                 .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

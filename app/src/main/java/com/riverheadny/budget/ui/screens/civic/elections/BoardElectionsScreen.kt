@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.data.models.CodeDecision
@@ -137,11 +139,11 @@ fun BoardElectionsScreen() {
         val terms = rememberOfficeTerms()
         members.forEach { MemberCard(it, terms?.endsLine(it.name)) }
 
-        Text("Recent general elections", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+        Text("Recent general elections", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         priorElections.forEach { PriorElectionCard(it) }
 
         // ---- What the law actually requires of these offices ----
-        Text("What the job legally requires", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium)
+        Text("What the job legally requires", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         Text(
             "The votes above put these people in office. This is what the law asked of them before they could stand for it — for the Supervisor and every Council member alike, since the qualifications are identical.",
             style = MaterialTheme.typography.bodySmall, color = Color.DarkGray,
