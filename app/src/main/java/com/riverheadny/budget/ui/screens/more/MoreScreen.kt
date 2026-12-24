@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ListAlt
+import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CheckCircle
@@ -126,9 +127,13 @@ private val newsLinks = listOf(
     ToolLink("Social Media", "Official platforms and live-stream links", Icons.Filled.Link, "https://www.townofriverheadny.gov/246/Social-Media-Platforms-Live-Streams"),
 )
 
+/** Where to report an accessibility problem: a short form or an email, with no account. The website and the iPhone app use the same page. */
+internal val accessibilityHelp = ToolLink("Accessibility help", "Tell us if something in the app doesn’t work for you", Icons.Filled.Accessibility, "https://rb98.xyz/index.html#support")
+
 private val contactLinks = listOf(
     ToolLink("Contact Us", "Town Hall address, phone, and directory", Icons.Filled.ContactMail, "https://www.townofriverheadny.gov/142/Contact"),
     ToolLink("App Feedback", "Share feedback about this app", Icons.Filled.ContactMail, "https://qualtricsxmm8q5gxrhq.qualtrics.com/jfe/form/SV_1TvkCrIKgaEYHPM"),
+    accessibilityHelp,
 )
 
 @Composable
