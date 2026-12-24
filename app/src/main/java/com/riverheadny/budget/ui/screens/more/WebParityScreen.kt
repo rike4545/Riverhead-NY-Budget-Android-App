@@ -301,6 +301,7 @@ private val topics = listOf(
                 WebParityRoute("Fiscal impact statement helper", "/fiscal-impact-helper/", "For Town staff: pick a department and up to ten journal entries, reconcile them, and print the Fiscal Impact Statement."),
                 WebParityRoute("Resolution builder", "/resolution-builder/", "For Town staff: draft a Town Board resolution in the Town’s layout, with a budget table, checks and a printable copy."),
                 WebParityRoute("Know your rights (ICE)", "/know-your-rights/", "Your rights if immigration agents come to your home, workplace or car, and who to call."),
+                WebParityRoute("Weather and warnings", "/weather/", "What the National Weather Service says about Riverhead now: warnings first, then today, the week ahead and the water."),
             )),
         ),
     ),

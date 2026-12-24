@@ -25,7 +25,7 @@ app follows for screens and tab names.
 - `app/src/main/assets/data/`: bundled JSON, copied from the website's
   `web/public/data/`.
 - `ui/screens/more/WebParityScreen.kt`: the catalog of every website page, in
-  the website's nine topics and their colors (109 pages as of December 24,
+  the website's nine topics and their colors (110 pages as of December 24,
   2026). A page opens in the browser.
 - `scripts/verify-web-parity.mjs`: checks that catalog against the website's
   menu, `web/lib/site-menu.ts`. A missing or extra page fails; a different name
