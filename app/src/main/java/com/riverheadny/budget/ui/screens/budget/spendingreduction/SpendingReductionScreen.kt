@@ -32,6 +32,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
@@ -304,13 +305,13 @@ private fun CapGapCard(
 ) {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("What happened", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("What happened", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(CloseTheGap2027.Outcome.summary, color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall)
             Text(
                 "Everything below is this app’s September model, kept as it was made before the Tentative: a projection from recent cost trends and contract raises, not a Town figure and not what happened.",
                 color = MutedText, style = MaterialTheme.typography.bodySmall,
             )
-            Text("The September model’s two “gaps”", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("The September model’s two “gaps”", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
                 "There are two numbers. The payroll-pressure gap (${currency(payrollPressureGap)}) is the recurring cost of standing still. The larger one was how far the model's 2027 levy ran past a flat 2% increase: about ${currency(capGap)} (a ~${CloseTheGap2027.predictedLevyPct}% levy against a ~${CloseTheGap2027.capBasePct}% line).",
                 color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall,
@@ -347,7 +348,7 @@ private fun RetirementLeverCard() {
     val ri = CloseTheGap2027.RetirementIncentive
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {
         Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Retirement incentive · ${ri.eligibleTotal} eligible", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("Retirement incentive · ${ri.eligibleTotal} eligible", color = BrandNavy, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
                 "The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (${ri.resolutions}). In July the Town projected ${currency(ri.projectedSavingsLow)}–${currency(ri.projectedSavingsHigh)} in savings over ${ri.savingsWindow}.",
                 color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall,
@@ -358,7 +359,7 @@ private fun RetirementLeverCard() {
                     Text(u.benefit, color = MutedText, style = MaterialTheme.typography.labelSmall)
                 }
             }
-            Text(ri.note, color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall)
+            Text(ri.note, color = MutedText, style = MaterialTheme.typography.labelSmall)
         }
     }
 }
@@ -419,7 +420,7 @@ private fun SplitBoardCard() {
             Text(CloseTheGap2027.pragmaticReading, color = Color(0xFF1E293B), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
             Text(
                 "Board composition from the November 2025 results; budget roles per NY Town Law §§104–106. Cap-override mechanics per General Municipal Law §3-c (a 60% vote of the governing body).",
-                color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall,
+                color = MutedText, style = MaterialTheme.typography.labelSmall,
             )
     }
 }
@@ -480,6 +481,7 @@ private fun ItemSection(
                 fontWeight = FontWeight.Bold,
                 color = BrandNavy,
                 style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
             )
             val haptic = LocalHapticFeedback.current
             items.forEach { item ->
@@ -518,14 +520,14 @@ private fun ItemSection(
                     Text(item.source, color = MutedText, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 22.dp, top = 3.dp))
                     Text(
                         item.rationale,
-                        color = Color(0xFF94A3B8),
+                        color = MutedText,
                         style = MaterialTheme.typography.labelSmall,
                         fontStyle = FontStyle.Italic,
                         modifier = Modifier.padding(start = 22.dp, top = 2.dp),
                     )
                 }
             }
-            Text(footer, color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall)
+            Text(footer, color = MutedText, style = MaterialTheme.typography.labelSmall)
         }
     }
 }

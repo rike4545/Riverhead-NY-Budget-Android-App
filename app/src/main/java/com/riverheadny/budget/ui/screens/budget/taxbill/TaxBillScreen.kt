@@ -17,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -70,7 +73,14 @@ private fun TaxBillCalculator(data: TaxBillData) {
                 fontWeight = FontWeight.SemiBold,
             )
             Text(currency(marketValue.toDouble()), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Slider(value = marketValue, onValueChange = { marketValue = it }, valueRange = 100_000f..2_000_000f)
+            // A screen reader reads the amount, where a slider on its own says only a percent.
+            Slider(
+                value = marketValue, onValueChange = { marketValue = it }, valueRange = 100_000f..2_000_000f,
+                modifier = Modifier.semantics {
+                    contentDescription = if (useAssessedDirectly) "Assessed value" else "Market value"
+                    stateDescription = currency(marketValue.toDouble())
+                },
+            )
 
             Text(
                 "Toggle: I know my exact assessed value",
@@ -78,7 +88,10 @@ private fun TaxBillCalculator(data: TaxBillData) {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp),
             )
-            Switch(checked = useAssessedDirectly, onCheckedChange = { useAssessedDirectly = it })
+            Switch(
+                checked = useAssessedDirectly, onCheckedChange = { useAssessedDirectly = it },
+                modifier = Modifier.semantics { contentDescription = "I know my exact assessed value" },
+            )
 
             if (!useAssessedDirectly) {
                 MetricRow("Assessed value (× ${"%.2f".format(ratio * 100)}% RAR)", currency(assessedValue))

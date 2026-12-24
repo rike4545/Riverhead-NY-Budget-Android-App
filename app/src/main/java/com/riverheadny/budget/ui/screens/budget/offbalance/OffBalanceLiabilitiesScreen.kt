@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -192,7 +194,7 @@ private fun HeaderCard() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.ManageSearch, contentDescription = null, tint = BrandNavy)
                 Spacer(Modifier.width(8.dp))
-                Text("Possible Off-Balance Exposure", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy)
+                Text("Possible Off-Balance Exposure", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy, modifier = Modifier.semantics { heading() })
             }
             Text(
                 "This view flags costs that may not appear as a simple current-year department line but can still become real budget pressure.",
@@ -219,7 +221,7 @@ private fun AuditedSnapshot() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = BrandNavy)
                 Spacer(Modifier.width(8.dp))
-                Text("2025 Audit Snapshot", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy)
+                Text("2025 Audit Snapshot", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy, modifier = Modifier.semantics { heading() })
             }
             Text("$171,683,493", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = BrandNavy)
             Text("combined OPEB and pension liabilities", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MutedText)
@@ -376,7 +378,7 @@ private fun BoardQuestionCard() {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Board-Level Question", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Board-Level Question", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
             Text(
                 "For each possible exposure, can the Town show the source document, the latest estimated range, the likely fiscal year, and the funding source if it becomes payable?",
                 style = MaterialTheme.typography.bodyMedium,

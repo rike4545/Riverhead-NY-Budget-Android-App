@@ -35,6 +35,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -50,6 +54,7 @@ import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.BrandSky
 import com.riverheadny.budget.ui.theme.BrandTeal
 import com.riverheadny.budget.ui.theme.CardSurface
+import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
 
 // Ported from the iOS ReserveFundBreakdownView. The iOS view takes its unassigned balance and
@@ -85,7 +90,7 @@ private val nyReserves = listOf(
         purpose = "Pays the cash value of accumulated sick, vacation, holiday and compensatory leave owed to employees when they separate from service. This matches Riverhead’s largest workforce liability outside retiree health — accrued leave stood at $11.6M at the end of 2025 and has risen every year since 2023.",
         withdrawalRule = "Board resolution; no referendum to create or to spend. Cannot be used for a benefit already covered by another reserve.",
         interestRule = "Interest credited to the reserve. Funded from budgetary appropriations or transfers from certain other reserves.",
-        tint = Color(0xFFEF6C00),
+        tint = CautionAmber,
     ),
     NYReserveFundType(
         name = "Retirement Contribution Reserve",
@@ -184,7 +189,7 @@ private fun GlassCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandNavy, modifier = Modifier.semantics { heading() })
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MutedText) }
             content()
         }
@@ -242,7 +247,7 @@ private fun Gasb54Card(unassigned: Double) {
         subtitle = "Where Riverhead's General Fund balance sits under GASB Statement No. 54 (required for all NY local governments).",
     ) {
         Tier54Row(
-            number = "1", name = "Nonspendable", color = Color.Gray,
+            number = "1", name = "Nonspendable", color = MutedText,
             definition = "Amounts that cannot be spent — inventory, prepaid items, long-term receivables, permanent-fund corpus.",
             context = "Reported at $2,012,534.08 in the General Fund at December 31, 2025 — prepaid items and similar assets that exist but cannot be spent.",
             amount = 2_012_534.08,
@@ -386,7 +391,14 @@ private fun SegSlider(
                 Text(currency(dollars), style = MaterialTheme.typography.labelSmall, color = MutedText)
             }
         }
-        Slider(value = value.toFloat(), onValueChange = { onValue((it * 100).toInt() / 100.0) }, valueRange = 0f..0.40f, colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = color, activeTrackColor = color))
+        Slider(
+            value = value.toFloat(), onValueChange = { onValue((it * 100).toInt() / 100.0) }, valueRange = 0f..0.40f,
+            colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = color, activeTrackColor = color),
+            modifier = Modifier.semantics {
+                contentDescription = label
+                stateDescription = "${(value * 100).toInt()}%, ${currency(dollars)}"
+            },
+        )
         Text(hint, style = MaterialTheme.typography.labelSmall, color = MutedText)
     }
 }

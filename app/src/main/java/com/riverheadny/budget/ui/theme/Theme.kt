@@ -5,15 +5,24 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Extracted directly from townofriverheadny.gov's own CSS variables, not approximated.
+// The navy and the blue are townofriverheadny.gov's own (its CSS variables).
 val BrandNavy = Color(0xFF284A69)
 val BrandBlue = Color(0xFF4A7297)
-val BrandSky = Color(0xFF4285A7)
-val BrandTeal = Color(0xFF8DBABE)
-val BrandGold = Color(0xFFBDAC34)
-val BrandMint = Color(0xFF4A9885)
-val BrandCoral = Color(0xFFC6503C)
-val Page = Color(0xFFEBF1F4)
+
+// The Town's other colors, darkened. Its sky (#4285A7), teal (#8DBABE), gold (#BDAC34) and coral (#C6503C) are for
+// drawings: as words on a card they read at 2.1 to 4.4 to 1, and WCAG 2.1 AA asks for 4.5. These screens use each
+// color for words as well as bars, so every one of them here is at least 4.5 to 1 on a card and on the page.
+val BrandSky = Color(0xFF2C6C8C)
+val BrandTeal = Color(0xFF2E6F74)
+val BrandGold = Color(0xFF7D5F0C)
+val BrandMint = Color(0xFF1F7A5C)
+val BrandCoral = Color(0xFFA63C2A)
+
+/** Amber for a caution, dark enough for words on a card and on the page. */
+val CautionAmber = Color(0xFFB45309)
+
+// The page behind everything: the website's --rbl-page, which the iPhone app uses too.
+val Page = Color(0xFFF0F4F7)
 val CardSurface = Color(0xFFFBFCFE)
 
 /**

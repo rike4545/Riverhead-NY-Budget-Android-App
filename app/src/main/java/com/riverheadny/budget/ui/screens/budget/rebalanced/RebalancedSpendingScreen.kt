@@ -23,6 +23,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -186,8 +188,10 @@ private fun yearBlock(label: String, value: String, align: Alignment.Horizontal)
 private fun ActualsSparkline(item: RebalanceRecommendation, color: Color) {
     val ceiling = maxOf(item.adopted2026, item.actuals2018to2024.max()).coerceAtLeast(1.0)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // The bars carry no figures of their own, so a screen reader gets each year's amount in one sentence.
+        val inWords = item.actuals2018to2024.withIndex().joinToString("; ") { (i, v) -> "${2018 + i}, ${currency(v)}" }
         Row(
-            Modifier.fillMaxWidth().height(56.dp),
+            Modifier.fillMaxWidth().height(56.dp).clearAndSetSemantics { contentDescription = inWords },
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.Bottom,
         ) {

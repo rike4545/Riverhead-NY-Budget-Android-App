@@ -37,6 +37,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -112,7 +114,7 @@ private fun EmployeeDonorWatchCard(matches: List<com.riverheadny.budget.data.mod
                     fontWeight = FontWeight.Bold,
                     color = BrandNavy,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = 8.dp),
+                    modifier = Modifier.padding(start = 8.dp).semantics { heading() },
                 )
             }
             Text(
@@ -182,7 +184,7 @@ private fun MemberCard(result: ScorecardResult, townPopulation: Int?) {
                 Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                     MemberPhoto(member)
                     Column(modifier = Modifier.padding(start = 10.dp)) {
-                        Text(member.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = BrandNavy)
+                        Text(member.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = BrandNavy, modifier = Modifier.semantics { heading() })
                         Text(member.role, color = MutedText, style = MaterialTheme.typography.bodySmall)
                         Text(member.superlative, color = Color(0xFF64748B), style = MaterialTheme.typography.labelSmall, fontStyle = FontStyle.Italic)
                     }

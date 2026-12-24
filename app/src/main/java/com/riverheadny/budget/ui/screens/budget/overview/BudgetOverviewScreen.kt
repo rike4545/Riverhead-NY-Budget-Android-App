@@ -21,6 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -101,7 +104,7 @@ fun BudgetOverviewScreen(navController: NavController) {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("$year Adopted Budget", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text("$year Adopted Budget", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     val note = BudgetStagesIndex.adoptionNote(year)?.let { ". The Town Board $it" } ?: ""
                     Text(
                         "High-level snapshot of the Town of Riverhead's $year Adopted Budget, from the Summary page of the official book$note.",
@@ -120,7 +123,7 @@ fun BudgetOverviewScreen(navController: NavController) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.PieChart, contentDescription = null, tint = BrandBlue)
                 Spacer(Modifier.width(8.dp))
-                Text("Town Snapshot (All Operating Funds)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Town Snapshot (All Operating Funds)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
             }
             Text(
                 "Total Town operating appropriations across all funds in $year are ${currency0(totalAppropriations)}." +
@@ -153,7 +156,7 @@ fun BudgetOverviewScreen(navController: NavController) {
                 MetricTile(
                     "Use of Fund Balance", shortMillions(appropriatedFundBalance),
                     "Total appropriated fund balance in $year across all operating funds. Tap for a fund-by-fund breakdown.",
-                    Modifier.weight(1f).clickable { navController.navigate(Routes.FUND_BALANCE_USE) },
+                    Modifier.weight(1f).clickable(onClickLabel = "See it fund by fund", role = Role.Button) { navController.navigate(Routes.FUND_BALANCE_USE) },
                 )
             }
 
@@ -163,7 +166,7 @@ fun BudgetOverviewScreen(navController: NavController) {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Context", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Context", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     Text(
                         "\"Town-wide\" funds (A01, DA1, SL1) appear on every Town tax bill. Other funds, like ambulance or refuse districts, appear only where those districts apply.",
                         style = MaterialTheme.typography.bodySmall,
@@ -213,7 +216,7 @@ fun FundBalanceUseScreen() {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Use of Fund Balance – $year", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                    Text("Use of Fund Balance – $year", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
                     Text(
                         "This is the portion of previously accumulated fund balances that is planned to be used to support $year appropriations, by fund.",
                         style = MaterialTheme.typography.bodySmall,

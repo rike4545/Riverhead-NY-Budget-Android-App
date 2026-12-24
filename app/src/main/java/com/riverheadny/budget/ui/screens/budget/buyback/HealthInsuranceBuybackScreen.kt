@@ -19,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -34,7 +36,7 @@ import com.riverheadny.budget.ui.theme.BrandTeal
 import com.riverheadny.budget.ui.theme.MutedText
 import kotlin.math.roundToInt
 
-private val Grey = Color(0xFF8A8A8E)
+private val Grey = MutedText
 private val Green = Color(0xFF1B7F4B)
 
 private fun unionTint(code: String): Color = when (code) {
@@ -127,8 +129,10 @@ fun HealthInsuranceBuybackScreen() {
         ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val ceiling = maxOf(d.policeBudget2026, d.policeActuals2018to2024.max())
+                // The bars carry no figures of their own, so a screen reader gets each year's amount in one sentence.
+                val inWords = d.policeActuals2018to2024.withIndex().joinToString("; ") { (i, v) -> "${2018 + i}, ${currency(v)}" }
                 Row(
-                    Modifier.fillMaxWidth().height(70.dp),
+                    Modifier.fillMaxWidth().height(70.dp).clearAndSetSemantics { contentDescription = inWords },
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {

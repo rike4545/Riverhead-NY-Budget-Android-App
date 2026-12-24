@@ -36,6 +36,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -43,6 +49,7 @@ import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandGold
 import com.riverheadny.budget.ui.theme.CardSurface
+import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
 import android.content.Intent
 import androidx.compose.ui.platform.LocalContext
@@ -87,7 +94,7 @@ fun FundBalanceTrendScreen() {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Unassigned Fund Balance Trend", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+                Text("Unassigned Fund Balance Trend", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
                 Text(
                     "Riverhead General Fund (A01) year-end unassigned balance from each year's audit, as a share of the next year's adopted General Fund budget, 2023–2025.",
                     style = MaterialTheme.typography.bodySmall, color = MutedText,
@@ -109,10 +116,13 @@ fun FundBalanceTrendScreen() {
                     Text(
                         if (showDollars) "Unassigned Balance (dollars)" else "Reserve Ratio (% of appropriations)",
                         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).semantics { heading() },
                     )
                     Text("%", style = MaterialTheme.typography.labelLarge)
-                    Switch(checked = showDollars, onCheckedChange = { showDollars = it })
+                    Switch(
+                        checked = showDollars, onCheckedChange = { showDollars = it },
+                        modifier = Modifier.semantics { contentDescription = "Show dollars instead of percent" },
+                    )
                     Text("$", style = MaterialTheme.typography.labelLarge)
                 }
                 Text(
@@ -130,7 +140,8 @@ fun FundBalanceTrendScreen() {
                             color = if (on) BrandBlue else MutedText,
                             modifier = Modifier
                                 .background(if (on) BrandBlue.copy(alpha = 0.2f) else Color.Gray.copy(alpha = 0.1f), RoundedCornerShape(50))
-                                .clickable { selectedYear = if (on) null else pt.year }
+                                .clickable(role = Role.Button) { selectedYear = if (on) null else pt.year }
+                                .semantics { this.selected = on }
                                 .padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
@@ -146,7 +157,7 @@ fun FundBalanceTrendScreen() {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("What the Trend Shows", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+                Text("What the Trend Shows", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
                 Text("Three audited years, and what they mean for 2027.", style = MaterialTheme.typography.bodySmall, color = MutedText)
                 Narrative(
                     "The balance grew each year: $21.8 million at the end of 2023, $23.9 million at the end of 2024 and $28.8 million at the end of 2025. Measured against the next year's budget, that is 35.9%, 36.8% and 41.7%, all well above the Town's 15% floor.",
@@ -168,7 +179,7 @@ fun FundBalanceTrendScreen() {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Data Sources", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+                Text("Data Sources", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
                 Text("How each data point was sourced.", style = MaterialTheme.typography.bodySmall, color = MutedText)
                 SourceRow(BrandBlue, "Audits (2023–2025)", "Unassigned balances from the Town's audited financial statements: $21,848,178 (2023), $23,887,952 (2024) and $28,829,513 (2025, accepted September 1, 2026). Budgets from the Town's 2024, 2025 and 2026 Adopted Budgets. The Town's unaudited 2025 Annual Financial Report put the 2025 balance at $29,671,084.")
                 SourceRow(BrandGold, "Earlier years", "Not shown. The app's earlier estimates for 2014–2024 did not match the audits where they could be checked, so they were removed rather than kept as guesses.")
@@ -179,7 +190,7 @@ fun FundBalanceTrendScreen() {
                     fontWeight = FontWeight.Medium,
                     color = BrandBlue,
                     textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.clickable(onClickLabel = "Open in browser", role = Role.Button) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, "https://www.osc.ny.gov/local-government/data".toUri()))
                     },
                 )
@@ -196,8 +207,12 @@ private fun TrendChart(showDollars: Boolean, selectedYear: Int?) {
     val maxYear = historicalPoints.last().year
     val accent = BrandBlue
     val gridColor = Color.Gray.copy(alpha = 0.25f)
+    // What the drawing shows, for a screen reader.
+    val inWords = (if (showDollars) "Line chart of the unassigned balance. " else "Line chart of the reserve ratio. ") +
+        historicalPoints.joinToString("; ") { if (showDollars) "${it.year}, $%.1f million".format(it.unassigned / 1_000_000) else "${it.year}, %.1f%%".format(it.percent * 100) } +
+        (if (showDollars) "." else ". The Town’s floor is 15%.")
 
-    Canvas(Modifier.fillMaxWidth().height(230.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(230.dp).semantics { contentDescription = inWords; role = Role.Image }) {
         val left = 44.dp.toPx()
         val right = size.width - 12.dp.toPx()
         val top = 12.dp.toPx()
@@ -216,7 +231,7 @@ private fun TrendChart(showDollars: Boolean, selectedYear: Int?) {
                 size = Size(plotW, yFor(POLICY_MIN * 100) - yFor(POLICY_UPPER * 100)),
             )
             dashedLine(yFor(GFOA_BENCHMARK * 100), left, right, Color(0xFF2E7D32).copy(alpha = 0.7f))
-            dashedLine(yFor(POLICY_MIN * 100), left, right, Color(0xFFEF6C00).copy(alpha = 0.7f))
+            dashedLine(yFor(POLICY_MIN * 100), left, right, CautionAmber.copy(alpha = 0.7f))
         }
 
         // Grid and y-axis labels
@@ -266,7 +281,7 @@ private fun DetailCard(pt: FbPoint) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("FY${pt.year} Snapshot", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+            Text("FY${pt.year} Snapshot", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
             Text("From the Town's independent audit of ${pt.year}.", style = MaterialTheme.typography.bodySmall, color = MutedText)
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(pct(pt.percent), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = color)

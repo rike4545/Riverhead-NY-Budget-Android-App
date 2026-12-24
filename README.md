@@ -69,6 +69,15 @@ financial documents.
 On every pull request a check compares that list with the website's menu, and fails
 if a page is missing or extra.
 
+### Working for everyone
+The app aims for WCAG 2.1 AA, the standard a
+[federal rule](https://www.ada.gov/resources/2024-03-08-web-rule/) sets for state
+and local government websites and apps. It is not a government app, so the rule does
+not bind it. Words have at least 4.5 to 1 contrast, text follows the phone's font
+size, section titles are headings, and each slider, switch and chart says what it is
+and what it shows. That comes from reading the code: no one has used the app with
+TalkBack yet, which is the test that counts.
+
 ---
 
 ## Where the figures come from

@@ -31,6 +31,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -39,6 +41,7 @@ import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandGold
 import com.riverheadny.budget.ui.theme.CardSurface
+import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
 
 // Ported from the iOS PeerReserveBenchmarkView. Peer figures are the iOS source's, each cited in its
@@ -151,7 +154,7 @@ private fun GlassCard(title: String, subtitle: String? = null, content: @Composa
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandBlue, modifier = Modifier.semantics { heading() })
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MutedText) }
             content()
         }
@@ -214,7 +217,7 @@ private fun ChartCard() {
         peers.forEach { PeerBarRow(it) }
         HorizontalDivider()
         LegendLine(Color(0xFF2E7D32), "GFOA two-month benchmark ≈ 16.7%")
-        LegendLine(Color(0xFFEF6C00), "OSC FSMS concern threshold: 15%")
+        LegendLine(CautionAmber, "OSC FSMS concern threshold: 15%")
     }
 }
 
@@ -264,7 +267,7 @@ private fun DrawScope.drawBar(peer: ReservePeer) {
     val gfoaX = (GFOA_BENCHMARK / BAR_SCALE_CAP).toFloat() * w
     val oscX = (OSC_FSMS_THRESHOLD / BAR_SCALE_CAP).toFloat() * w
     drawRect(Color(0xFF2E7D32), Offset(gfoaX, lineTop), Size(1.5.dp.toPx(), lineH))
-    drawRect(Color(0xFFEF6C00), Offset(oscX, lineTop), Size(1.5.dp.toPx(), lineH))
+    drawRect(CautionAmber, Offset(oscX, lineTop), Size(1.5.dp.toPx(), lineH))
 }
 
 @Composable
@@ -287,7 +290,7 @@ private fun BenchmarkReferenceCard() {
         )
         HorizontalDivider()
         BenchmarkRow(
-            "OSC FSMS fiscal-stress indicator", "< 15%", Color(0xFFEF6C00),
+            "OSC FSMS fiscal-stress indicator", "< 15%", CautionAmber,
             "The NYS Office of the State Comptroller's Fiscal Stress Monitoring System scores municipalities that carry unassigned fund balance below 15% of appropriations as a negative indicator. Falling below this threshold contributes points toward a fiscal-stress classification.",
         )
         HorizontalDivider()
@@ -394,7 +397,7 @@ private fun SourceTag(source: PeerSource) {
     val (label, color) = when (source) {
         PeerSource.Adopted -> "adopted" to BrandBlue
         PeerSource.Policy -> "policy" to Color(0xFF7B1FA2)
-        PeerSource.OscEstimate -> "est." to Color(0xFFEF6C00)
+        PeerSource.OscEstimate -> "est." to CautionAmber
         PeerSource.Live -> "live" to BrandGold
     }
     Text(
@@ -416,7 +419,7 @@ private fun sourceLabel(peer: ReservePeer): String = when (peer.source) {
 
 private fun colorForPercent(p: Double): Color = when {
     p < OSC_FSMS_THRESHOLD -> Color.Red
-    p < RIVERHEAD_POLICY_MIN -> Color(0xFFEF6C00)
+    p < RIVERHEAD_POLICY_MIN -> CautionAmber
     p <= RIVERHEAD_REFERENCE -> Color(0xFF2E7D32)
     else -> BrandBlue
 }
@@ -424,6 +427,6 @@ private fun colorForPercent(p: Double): Color = when {
 private fun barColor(peer: ReservePeer): Color = when (peer.source) {
     PeerSource.Live -> BrandBlue
     PeerSource.Policy -> Color(0xFF7B1FA2)
-    PeerSource.OscEstimate -> Color(0xFFEF6C00)
+    PeerSource.OscEstimate -> CautionAmber
     PeerSource.Adopted -> colorForPercent(peer.percent)
 }

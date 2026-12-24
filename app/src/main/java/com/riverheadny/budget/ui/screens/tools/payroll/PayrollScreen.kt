@@ -17,6 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -53,7 +55,7 @@ private fun YearCard(year: PayrollYearSummary) {
     ElevatedCard(onClick = { expanded = !expanded }, colors = CardDefaults.elevatedCardColors()) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(year.year.toString(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(year.year.toString(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text("${year.headcount} employees", color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
             }
             MetricRow("Total gross", currency(year.totalGross))
