@@ -167,9 +167,9 @@ private fun MeetingRow(meeting: MeetingSummary, onClick: () -> Unit) {
                 if (meeting.tabled > 0) add("${meeting.tabled} tabled")
             }
             if (flags.isNotEmpty()) {
-                Text(flags.joinToString(" · "), color = Color(0xFFB45309), style = MaterialTheme.typography.labelSmall)
+                Text(flags.joinToString(" · "), color = Color(0xFF984408), style = MaterialTheme.typography.labelSmall)
             } else {
-                Text("All unanimous", color = Color(0xFF1F7A5C), style = MaterialTheme.typography.labelSmall)
+                Text("All unanimous", color = Color(0xFF1A6A4F), style = MaterialTheme.typography.labelSmall)
             }
         }
     }

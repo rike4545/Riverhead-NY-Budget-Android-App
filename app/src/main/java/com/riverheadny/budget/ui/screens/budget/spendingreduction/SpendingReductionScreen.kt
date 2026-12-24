@@ -233,7 +233,7 @@ fun SpendingReductionScreen() {
 
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     MetricTile("Personnel & policy", personnelSelected, BrandNavy, Modifier.weight(1f))
-                    MetricTile("Operational control", operationalSelected, Color(0xFFB45309), Modifier.weight(1f))
+                    MetricTile("Operational control", operationalSelected, Color(0xFF984408), Modifier.weight(1f))
                 }
                 if (supplementItems.isNotEmpty()) {
                     MetricTile("Line-item trims", supplementSelected, Color(0xFF1F5F8F), Modifier.fillMaxWidth())
@@ -426,9 +426,9 @@ private fun SplitBoardCard() {
 }
 
 private fun standingColors(s: CloseTheGap2027.Standing): Pair<Color, Color> = when (s) {
-    CloseTheGap2027.Standing.AGREED, CloseTheGap2027.Standing.LOW_FRICTION -> Color(0xFF1F7A5C) to Color(0xFFD1FAE5)
+    CloseTheGap2027.Standing.AGREED, CloseTheGap2027.Standing.LOW_FRICTION -> Color(0xFF1A6A4F) to Color(0xFFD1FAE5)
     CloseTheGap2027.Standing.NEUTRAL -> Color(0xFF1E40AF) to Color(0xFFDBEAFE)
-    CloseTheGap2027.Standing.ONE_TIME -> Color(0xFFB45309) to Color(0xFFFEF3C7)
+    CloseTheGap2027.Standing.ONE_TIME -> Color(0xFF984408) to Color(0xFFFEF3C7)
     CloseTheGap2027.Standing.DELIBERATE -> Color(0xFF7C3AED) to Color(0xFFF3E8FF)
     CloseTheGap2027.Standing.BLUNT -> Color(0xFFB91C1C) to Color(0xFFFEE2E2)
 }
@@ -436,8 +436,8 @@ private fun standingColors(s: CloseTheGap2027.Standing): Pair<Color, Color> = wh
 @Composable
 private fun ConfidenceBadge(confidence: String) {
     val (label, color, bg) = when (confidence) {
-        "firm" -> Triple("FIRM", Color(0xFF1F7A5C), Color(0xFFD1FAE5))
-        "moderate" -> Triple("MODERATE", Color(0xFFB45309), Color(0xFFFEF3C7))
+        "firm" -> Triple("FIRM", Color(0xFF1A6A4F), Color(0xFFD1FAE5))
+        "moderate" -> Triple("MODERATE", Color(0xFF984408), Color(0xFFFEF3C7))
         "volatile" -> Triple("VOLATILE", Color(0xFFB91C1C), Color(0xFFFEE2E2))
         else -> Triple(confidence.uppercase(), MutedText, Color(0xFFF1F5F9))
     }

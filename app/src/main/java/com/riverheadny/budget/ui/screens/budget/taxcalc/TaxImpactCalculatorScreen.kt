@@ -163,14 +163,14 @@ private fun InputsCard(
                 "${num(levyChangePct, 1)}%",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = if (levyChangePct >= 0) CautionAmber else Color(0xFF2E7D32),
+                color = if (levyChangePct >= 0) CautionAmber else Color(0xFF256B29),
             )
         }
         Slider(value = levyChangePct.toFloat(), onValueChange = { onLevyChange((it * 10).toInt() / 10.0) }, valueRange = -5f..10f, modifier = Modifier.semantics { contentDescription = "Proposed levy change"; stateDescription = "${num(levyChangePct, 1)}%" })
         Row {
             Text("Dollar change in levy", style = MaterialTheme.typography.labelSmall, color = MutedText, modifier = Modifier.weight(1f))
             val rawDelta = BASE_LEVY * (levyChangePct / 100)
-            Text(usd(rawDelta), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = if (rawDelta >= 0) CautionAmber else Color(0xFF2E7D32))
+            Text(usd(rawDelta), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = if (rawDelta >= 0) CautionAmber else Color(0xFF256B29))
         }
         HorizontalDivider()
 
@@ -202,8 +202,8 @@ private fun ImpactCard(
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
                 color = when {
-                    annualImpact > 0 -> Color(0xFFC62828)
-                    annualImpact < 0 -> Color(0xFF2E7D32)
+                    annualImpact > 0 -> Color(0xFFB3261E)
+                    annualImpact < 0 -> Color(0xFF256B29)
                     else -> MutedText
                 },
             )
@@ -213,13 +213,13 @@ private fun ImpactCard(
         Text(
             "${if (monthlyImpact >= 0) "+" else ""}${usd(monthlyImpact, 2)} / month",
             style = MaterialTheme.typography.bodyMedium,
-            color = if (annualImpact > 0) Color(0xFFC62828) else Color(0xFF2E7D32),
+            color = if (annualImpact > 0) Color(0xFFB3261E) else Color(0xFF256B29),
         )
         HorizontalDivider()
         MetricRow("Net levy (proposed)", usd(netLevy), MaterialTheme.colorScheme.onSurface)
-        MetricRow("Levy change from base", (if (levyDelta >= 0) "+" else "") + usd(levyDelta), if (levyDelta >= 0) CautionAmber else Color(0xFF2E7D32))
+        MetricRow("Levy change from base", (if (levyDelta >= 0) "+" else "") + usd(levyDelta), if (levyDelta >= 0) CautionAmber else Color(0xFF256B29))
         MetricRow("New General Town rate", "${num(newGeneralTownRate, 4)} per $1,000", MaterialTheme.colorScheme.onSurface)
-        MetricRow("Rate change", (if (rateChange >= 0) "+" else "") + num(rateChange, 4), if (rateChange >= 0) CautionAmber else Color(0xFF2E7D32))
+        MetricRow("Rate change", (if (rateChange >= 0) "+" else "") + num(rateChange, 4), if (rateChange >= 0) CautionAmber else Color(0xFF256B29))
         if (reserveOffset > 0) {
             HorizontalDivider()
             val saving = -(reserveOffset / TOTAL_TAXABLE_AV * 1_000) * (assessedValue / 1_000)

@@ -98,7 +98,7 @@ private val nyReserves = listOf(
         purpose = "Smooths pension-cost volatility. Strictly for employer contributions to the State retirement systems — NYSLRS and the Police and Fire Retirement System. Riverhead’s net pension liability moved from $21.4M to $27.3M in a single year on investment returns alone.",
         withdrawalRule = "Board resolution; no referendum. Only for employer retirement-system contributions — this reserve has nothing to do with retiree health.",
         interestRule = "Interest credited to the reserve. Several other reserves may transfer unexpended balances here, subject to a public hearing on 15 days’ notice.",
-        tint = Color(0xFFC62828),
+        tint = Color(0xFFB3261E),
     ),
     NYReserveFundType(
         name = "Capital Reserve Fund",
@@ -219,7 +219,7 @@ private fun HeroCard(unassigned: Double, percent: Double, policyMin: Double, pol
         )
         HorizontalDivider()
         PolicyRow("Policy minimum (15%)", policyMin, BrandGold)
-        PolicyRow("20% reference line (not Town policy)", policyMax, Color(0xFF2E7D32))
+        PolicyRow("20% reference line (not Town policy)", policyMax, Color(0xFF256B29))
         PolicyRow("Cushion above minimum", maxOf(0.0, unassigned - policyMin), BrandSky)
         PolicyRow("Above the 20% reference line", maxOf(0.0, unassigned - policyMax), Color(0xFF7B1FA2))
         Text(
@@ -254,7 +254,7 @@ private fun Gasb54Card(unassigned: Double) {
         )
         HorizontalDivider()
         Tier54Row(
-            number = "2", name = "Restricted", color = Color(0xFFC62828),
+            number = "2", name = "Restricted", color = Color(0xFFB3261E),
             definition = "Constrained by external parties: state law, federal grants, bond covenants, or creditors.",
             context = "Just $17,924.16 at the end of 2025, and all of it opioid-settlement money, which may only be spent on the purposes that settlement allows. Formally established reserve funds would also sit here once adopted — Riverhead has essentially none, which is why this tier is so small.",
             amount = 17_924.16,
@@ -275,7 +275,7 @@ private fun Gasb54Card(unassigned: Double) {
         )
         HorizontalDivider()
         Tier54Row(
-            number = "5", name = "Unassigned", color = Color(0xFF2E7D32),
+            number = "5", name = "Unassigned", color = Color(0xFF256B29),
             definition = "The residual — everything not in Tiers 1–4. This is the truly discretionary balance and the figure OSC and GFOA benchmark against appropriations.",
             context = "Riverhead's ${currency(unassigned)} is classified here. It is not broken into sub-buckets by law or resolution, which gives the Board maximum flexibility but also means there is no formal constraint on its use.",
             amount = unassigned,
@@ -331,23 +331,23 @@ private fun SegmentationCard(
         SegSlider(
             label = "Pension Stabilization Reserve",
             hint = "Absorbs NYSLRS rate volatility. OSC's §6-r Retirement Contribution Reserve is the formal vehicle.",
-            value = pensionSlider, onValue = onPension, dollars = pensionBucket, color = Color(0xFFC62828),
+            value = pensionSlider, onValue = onPension, dollars = pensionBucket, color = Color(0xFFB3261E),
         )
         SegSlider(
             label = "Capital / Equipment Reserve",
             hint = "Funds vehicles, facility repairs, and infrastructure without borrowing. §6-e Machinery and §6-g Capital Reserve are the legal vehicles.",
-            value = capitalSlider, onValue = onCapital, dollars = capitalBucket, color = Color(0xFF2E7D32),
+            value = capitalSlider, onValue = onCapital, dollars = capitalBucket, color = Color(0xFF256B29),
         )
         HorizontalDivider()
         SummaryRow("Total unassigned balance", unassigned, BrandBlue, bold = false)
         SummaryRow("Operating stabilization", -operatingBucket, BrandBlue, bold = false)
-        SummaryRow("Pension stabilization", -pensionBucket, Color(0xFFC62828), bold = false)
-        SummaryRow("Capital / equipment", -capitalBucket, Color(0xFF2E7D32), bold = false)
+        SummaryRow("Pension stabilization", -pensionBucket, Color(0xFFB3261E), bold = false)
+        SummaryRow("Capital / equipment", -capitalBucket, Color(0xFF256B29), bold = false)
         HorizontalDivider()
         SummaryRow(
             label = if (overAllocated) "Over-allocated — reduce buckets" else "Remaining unallocated",
             value = if (overAllocated) allocatedTotal - unassigned else unallocated,
-            color = if (overAllocated) Color.Red else Color(0xFF7B1FA2),
+            color = if (overAllocated) Color(0xFFB3261E) else Color(0xFF7B1FA2),
             bold = true,
         )
         if (!overAllocated) {
@@ -361,7 +361,7 @@ private fun SegmentationCard(
             Text(
                 "The modeled buckets exceed the available balance. Reduce one or more sliders.",
                 style = MaterialTheme.typography.labelSmall,
-                color = Color.Red,
+                color = Color(0xFFB3261E),
             )
         }
         Text(
@@ -512,7 +512,7 @@ private fun OscLink(label: String, url: String, onOpen: (String) -> Unit) {
 }
 
 private fun percentColor(p: Double): Color = when {
-    p < 0.15 -> Color.Red
-    p <= 0.20 -> Color(0xFF2E7D32)
+    p < 0.15 -> Color(0xFFB3261E)
+    p <= 0.20 -> Color(0xFF256B29)
     else -> BrandBlue
 }

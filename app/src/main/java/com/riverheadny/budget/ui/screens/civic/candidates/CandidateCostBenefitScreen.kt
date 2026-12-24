@@ -182,7 +182,7 @@ private fun CandidateCard(c: CBCandidate) {
                     Text("${i + 1}.  ${p.proposal}", fontWeight = FontWeight.Bold, color = Color(0xFF1E293B), style = MaterialTheme.typography.bodyMedium)
                     CBLine("Benefit", p.benefit, Color(0xFF166534), Color(0xFFDCFCE7))
                     CBLine("Cost", p.cost, Color(0xFFB91C1C), Color(0xFFFEE2E2))
-                    CBLine("Tradeoff", p.tradeoff, Color(0xFFB45309), Color(0xFFFEF3C7))
+                    CBLine("Tradeoff", p.tradeoff, Color(0xFF984408), Color(0xFFFEF3C7))
                 }
             }
             Text("Platform sources: ${c.sources}", color = MutedText, style = MaterialTheme.typography.labelSmall)
@@ -208,7 +208,7 @@ private fun SynthesisCard() {
             Text("Where the platforms converge — and diverge", fontWeight = FontWeight.Bold, color = BrandNavy, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text("What they share", fontWeight = FontWeight.Bold, color = Color(0xFF166534), style = MaterialTheme.typography.labelMedium)
             COMMON.forEach { Text("•  $it", color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall) }
-            Text("Where they differ", fontWeight = FontWeight.Bold, color = Color(0xFFB45309), style = MaterialTheme.typography.labelMedium)
+            Text("Where they differ", fontWeight = FontWeight.Bold, color = Color(0xFF984408), style = MaterialTheme.typography.labelMedium)
             DIVERGENCE.forEach { Text("•  $it", color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall) }
             Text(
                 SCORECARD, color = Color(0xFF1E293B), fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall,
@@ -226,7 +226,7 @@ private fun NeutralCard() {
             Text(NEUTRAL_INTRO, color = Color(0xFF334155), style = MaterialTheme.typography.bodySmall)
             HISTORY.forEach {
                 Text(
-                    it, color = Color(0xFFB45309), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelSmall,
+                    it, color = Color(0xFF984408), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.background(Color(0xFFFEF3C7), RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 4.dp),
                 )
             }

@@ -40,6 +40,7 @@ import androidx.core.net.toUri
 import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandGold
+import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.CardSurface
 import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
@@ -168,9 +169,9 @@ private fun HeaderCard() {
         subtitle = "How Riverhead's General Fund unassigned balance compares to neighboring towns, OSC fiscal benchmarks, and GFOA best practice.",
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Badge("Suffolk County towns", BrandBlue)
+            Badge("Suffolk County towns", BrandNavy)
             Badge("OSC AFR data", Color(0xFF7B1FA2))
-            Badge("GFOA benchmark", Color(0xFF2E7D32))
+            Badge("GFOA benchmark", Color(0xFF256B29))
         }
     }
 }
@@ -195,9 +196,9 @@ private fun RiverheadHeroCard(percent: Double) {
             }
         }
         val (pillText, pillColor) = when {
-            percent >= RIVERHEAD_REFERENCE -> "Above the 15% floor and the app's 20% reference line" to BrandBlue
-            percent >= RIVERHEAD_POLICY_MIN -> "Above the 15% floor" to Color(0xFF2E7D32)
-            else -> "Below 15% local minimum — policy alert" to Color.Red
+            percent >= RIVERHEAD_REFERENCE -> "Above the 15% floor and the app's 20% reference line" to BrandNavy
+            percent >= RIVERHEAD_POLICY_MIN -> "Above the 15% floor" to Color(0xFF256B29)
+            else -> "Below 15% local minimum — policy alert" to Color(0xFFB3261E)
         }
         Badge(pillText, pillColor)
         Text(
@@ -216,7 +217,7 @@ private fun ChartCard() {
     ) {
         peers.forEach { PeerBarRow(it) }
         HorizontalDivider()
-        LegendLine(Color(0xFF2E7D32), "GFOA two-month benchmark ≈ 16.7%")
+        LegendLine(Color(0xFF256B29), "GFOA two-month benchmark ≈ 16.7%")
         LegendLine(CautionAmber, "OSC FSMS concern threshold: 15%")
     }
 }
@@ -266,7 +267,7 @@ private fun DrawScope.drawBar(peer: ReservePeer) {
     val lineTop = (size.height - lineH) / 2f
     val gfoaX = (GFOA_BENCHMARK / BAR_SCALE_CAP).toFloat() * w
     val oscX = (OSC_FSMS_THRESHOLD / BAR_SCALE_CAP).toFloat() * w
-    drawRect(Color(0xFF2E7D32), Offset(gfoaX, lineTop), Size(1.5.dp.toPx(), lineH))
+    drawRect(Color(0xFF256B29), Offset(gfoaX, lineTop), Size(1.5.dp.toPx(), lineH))
     drawRect(CautionAmber, Offset(oscX, lineTop), Size(1.5.dp.toPx(), lineH))
 }
 
@@ -285,7 +286,7 @@ private fun BenchmarkReferenceCard() {
         subtitle = "OSC and GFOA standard thresholds for New York local governments.",
     ) {
         BenchmarkRow(
-            "GFOA two-month minimum", "≈ 16.7%", Color(0xFF2E7D32),
+            "GFOA two-month minimum", "≈ 16.7%", Color(0xFF256B29),
             "The Government Finance Officers Association recommends that general purpose governments maintain unrestricted fund balance equal to at least two months of operating revenue or expenditures — roughly 16.7% of annual spending.",
         )
         HorizontalDivider()
@@ -395,7 +396,7 @@ private fun Badge(text: String, color: Color) {
 @Composable
 private fun SourceTag(source: PeerSource) {
     val (label, color) = when (source) {
-        PeerSource.Adopted -> "adopted" to BrandBlue
+        PeerSource.Adopted -> "adopted" to BrandNavy
         PeerSource.Policy -> "policy" to Color(0xFF7B1FA2)
         PeerSource.OscEstimate -> "est." to CautionAmber
         PeerSource.Live -> "live" to BrandGold
@@ -418,9 +419,9 @@ private fun sourceLabel(peer: ReservePeer): String = when (peer.source) {
 }
 
 private fun colorForPercent(p: Double): Color = when {
-    p < OSC_FSMS_THRESHOLD -> Color.Red
+    p < OSC_FSMS_THRESHOLD -> Color(0xFFB3261E)
     p < RIVERHEAD_POLICY_MIN -> CautionAmber
-    p <= RIVERHEAD_REFERENCE -> Color(0xFF2E7D32)
+    p <= RIVERHEAD_REFERENCE -> Color(0xFF256B29)
     else -> BrandBlue
 }
 

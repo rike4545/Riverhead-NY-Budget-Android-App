@@ -105,7 +105,7 @@ private fun TaxBillCalculator(data: TaxBillData) {
             Text(currencyPrecise(tax2026), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
                 "${if (change >= 0) "+" else ""}${currencyPrecise(change)} (${"%.1f".format(changePct)}%) vs. $oldYear, at the $newYear adopted rate of ${newRates.totalTownWide} per \$1,000",
-                color = if (change >= 0) Color(0xFFB45309) else Color(0xFF1F7A5C),
+                color = if (change >= 0) Color(0xFF984408) else Color(0xFF1A6A4F),
                 style = MaterialTheme.typography.bodySmall,
             )
             MetricRow("General Fund (${newRates.generalFund}/1000)", currencyPrecise(assessedValue / 1000.0 * newRates.generalFund))

@@ -37,7 +37,7 @@ import com.riverheadny.budget.ui.theme.MutedText
 import kotlin.math.roundToInt
 
 private val Grey = MutedText
-private val Green = Color(0xFF1B7F4B)
+private val Green = Color(0xFF1A6A4F)
 
 private fun unionTint(code: String): Color = when (code) {
     "PBA", "SOA" -> BrandCoral

@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandGold
+import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.CardSurface
 import com.riverheadny.budget.ui.theme.CautionAmber
 import com.riverheadny.budget.ui.theme.MutedText
@@ -100,8 +101,8 @@ fun FundBalanceTrendScreen() {
                     style = MaterialTheme.typography.bodySmall, color = MutedText,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Badge("Audited", BrandBlue)
-                    Badge("GFOA 16.7%", Color(0xFF2E7D32))
+                    Badge("Audited", BrandNavy)
+                    Badge("GFOA 16.7%", Color(0xFF256B29))
                 }
             }
         }
@@ -137,7 +138,7 @@ fun FundBalanceTrendScreen() {
                             pt.year.toString(),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
-                            color = if (on) BrandBlue else MutedText,
+                            color = if (on) BrandNavy else MutedText,
                             modifier = Modifier
                                 .background(if (on) BrandBlue.copy(alpha = 0.2f) else Color.Gray.copy(alpha = 0.1f), RoundedCornerShape(50))
                                 .clickable(role = Role.Button) { selectedYear = if (on) null else pt.year }
@@ -226,11 +227,11 @@ private fun TrendChart(showDollars: Boolean, selectedYear: Int?) {
         // Benchmark band and reference lines (percent view only, as on iOS)
         if (!showDollars) {
             drawRect(
-                Color(0xFF2E7D32).copy(alpha = 0.08f),
+                Color(0xFF256B29).copy(alpha = 0.08f),
                 topLeft = Offset(left, yFor(POLICY_UPPER * 100)),
                 size = Size(plotW, yFor(POLICY_MIN * 100) - yFor(POLICY_UPPER * 100)),
             )
-            dashedLine(yFor(GFOA_BENCHMARK * 100), left, right, Color(0xFF2E7D32).copy(alpha = 0.7f))
+            dashedLine(yFor(GFOA_BENCHMARK * 100), left, right, Color(0xFF256B29).copy(alpha = 0.7f))
             dashedLine(yFor(POLICY_MIN * 100), left, right, CautionAmber.copy(alpha = 0.7f))
         }
 
@@ -271,8 +272,8 @@ private fun DrawScope.dashedLine(y: Float, left: Float, right: Float, color: Col
 @Composable
 private fun DetailCard(pt: FbPoint) {
     val color = when {
-        pt.percent < POLICY_MIN -> Color.Red
-        pt.percent <= POLICY_UPPER -> Color(0xFF2E7D32)
+        pt.percent < POLICY_MIN -> Color(0xFFB3261E)
+        pt.percent <= POLICY_UPPER -> Color(0xFF256B29)
         else -> BrandBlue
     }
     Card(

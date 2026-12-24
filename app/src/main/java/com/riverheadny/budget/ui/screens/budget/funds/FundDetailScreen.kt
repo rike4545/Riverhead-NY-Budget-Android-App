@@ -67,7 +67,7 @@ private fun DepartmentCard(dept: FundDepartment, year: Int) {
                 Text(dept.name, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(end = 8.dp))
                 Text(currency(dept.adopted2026), fontWeight = FontWeight.Bold)
             }
-            val changeColor = if (dept.change >= 0) Color(0xFFB45309) else Color(0xFF1F7A5C)
+            val changeColor = if (dept.change >= 0) Color(0xFF984408) else Color(0xFF1A6A4F)
             Text(
                 "${if (dept.change >= 0) "+" else ""}${currency(dept.change)} vs. ${year - 1}",
                 color = changeColor,

@@ -240,7 +240,7 @@ private fun MemberCard(result: ScorecardResult, townPopulation: Int?) {
                     title = "Scott's Pointe related-party watch",
                     total = result.scottPointeContributions.sumOf { it.amount },
                     contributions = result.scottPointeContributions,
-                    tint = Color(0xFFB45309),
+                    tint = Color(0xFF984408),
                 )
             }
         }
@@ -430,9 +430,9 @@ private fun ContributorTypeBreakdownRow(breakdown: List<com.riverheadny.budget.d
 @Composable
 private fun GradeBadge(grade: String) {
     val color = when {
-        grade.startsWith("A") -> Color(0xFF1F7A5C)
-        grade.startsWith("B") -> Color(0xFF2563EB)
-        grade.startsWith("C") -> Color(0xFFB45309)
+        grade.startsWith("A") -> Color(0xFF1A6A4F)
+        grade.startsWith("B") -> Color(0xFF1D4ED8)
+        grade.startsWith("C") -> Color(0xFF984408)
         else -> Color(0xFFB3261E)
     }
     Box(

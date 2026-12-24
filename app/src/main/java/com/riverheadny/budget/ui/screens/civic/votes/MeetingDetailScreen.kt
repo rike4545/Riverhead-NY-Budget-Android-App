@@ -66,10 +66,10 @@ private fun RosterRow(member: RosterMember) {
 }
 
 private fun resultColor(tag: String?): Color = when (tag) {
-    "unanimous" -> Color(0xFF1F7A5C)
+    "unanimous" -> Color(0xFF1A6A4F)
     "failed" -> Color(0xFFB3261E)
     "tabled" -> Color(0xFF64748B)
-    "split" -> Color(0xFFB45309)
+    "split" -> Color(0xFF984408)
     else -> MutedText
 }
 
@@ -114,9 +114,9 @@ private fun ResolutionCard(resolution: Resolution) {
 @Composable
 private fun VoteChip(member: String, vote: String) {
     val color = when (vote) {
-        "aye" -> Color(0xFF1F7A5C)
+        "aye" -> Color(0xFF1A6A4F)
         "nay" -> Color(0xFFB3261E)
-        "abstain" -> Color(0xFFB45309)
+        "abstain" -> Color(0xFF984408)
         else -> MutedText
     }
     Text(

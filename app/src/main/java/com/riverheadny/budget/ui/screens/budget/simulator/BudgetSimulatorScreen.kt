@@ -84,8 +84,8 @@ private fun ResultCard(viewModel: BudgetSimulatorViewModel, appropriations: Doub
     val balance = viewModel.recurringBalance(appropriations)
     val status = viewModel.balanceStatus(appropriations)
     val (statusColor, statusLabel) = when (status) {
-        BalanceStatus.Balanced -> Color(0xFF1F7A5C) to "Recurring balance"
-        BalanceStatus.Tight -> Color(0xFFB45309) to "Tight scenario"
+        BalanceStatus.Balanced -> Color(0xFF1A6A4F) to "Recurring balance"
+        BalanceStatus.Tight -> Color(0xFF984408) to "Tight scenario"
         BalanceStatus.Gap -> Color(0xFFB3261E) to "Structural gap"
     }
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = CardSurface)) {

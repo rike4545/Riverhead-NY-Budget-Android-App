@@ -143,7 +143,7 @@ fun CommunityPreservationFundScreen() {
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Outstanding, year-end 2025", color = Color.DarkGray)
-                    Text(currency(DEBT_OUTSTANDING_2025), fontWeight = FontWeight.SemiBold, color = Color(0xFF1F7A5C))
+                    Text(currency(DEBT_OUTSTANDING_2025), fontWeight = FontWeight.SemiBold, color = Color(0xFF1A6A4F))
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Rate", color = MutedText, style = MaterialTheme.typography.labelSmall)
@@ -163,7 +163,7 @@ fun CommunityPreservationFundScreen() {
                 Text("Adopted: paying off the preservation debt ~5 years early", fontWeight = FontWeight.Bold, color = BrandNavy)
                 Text(
                     "Adopted July 7, 2026 · Res. 2026-642 · unanimous",
-                    color = Color(0xFF1F7A5C),
+                    color = Color(0xFF1A6A4F),
                     fontWeight = FontWeight.SemiBold,
                     style = MaterialTheme.typography.labelMedium,
                 )
@@ -176,7 +176,7 @@ fun CommunityPreservationFundScreen() {
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Estimated interest saved", color = Color.DarkGray)
-                    Text("~${currency(660_000.0)}", fontWeight = FontWeight.SemiBold, color = Color(0xFF1F7A5C))
+                    Text("~${currency(660_000.0)}", fontWeight = FontWeight.SemiBold, color = Color(0xFF1A6A4F))
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("CPF balance: end 2025 → after", color = MutedText, style = MaterialTheme.typography.labelSmall)

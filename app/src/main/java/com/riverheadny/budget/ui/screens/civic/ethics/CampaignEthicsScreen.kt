@@ -119,11 +119,11 @@ fun CampaignEthicsScreen() {
                 Icon(
                     if (exceedsThreshold) Icons.Filled.Warning else Icons.Filled.CheckCircle,
                     contentDescription = null,
-                    tint = if (exceedsThreshold) Color(0xFFB3261E) else Color(0xFF1F7A5C),
+                    tint = if (exceedsThreshold) Color(0xFFB3261E) else Color(0xFF1A6A4F),
                 )
                 Text(
                     if (exceedsThreshold) "This total exceeds the $1,000 threshold." else "This total does not exceed the $1,000 threshold.",
-                    color = if (exceedsThreshold) Color(0xFFB3261E) else Color(0xFF1F7A5C),
+                    color = if (exceedsThreshold) Color(0xFFB3261E) else Color(0xFF1A6A4F),
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(start = 8.dp),
                 )
