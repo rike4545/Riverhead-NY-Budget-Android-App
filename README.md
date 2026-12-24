@@ -76,7 +76,9 @@ and local government websites and apps. It is not a government app, so the rule 
 not bind it. Words have at least 4.5 to 1 contrast, text follows the phone's font
 size, section titles are headings, and each slider, switch and chart says what it is
 and what it shows. That comes from reading the code: no one has used the app with
-TalkBack yet, which is the test that counts.
+TalkBack yet, which is the test that counts. If something doesn't work for you, tell us
+from [the support page](https://rb98.xyz/index.html#support), with a short form or an
+email. The app links to it under **More**.
 
 ---
 

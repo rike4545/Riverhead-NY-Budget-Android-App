@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.riverheadny.budget.ui.components.LinkCard
 import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.components.SectionTitle
 import com.riverheadny.budget.ui.theme.BrandBlue
@@ -62,6 +63,8 @@ fun AccessibilityChecklistScreen() {
                 ChecklistLine(Icons.Filled.Accessibility, "Decorative backgrounds should be hidden from screen readers.")
             }
         }
+        SectionTitle("Something doesn’t work?")
+        LinkCard(accessibilityHelp)
     }
 }
 
