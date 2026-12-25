@@ -86,7 +86,7 @@ fun SourceTrailScreen(viewModel: SourceTrailViewModel = viewModel()) {
                     }
                     MetricRow("Searchable entries", meta.datasets.searchEntries.toString())
                     Text(
-                        "This data ships inside the app and works offline. Only the Town Board Scorecard reads live filings over the network.",
+                        "This data ships inside the app and works offline. When you are online, the Town Board's meetings and votes come from the website, so they can be newer than the counts above. The Town Board Scorecard reads live campaign filings.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MutedText,
                     )

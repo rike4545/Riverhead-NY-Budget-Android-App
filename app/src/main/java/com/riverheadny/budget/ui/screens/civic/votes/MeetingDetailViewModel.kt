@@ -20,11 +20,19 @@ class MeetingDetailViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            _state.value = try {
-                LoadState.Success(repository.meetingDetail(slug))
-            } catch (e: Exception) {
-                LoadState.Error(e.message ?: "unknown error")
+            // The app's own copy at once, if it has this meeting, then the website's.
+            show()
+            if (repository.refreshMeetingDetail(slug)) {
+                show()
+            } else if (_state.value is LoadState.Loading) {
+                _state.value = LoadState.Error(
+                    "this meeting is newer than the app, and the website did not answer. Check your connection, then open it again.",
+                )
             }
         }
+    }
+
+    private suspend fun show() {
+        runCatching { repository.meetingDetail(slug) }.onSuccess { _state.value = LoadState.Success(it) }
     }
 }

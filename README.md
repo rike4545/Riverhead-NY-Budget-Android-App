@@ -95,7 +95,9 @@ it, the website is right.
 - **Terms of office** come from one shared file, `office-terms.json`, so the app
   and the website say the same thing about when a term ends.
 - **Only the Scorecard needs a connection.** Every other screen works from the data
-  in the app. Links to the website and the Town open in your browser.
+  in the app. When you are online, the Town Board's meetings and votes come from the
+  website, so a new meeting shows up without an app update. Links to the website and
+  the Town open in your browser.
 
 ---
 
@@ -118,8 +120,8 @@ the website beside this one:
 node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/lib/site-menu.ts
 ```
 
-GitHub runs both on every pull request. There are no unit tests yet, so the test
-step passes without testing anything.
+GitHub runs both on every pull request. The unit tests cover how the app reads the
+Board's meetings (`MeetingFilesTest.kt`).
 
 ## How it is put together
 

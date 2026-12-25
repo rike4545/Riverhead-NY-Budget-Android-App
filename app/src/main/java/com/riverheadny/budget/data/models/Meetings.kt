@@ -58,7 +58,14 @@ data class ScheduledMeeting(
     val date: String = "",
     val startDateTime: String = "",
     val type: String = "",
+    val agendaPublished: Boolean = false,
+    /** The resolutions on the Town's published agenda. */
+    val docket: List<DocketItem> = emptyList(),
+    val hearings: List<String> = emptyList(),
 )
+
+@Serializable
+data class DocketItem(val seq: Int = 0, val number: String = "", val title: String = "")
 
 // Matches web/public/data/meetings/{slug}.json
 @Serializable

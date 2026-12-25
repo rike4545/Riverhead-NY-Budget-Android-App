@@ -24,6 +24,10 @@ app follows for screens and tab names.
   NavHost, with one ViewModel per data screen.
 - `app/src/main/assets/data/`: bundled JSON, copied from the website's
   `web/public/data/`.
+- `data/MeetingFiles.kt`: the Board's list of meetings, its schedule and each
+  meeting's votes. A screen shows the app's copy at once, then the website's when
+  the phone is online, as the iPhone app does. Load them through `AssetRepository`
+  and collect `meetingUpdates` to redraw.
 - `ui/screens/more/WebParityScreen.kt`: the catalog of every website page, in
   the website's nine topics and their colors (111 pages as of December 25,
   2026). A page opens in the browser.
@@ -49,8 +53,9 @@ node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/lib/site-m
 ```
 
 A cloud session has no Android SDK, so CI is the compiler there: push to a
-draft PR and read the checks. There are no unit tests yet, so
-`testDebugUnitTest` passes without testing anything.
+draft PR and read the checks. The unit tests are in `app/src/test`. Code that uses
+no Android class, such as `MeetingFiles.kt`, can be compiled and tested in a plain
+Kotlin project before pushing.
 
 ## Android install and build errors
 

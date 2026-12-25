@@ -35,13 +35,15 @@ import com.riverheadny.budget.data.models.SearchShard
 import com.riverheadny.budget.data.models.TaxBillData
 import com.riverheadny.budget.data.models.TaxCapData
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 /**
  * Loads the compact JSON data bundled from the web platform's own ETL output
  * (web/public/data, all files) out of assets/data, parsing lazily and caching
- * in memory since the app only reads this data — it never writes back to it.
+ * in memory since the app only reads this data — it never writes back to it. The Town Board's
+ * meetings change between releases, so those files also come from the website (MeetingFiles).
  */
 class AssetRepository(private val assets: AssetManager) {
     // explicitNulls = false covers keys the ETL omits entirely. It does NOT turn an explicit
@@ -60,8 +62,7 @@ class AssetRepository(private val assets: AssetManager) {
     private var payrollRecordsCache: PayrollRecordsFile? = null
     private var afrCache: AfrData? = null
     private var taxBillCache: TaxBillData? = null
-    private var meetingsIndexCache: MeetingsIndex? = null
-    private var meetingScheduleCache: MeetingSchedule? = null
+    private val meetingFiles = MeetingFiles(inApp = { readAsset("data/meetings/$it.json") })
     private var assessmentRollCache: AssessmentRollFile? = null
     private var officeTermsCache: OfficeTerms? = null
     private var searchIndexCache: SearchIndex? = null
@@ -70,7 +71,6 @@ class AssetRepository(private val assets: AssetManager) {
     private var buyoutCache: BuyoutAnalysis? = null
     private var retireeHealthCache: RetireeHealthComparison? = null
     private var projectedLinesCache: ProjectedLinesFile? = null
-    private val meetingDetailCache = mutableMapOf<String, MeetingDetail>()
     private var stagesCache: BudgetStagesFile? = null
     private var linesLoaded = false
     private var adoptedLinesCache: BudgetLinesFile? = null
@@ -244,16 +244,16 @@ class AssetRepository(private val assets: AssetManager) {
         bill.also { taxBillCache = it }
     }
 
-    suspend fun meetingsIndex(): MeetingsIndex = withContext(Dispatchers.IO) {
-        meetingsIndexCache ?: json.decodeFromString<MeetingsIndex>(readAsset("data/meetings/index.json"))
-            .also { meetingsIndexCache = it }
-    }
+    suspend fun meetingsIndex(): MeetingsIndex = meetingFiles.index()
 
     /** meetings/upcoming.json: the Board's adopted calendar and the meetings still to come. */
-    suspend fun meetingSchedule(): MeetingSchedule = withContext(Dispatchers.IO) {
-        meetingScheduleCache ?: json.decodeFromString<MeetingSchedule>(readAsset("data/meetings/upcoming.json"))
-            .also { meetingScheduleCache = it }
-    }
+    suspend fun meetingSchedule(): MeetingSchedule = meetingFiles.schedule()
+
+    /** Goes up when the website's list or schedule replaces the app's: collect it and read both again. */
+    val meetingUpdates: StateFlow<Int> get() = meetingFiles.updates
+
+    /** Reads the website's list and schedule when the phone is online. Never throws. */
+    suspend fun refreshMeetings() = meetingFiles.refresh()
 
     /** The 2026 assessment rolls' town-wide totals, for the home screen's typical home. */
     suspend fun assessmentRoll(): AssessmentRollFile = withContext(Dispatchers.IO) {
@@ -267,10 +267,10 @@ class AssetRepository(private val assets: AssetManager) {
             .also { officeTermsCache = it }
     }
 
-    suspend fun meetingDetail(slug: String): MeetingDetail = withContext(Dispatchers.IO) {
-        meetingDetailCache[slug] ?: json.decodeFromString<MeetingDetail>(readAsset("data/meetings/$slug.json"))
-            .also { meetingDetailCache[slug] = it }
-    }
+    suspend fun meetingDetail(slug: String): MeetingDetail = meetingFiles.meeting(slug)
+
+    /** Reads the website's copy of one meeting. False when it cannot, and the app's copy stays. */
+    suspend fun refreshMeetingDetail(slug: String): Boolean = meetingFiles.refreshMeeting(slug)
 
     suspend fun buyoutAnalysis(): BuyoutAnalysis = withContext(Dispatchers.IO) {
         buyoutCache ?: json.decodeFromString<BuyoutAnalysis>(readAsset("data/buyout-analysis.json"))
