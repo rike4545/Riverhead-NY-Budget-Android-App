@@ -23,7 +23,9 @@ to modern Android.
 - **Networking:** `com.squareup.okhttp3:okhttp` is already a dependency, used by
   the **live-fetch Council Scorecard** (`ScorecardRepository`) hitting NY Open
   Data Socrata endpoints on a background dispatcher with a `LoadState` pattern.
-  The `INTERNET` permission is declared. Everything else is offline/static.
+  The `INTERNET` permission is declared. `MeetingFiles` also
+  reads the website's meeting files, and falls back to the app's own. Everything
+  else is offline/static.
 - **Sibling platforms:** an iOS app and a Next.js web app in separate repos, kept
   at feature parity. Designs should be portable in spirit or explicitly
   platform-divergent for a stated reason.

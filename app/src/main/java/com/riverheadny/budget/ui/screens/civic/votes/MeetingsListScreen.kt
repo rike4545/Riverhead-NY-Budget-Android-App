@@ -1,6 +1,5 @@
 package com.riverheadny.budget.ui.screens.civic.votes
 
-import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,10 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -24,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.riverheadny.budget.data.models.MeetingSummary
+import com.riverheadny.budget.data.models.ScheduledMeeting
 import com.riverheadny.budget.data.models.riverheadToday
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.LoadStateView
@@ -31,17 +29,15 @@ import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.navigation.Routes
 import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.MutedText
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 @Composable
 fun MeetingsListScreen(navController: NavController, viewModel: MeetingsListViewModel = viewModel()) {
     val state by viewModel.state.collectAsState()
-    val context = LocalContext.current
+    val schedule by viewModel.schedule.collectAsState()
     // Filter to today-forward on-device so a passed meeting is never shown as "next." Today is
     // Riverhead's date, not the phone's: far enough east it is already tomorrow before a meeting starts.
-    val upcoming = remember { loadUpcoming(context).filter { it.date >= riverheadToday() } }
+    val upcoming = schedule?.meetings.orEmpty().filter { it.date >= riverheadToday() }
 
     PageColumn {
         HeroCard(
@@ -69,32 +65,6 @@ fun MeetingsListScreen(navController: NavController, viewModel: MeetingsListView
 
 // --- Upcoming meetings (forward-looking companion to the voting record) ---
 
-@Serializable
-private data class DocketItem(val seq: Int = 0, val number: String = "", val title: String = "")
-
-@Serializable
-private data class UpcomingMeeting(
-    val slug: String = "",
-    val date: String = "",
-    val startDateTime: String = "",
-    val type: String = "Town Board Meeting",
-    val agendaPublished: Boolean = false,
-    val docket: List<DocketItem> = emptyList(),
-    val hearings: List<String> = emptyList(),
-)
-
-@Serializable
-private data class UpcomingFile(val meetings: List<UpcomingMeeting> = emptyList())
-
-private val upcomingJson = Json { ignoreUnknownKeys = true }
-
-private fun loadUpcoming(context: Context): List<UpcomingMeeting> = try {
-    val text = context.assets.open("data/meetings/upcoming.json").bufferedReader().use { it.readText() }
-    upcomingJson.decodeFromString<UpcomingFile>(text).meetings
-} catch (e: Exception) {
-    emptyList()
-}
-
 // "2026-08-04T14:00:00Z" -> "Tuesday, August 4, 2026 · 2:00 PM" (clock time as written).
 // A date alone ("2026-08-04") gives the day without a time. The home screen uses it too.
 internal fun formatMeeting(iso: String): String {
@@ -114,7 +84,7 @@ internal fun formatMeeting(iso: String): String {
 }
 
 @Composable
-private fun UpcomingCard(meetings: List<UpcomingMeeting>) {
+private fun UpcomingCard(meetings: List<ScheduledMeeting>) {
     val next = meetings.first()
     val rest = meetings.drop(1)
     ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFF0FDF4))) {

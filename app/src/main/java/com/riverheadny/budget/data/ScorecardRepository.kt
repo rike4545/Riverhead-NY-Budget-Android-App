@@ -28,7 +28,8 @@ import java.time.temporal.ChronoUnit
 
 /**
  * Live campaign-finance fetch from NY State's Open Data (Socrata) Board of Elections dataset —
- * the one screen in this app that calls a live network API rather than reading bundled JSON.
+ * the one screen in this app that needs a connection. (MeetingFiles also reads the website's
+ * meeting files, but falls back to the app's own.)
  * Two datasets are used: 4j2b-6a2j (itemized contribution transactions — schedules A/B/C only,
  * this dataset has no loan rows for these filers) and e9ss-239a (per-filing aggregates, which is
  * where schedule I "Loans Received" and N "Outstanding Liabilities/Loans" actually live).

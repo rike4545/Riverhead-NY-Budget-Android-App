@@ -44,6 +44,7 @@ import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.BrandNavy
 import com.riverheadny.budget.ui.theme.CardSurface
 import com.riverheadny.budget.ui.theme.MutedText
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
@@ -249,9 +250,13 @@ private fun FundRow(name: String, amount: Double, color: Color) {
 internal fun TownHallCard(navController: NavController) {
     val repository = RiverheadApplication.instance.repository
     val loaded by produceState<Pair<MeetingSummary?, MeetingSchedule?>?>(initialValue = null) {
-        val latest = runCatching { repository.meetingsIndex().meetings.firstOrNull() }.getOrNull()
-        val schedule = runCatching { repository.meetingSchedule() }.getOrNull()
-        value = latest to schedule
+        launch { repository.refreshMeetings() }
+        // The app's own copies at once, then the website's when they arrive.
+        repository.meetingUpdates.collect {
+            val latest = runCatching { repository.meetingsIndex().meetings.firstOrNull() }.getOrNull()
+            val schedule = runCatching { repository.meetingSchedule() }.getOrNull()
+            value = latest to schedule
+        }
     }
     val (latest, schedule) = loaded ?: return
     if (latest == null && schedule == null) return
