@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.riverheadny.budget.data.models.MeetingSummary
+import com.riverheadny.budget.data.models.riverheadToday
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.LoadStateView
 import com.riverheadny.budget.ui.components.PageColumn
@@ -38,10 +39,9 @@ import java.time.LocalDate
 fun MeetingsListScreen(navController: NavController, viewModel: MeetingsListViewModel = viewModel()) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
-    // Filter to today-forward on-device so a passed meeting is never shown as "next."
-    val upcoming = remember {
-        loadUpcoming(context).filter { runCatching { LocalDate.parse(it.date) >= LocalDate.now() }.getOrDefault(true) }
-    }
+    // Filter to today-forward on-device so a passed meeting is never shown as "next." Today is
+    // Riverhead's date, not the phone's: far enough east it is already tomorrow before a meeting starts.
+    val upcoming = remember { loadUpcoming(context).filter { it.date >= riverheadToday() } }
 
     PageColumn {
         HeroCard(
