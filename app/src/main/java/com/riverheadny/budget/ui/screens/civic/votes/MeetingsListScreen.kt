@@ -147,7 +147,7 @@ private fun UpcomingCard(meetings: List<UpcomingMeeting>) {
                     Text(formatMeeting(m.startDateTime), color = Color(0xFF14532D), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Text("Schedule from the Town's CivicClerk portal. Times are as posted.", color = MutedText, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+            Text("Regular meeting dates are the ones the Board has set. Times are as posted.", color = MutedText, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }
