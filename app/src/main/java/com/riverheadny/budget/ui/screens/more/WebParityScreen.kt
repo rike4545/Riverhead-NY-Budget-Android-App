@@ -199,6 +199,7 @@ private val topics = listOf(
             WebParitySection("Jobs and benefits", listOf(
                 WebParityRoute("Town jobs and staffing", "/workforce-by-title/", "How many employees hold each job title and work in each department, 2022 to 2025."),
                 WebParityRoute("Organization chart", "/workforce-by-title/#organization", "How the Town is organized, from the offices residents elect to every department."),
+                WebParityRoute("Information and budget officers", "/information-and-budget-officers/", "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here."),
                 WebParityRoute("Fringe benefits", "/fringe-benefits/", "The yearly Town-paid allowance elected officials and a few managers get on top of salary."),
                 WebParityRoute("2026 retirement buyout", "/buyout/", "The 2026 retirement incentive: who was eligible, how many took it, and what it saves."),
             )),
