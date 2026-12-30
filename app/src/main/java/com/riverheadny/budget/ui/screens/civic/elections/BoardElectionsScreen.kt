@@ -61,7 +61,7 @@ private val members = listOf(
 
 private const val NOTE = "Vote counts are the winning candidate's own total, from the Suffolk County Board of Elections' final certified results (including the 2025 supervisor recount). The registered-voter denominator is the November 2025 figure; the 2023 winners are compared against it as an approximate reference. Percentages are the winner's votes divided by each denominator — not a turnout rate. The 2026 Supervisor figures are the County's unofficial count and are not certified."
 private const val SOURCES = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025/2026 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census."
-private const val PRIOR_NOTE = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g. Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
+private const val PRIOR_NOTE = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g., Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
 
 private data class ElectionCandidate(val name: String, val party: String, val votes: Int, val won: Boolean)
 private data class ElectionRace(val office: String, val seats: Int, val note: String?, val candidates: List<ElectionCandidate>)

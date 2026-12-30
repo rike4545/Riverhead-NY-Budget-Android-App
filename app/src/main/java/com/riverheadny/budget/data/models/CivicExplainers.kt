@@ -132,7 +132,7 @@ object SnowOverrun {
     )
 
     val questions: List<String> = listOf(
-        "What is the current year-to-date snow and ice spend vs budget?",
+        "What is the current year-to-date snow and ice spend vs. budget?",
         "What funding source is proposed for any overrun?",
         "Is this winter an outlier, or are snow assumptions consistently low?",
         "Should the adopted snow line be reset to a more realistic baseline next year?",

@@ -139,7 +139,7 @@ fun WorkforceByTitleScreen() {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            label = { Text("Search a title (e.g. Police Officer)") },
+            label = { Text("Search a title (e.g., Police Officer)") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )

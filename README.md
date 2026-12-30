@@ -60,7 +60,7 @@ record, the **Source Trail** (which document backs each number), retirement
 waivers, and links to the Town's own pages.
 
 ### The website's pages
-**All topics,** in the More tab, lists all 112 entries in the website's menu
+**All topics,** in the More tab, lists all 113 entries in the website's menu
 (December 30, 2026) under its nine topics and in its colors, with a search of their
 names and descriptions. A page opens on the website, where a page with an earlier
 year's dollars has a button to adjust them for inflation. *Search all records* opens the

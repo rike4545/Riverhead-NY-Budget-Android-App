@@ -61,7 +61,7 @@ private val officials = listOf(
     ),
     Official(
         name = "Denise Merrifield", office = "Councilwoman", party = "R", status = PensionStatus.Pension,
-        background = "Retired January 2, 2018 after about 30 years as a Suffolk County prosecutor — Assistant District Attorney, 11 years in the Homicide Bureau, and Deputy Bureau Chief of the Child Abuse & Domestic Violence Bureau. Now also an adjunct law professor.",
+        background = "Retired January 2, 2018, after about 30 years as a Suffolk County prosecutor — Assistant District Attorney, 11 years in the Homicide Bureau, and Deputy Bureau Chief of the Child Abuse & Domestic Violence Bureau. Now also an adjunct law professor.",
         pension = "As a 30-year county employee who retired January 2, 2018, she collects a New York State & Local Employees' Retirement System (ERS) pension. SeeThroughNY reported it at \$99,818 in 2025.",
         sources = "Rocky Point Rotary, “From Courtroom to Council: Denise Merrifield's Path to Leadership” · Committee to Elect Denise Merrifield — candidate biography · Empire Center, SeeThroughNY pension database.",
     ),

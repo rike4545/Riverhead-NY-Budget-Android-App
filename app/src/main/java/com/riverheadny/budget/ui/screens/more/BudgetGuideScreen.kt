@@ -95,7 +95,7 @@ private val concepts = listOf(
     Concept(
         "The tax cap, and what an override actually is",
         "New York limits how much a town can raise its levy each year — the lesser of 2% or inflation, with adjustments for tax-base growth and certain exclusions. The Board can legally exceed it, but only by adopting an override local law first, in public, with a 60% vote. One step is easy to miss: the Town's chief fiscal officer must file a tax-cap form with the State Comptroller BEFORE the budget is adopted, so the levy limit is on record with the State ahead of the vote.",
-        "Riverhead adopted override laws for the 2023, 2024, 2025 and 2026 budgets. For 2027 this app’s September model projected the levy about \$2.32M over a 2% line, but the budget adopted on November 17, 2026 raised the levy across all funds 1.79%, and no override law is in the record. The question returns with the 2028 budget.",
+        "Riverhead adopted override laws for the 2023, 2024, 2025 and 2026 budgets. For 2027 this app’s September model projected the levy about \$2.32M over a 2% line, but the budget adopted on November 17, 2026, raised the levy across all funds 1.79%, and no override law is in the record. The question returns with the 2028 budget.",
         "What would this budget look like under the cap, what does the override fund — and what levy limit did the Town file with the Comptroller before adoption night?",
         "General Municipal Law §3-c (enacted 2011, effective for fiscal years beginning 2012)",
     ),

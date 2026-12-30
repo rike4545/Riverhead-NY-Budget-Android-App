@@ -52,7 +52,7 @@ private val CANDIDATES = listOf(
                 "Keep a tight lid on Town spending.",
                 "Directly attacks the ~\$2.32M by which this app’s September model projected the 2027 levy over a 2% increase (the adopted levy came in under that line). The app already identifies ~\$2.1M in firm, individually-sourced recurring trims — so “hold the line” is not an empty slogan; the line items exist.",
                 "Most of the budget base is personnel and mandated costs (pension, debt service, insurance) a freeze can't touch. Real restraint means audits, held vacancies, and deferred equipment — each trading a dollar saved for a service or a delayed repair.",
-                "The two largest cost drivers — the PBA and SOA contracts — are now set through 2030: on November 17, 2026 the Board approved raises of 3.75% a year, plus \$500 in 2027, for both (Resolutions 2026-1020 and 2026-1021). A Supervisor can't trim those alone.",
+                "The two largest cost drivers — the PBA and SOA contracts — are now set through 2030: on November 17, 2026, the Board approved raises of 3.75% a year, plus \$500 in 2027, for both (Resolutions 2026-1020 and 2026-1021). A Supervisor can't trim those alone.",
             ),
             CBPlank(
                 "Grow new tax dollars through economic development instead of raising the levy.",

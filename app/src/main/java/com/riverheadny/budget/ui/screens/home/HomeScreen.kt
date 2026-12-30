@@ -105,7 +105,7 @@ private val goals = listOf(
 fun HomeScreen(navController: NavController) {
     PageColumn {
         HeroCard(
-            eyebrow = "Riverhead NY",
+            eyebrow = "Riverhead, NY",
             title = "Unofficial civic & budget companion",
             body = "Services, taxes, budget documents, and clear resident tools in one Android app.",
         )
