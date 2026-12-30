@@ -181,12 +181,12 @@ fun CampaignEthicsScreen() {
             BulletItem("The relationship is no longer something that can be brushed aside as a series of unrelated small donations.")
         }
 
-        InfoSectionCard("5. Recusal vs Disclosure") {
+        InfoSectionCard("5. Recusal vs. Disclosure") {
             ComparisonRow("Appointed Officials", "Must recuse from the matter once the conflict category is triggered.")
             ComparisonRow("Elected Officials", "May continue to participate, but the relationship must be disclosed as part of the public record.")
         }
 
-        InfoSectionCard("6. Allowed vs Prohibited") {
+        InfoSectionCard("6. Allowed vs. Prohibited") {
             Text("Still Allowed", fontWeight = FontWeight.Bold)
             BulletItem("Receiving lawful campaign contributions")
             BulletItem("Adding together smaller donations for threshold analysis")
@@ -198,7 +198,7 @@ fun CampaignEthicsScreen() {
             BulletItem("Concealing a relationship that must be disclosed")
         }
 
-        InfoSectionCard("7. Claim vs Code") {
+        InfoSectionCard("7. Claim vs. Code") {
             ClaimVsCodeRow(
                 "Claim", "$225 donation -> contract award = violation",
                 "Code", "Below $1,000 threshold; no automatic conflict category triggered",

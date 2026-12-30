@@ -51,7 +51,7 @@ fun ProcurementWatchScreen() {
                 "J. Petrocelli Riverhead Town Square LLC is the developer behind the proposed Town Square project on Town-owned land downtown. Here is what's publicly documented:",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            FactRow("Public hearing", "Held July 22, 2025 on the proposed land sale and project terms.")
+            FactRow("Public hearing", "Held July 22, 2025, on the proposed land sale and project terms.")
             FactRow("Land price", "$2.625 million for the Town-owned parcel.")
             FactRow("Original hotel concept", "April 2022: four storeys and 84 rooms as RiverheadLOCAL reported it (76 in the Master Developer Agreement's account), with 3,600 sq ft of museum space and a rooftop bar and pool. The 2025 agreement described 76 rooms plus 12 condo units.")
             FactRow("Approved hotel", "Five storeys, 94 rooms, no condos, museum or rooftop, approved unanimously by the Town Board on August 4, 2026 (resolution 2026-746).")

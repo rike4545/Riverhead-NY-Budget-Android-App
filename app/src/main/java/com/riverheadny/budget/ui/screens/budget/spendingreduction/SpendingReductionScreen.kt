@@ -253,7 +253,7 @@ fun SpendingReductionScreen() {
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
-                "PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026 the Board approved 2027–2030 stipulations for both, 3.75% a year plus \$500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA figures above are the September model’s placeholders, kept as they were.",
+                "PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026, the Board approved 2027–2030 stipulations for both, 3.75% a year plus \$500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA figures above are the September model’s placeholders, kept as they were.",
                 color = Color(0xFF334155),
                 style = MaterialTheme.typography.bodySmall,
             )

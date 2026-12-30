@@ -168,7 +168,7 @@ fun CommunityPreservationFundScreen() {
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Text(
-                    "On July 7, 2026 the Town Board voted unanimously (Resolution 2026-642, \"Budget Adjustment to Pay Down " +
+                    "On July 7, 2026, the Town Board voted unanimously (Resolution 2026-642, \"Budget Adjustment to Pay Down " +
                         "2018 Series B Bond Refunding\") to settle the remaining CPF preservation debt about five years early, using " +
                         "${currency(7_200_000.0)} of CPF fund balance plus about ${currency(92_000.0)} from the general fund.",
                     color = MutedText,
