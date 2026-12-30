@@ -68,7 +68,7 @@ fun DepartmentExpenseExplorerScreen() {
         HeroCard(
             eyebrow = "Budget",
             title = "Department Expense Explorer",
-            body = "Every budget function's total in the 2027 Adopted Budget, beside 2026. The payroll match (positions, salary base, share of the function that is payroll) is the 2026 payroll against the 2026 total, where the match is clean. Where it is not clean the app says so rather than showing a tidy number that would mislead.",
+            body = "Every budget function's total in the 2027 Adopted Budget, beside 2026, and what that comes to a day and a month: the year's total divided by 365 and by 12. The payroll match (positions, salary base, share of the function that is payroll) is the 2026 payroll against the 2026 total, where the match is clean. Where it is not clean the app says so rather than showing a tidy number that would mislead.",
         )
 
         OutlinedTextField(
@@ -136,6 +136,14 @@ private fun RecordCard(r: DepartmentBudgetRecord) {
                     "2027 adopted · ${if (change >= 0) "+" else "−"}${currency(kotlin.math.abs(change))} from 2026 (${currency(r.adoptedTotal)})",
                     style = MaterialTheme.typography.labelSmall,
                     color = MutedText,
+                )
+            }
+
+            r.perDay2027?.let { day ->
+                Text(
+                    "${currency(day)} a day · ${currency(r.perMonth2027 ?: 0.0)} a month, on average",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
 

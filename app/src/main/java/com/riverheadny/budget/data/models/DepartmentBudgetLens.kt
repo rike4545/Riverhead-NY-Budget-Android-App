@@ -36,6 +36,10 @@ data class DepartmentBudgetRecord(
     val adopted2027: Double? = null,
 ) {
     val change2027: Double? get() = adopted2027?.let { it - adoptedTotal }
+
+    /** The 2027 total spread evenly over the year, as on the website's department page: 365 days, 12 months. */
+    val perDay2027: Double? get() = adopted2027?.let { it / 365 }
+    val perMonth2027: Double? get() = adopted2027?.let { it / 12 }
     val id: String get() = "$fundCode-$budgetDepartment"
 
     val otherExpense: Double? get() = salaryBase?.let { adoptedTotal - it }

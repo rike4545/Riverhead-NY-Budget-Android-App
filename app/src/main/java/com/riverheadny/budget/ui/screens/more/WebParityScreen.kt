@@ -176,7 +176,7 @@ private val topics = listOf(
                 WebParityRoute("Budget changes the Board approved", "/budget-changes/", "Every budget change the Town Board has passed this year, by where the money came from."),
                 WebParityRoute("Budget reconciliation", "/budget-reconciliation/", "The 2026 adopted budget beside the amended budget, fund by fund, with the resolutions that may need a second look."),
                 WebParityRoute("Unusual spending patterns", "/outliers/", "Large budget swings from one year to the next that are worth a closer look."),
-                WebParityRoute("Department efficiency", "/department-efficiency/", "Departments compared on spending, growth and budget accuracy, with the lines a review would start from."),
+                WebParityRoute("Department efficiency", "/department-efficiency/", "What each department costs a day, a month and a year, and how they compare on spending, growth and budget accuracy."),
             )),
             WebParitySection("Contracts and lawyers", listOf(
                 WebParityRoute("Contracts and bids", "/contracts/", "Bid awards, extensions, purchases, change orders and service agreements, with the vendor and amount."),
