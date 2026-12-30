@@ -79,7 +79,7 @@ private val hubSections = listOf(
             RealDataShortcut("Tax Cap & Overrides", "The state 2% cap, and Riverhead's override history", Icons.Filled.Gavel, Routes.TAX_CAP),
             RealDataShortcut("Housing Affordability", "What \"affordable\" is defined as, against who actually needs it", Icons.Filled.AccountBalance, Routes.HOUSING_AFFORDABILITY),
             RealDataShortcut("Credit Rating", "Riverhead's Aa2, its Suffolk peers, and what actually moves it", Icons.Filled.AccountBalance, Routes.CREDIT_RATING),
-            RealDataShortcut("Department Expense Explorer", "Every budget function in the 2027 Adopted Budget, beside 2026 and matched to payroll", Icons.Filled.AccountBalance, Routes.DEPT_EXPENSE_EXPLORER),
+            RealDataShortcut("Department Expense Explorer", "What each budget function costs a year, a month and a day in the 2027 Adopted Budget, beside 2026 and matched to payroll", Icons.Filled.AccountBalance, Routes.DEPT_EXPENSE_EXPLORER),
     RealDataShortcut("Debt Savings", "The levers that reduce debt cost, and what each one trades away", Icons.Filled.AccountBalance, Routes.DEBT_SAVINGS),
         ),
     ),
