@@ -29,7 +29,7 @@ app follows for screens and tab names.
   the phone is online, as the iPhone app does. Load them through `AssetRepository`
   and collect `meetingUpdates` to redraw.
 - `ui/screens/more/WebParityScreen.kt`: the catalog of every website page, in
-  the website's nine topics and their colors (111 pages as of December 25,
+  the website's nine topics and their colors (112 pages as of December 30,
   2026). A page opens in the browser.
 - `scripts/verify-web-parity.mjs`: checks that catalog against the website's
   menu, `web/lib/site-menu.ts`. A missing or extra page fails; a different name

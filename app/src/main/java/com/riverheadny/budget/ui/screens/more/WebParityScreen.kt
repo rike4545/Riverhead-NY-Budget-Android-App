@@ -161,8 +161,11 @@ private val topics = listOf(
         "Spending", "spending", "Police, roads, contracts and checks", Icons.Filled.ShoppingCart,
         band = Color(0xFFFFEBE3), line = Color(0xFFF2CABB), mark = Color(0xFFB96746), ink = Color(0xFF753A22),
         sections = listOf(
-            WebParitySection("By service", listOf(
+            WebParitySection("The whole Town", listOf(
+                WebParityRoute("Spending by year", "/spending-by-year/", "What the Town spent each year since 2018, by service, by fund and by what it bought, before and after inflation."),
                 WebParityRoute("Spending by service", "/programs/", "The budget regrouped into the services the Town performs, with pension and health costs included."),
+            )),
+            WebParitySection("Police, ambulance and roads", listOf(
                 WebParityRoute("Police spending and crime", "/police-crime/", "What the Town budgets for police, beside the crime its department reports to the State."),
                 WebParityRoute("School resource officers", "/school-resource-officers/", "Who pays for the officers in Riverhead schools, and each way of paying that has been proposed."),
                 WebParityRoute("Ambulance funding", "/rvac-funding/", "The Ambulance District’s taxes, medical billing and contract with the volunteer ambulance corps."),
@@ -239,7 +242,7 @@ private val topics = listOf(
             WebParitySection("Elsewhere in Town", listOf(
                 WebParityRoute("EPCAL at Calverton", "/epcal/", "Where the failed sale of the Town’s Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
                 WebParityRoute("New Justice Court at 200 Howell", "/justice-court/", "The plan to turn the former Town Hall into the Justice Court, its \$6.5 million bond, and the grants that could help."),
-                WebParityRoute("The former armory and the YMCA", "/armory/", "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent."),
+                WebParityRoute("The former armory and the YMCA", "/armory/", "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, the State’s \$2 million grant for child care there, and the Town’s letter of intent."),
                 WebParityRoute("WoodSpring Suites rezoning", "/woodspring-hotel/", "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows."),
                 WebParityRoute("Roads that could flash flood", "/flash-flood-roads/", "The roads that flood in heavy rain, which of them run beside farms, and what it would cost to catch the water."),
             )),
