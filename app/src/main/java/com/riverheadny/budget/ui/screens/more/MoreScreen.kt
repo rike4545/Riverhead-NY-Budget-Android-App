@@ -117,7 +117,7 @@ private val financeLinks = listOf(
     ToolLink("Receiver of Taxes", "Payment windows, FAQs, and office info", Icons.Filled.Calculate, "https://www.townofriverheadny.gov/189/Receiver-of-Taxes"),
     ToolLink("Tax Rate Archive", "Official annual tax-rate PDFs, 2013-14 onward", Icons.Filled.Description, "https://www.townofriverheadny.gov/Archive.aspx?AMID=37"),
     ToolLink("OSC Financial Toolkit", "NYS Comptroller guidance for local-government fiscal health", Icons.Filled.AccountBalance, "https://www.osc.ny.gov/local-government/financial-toolkit"),
-    ToolLink("SeeThroughNY", "Public payroll, pensions, contracts, spending, benchmarks", Icons.Filled.Search, "https://www.seethroughny.net/"),
+    ToolLink("SeeThroughNY", "Public pay, pensions, contracts and spending; its town pay is partial", Icons.Filled.Search, "https://www.seethroughny.net/"),
 )
 
 private val newsLinks = listOf(

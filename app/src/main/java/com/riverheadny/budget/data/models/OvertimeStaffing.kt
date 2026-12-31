@@ -81,7 +81,7 @@ object OvertimeStaffing {
     /** Only rank Riverhead hires into externally; the rest are promotional. */
     const val ENTRY_RANK_TITLE = "Police Officer"
 
-    private fun titleReported(r: PayrollRecordRaw) = r.i?.contains("t") != true
+    private fun titleReported(r: PayrollRecordRaw) = !r.titleIsInferred
 
     fun rankTrends(records: List<PayrollRecordRaw>): List<RankTrend> {
         val buckets = LinkedHashMap<String, MutableList<PayrollRecordRaw>>()
