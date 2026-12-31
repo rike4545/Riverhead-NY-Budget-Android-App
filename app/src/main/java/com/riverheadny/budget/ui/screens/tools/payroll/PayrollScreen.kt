@@ -96,14 +96,16 @@ private fun YearCard(year: PayrollYearSummary) {
             if (expanded) {
                 Text("Top earners", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
                 year.topEarners.take(10).forEach { TopEarnerRow(it) }
-                if (year.year < OvertimeStaffing.TITLE_DATA_FROM) {
-                    Text(
-                        "The Town’s payroll report has no job titles for this year. These come from the Town Board’s own resolutions at the time.",
-                        color = MutedText,
-                        style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
+                Text(
+                    if (year.year < OvertimeStaffing.TITLE_DATA_FROM) {
+                        "The Town’s payroll report has no job titles for this year. These are the jobs held that year, from the Town Board’s own records. Two titles mean the person changed jobs during it."
+                    } else {
+                        "These are the jobs held that year. The payroll report gives the title on file when the Town made it, so the Town Board’s records come first. Two titles mean the person changed jobs during it."
+                    },
+                    color = MutedText,
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
             } else {
                 Text("Tap to see top earners", color = MutedText, style = MaterialTheme.typography.labelSmall)
             }

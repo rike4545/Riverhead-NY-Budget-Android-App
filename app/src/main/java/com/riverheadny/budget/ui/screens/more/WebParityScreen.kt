@@ -190,9 +190,9 @@ private val topics = listOf(
         band = Color(0xFFFEE9F2), line = Color(0xFFEFC7D9), mark = Color(0xFFB3628A), ink = Color(0xFF713654),
         sections = listOf(
             WebParitySection("Pay", listOf(
-                WebParityRoute("Employee pay and overtime", "/payroll/", "What employees were paid since 2018, the salaries the Board authorized, and the raises between them."),
+                WebParityRoute("Employee pay and overtime", "/payroll/", "What employees were paid since 2018 and the job each held that year, the salaries the Board authorized, and the raises between them."),
                 WebParityRoute("Top earners and overtime", "/top-earners/", "How many people the Town paid \$100,000 and \$200,000 or more, how Riverhead compares with Newsday’s 2025 count of Long Island’s towns and cities, and what makes up its police pay."),
-                WebParityRoute("Pay and inflation", "/pay-and-inflation/", "Every salary beside what the same job paid in 2019, in today’s dollars: which jobs buy less now, and whether the Town is saving money."),
+                WebParityRoute("Pay and inflation", "/pay-and-inflation/", "Whether raises for Town jobs have kept up with prices, and with raises at private companies, since 2019 and since 2009. Look up any salary."),
                 WebParityRoute("Management pay and benefits", "/management-compensation/", "Four appointed positions moved to fully employer-paid health premiums, and the 2026 raises that followed for two of them."),
                 WebParityRoute("Supervisor’s office pay compared", "/supervisor-office-pay/", "The 2026 salaries of the Supervisor’s office beside Southampton, Southold, Smithtown, Huntington and Brookhaven."),
             )),
@@ -202,6 +202,7 @@ private val topics = listOf(
                 WebParityRoute("2026 retirement buyout", "/buyout/", "The 2026 retirement incentive: who was eligible, how many took it, and what it saves."),
             )),
             WebParitySection("Jobs", listOf(
+                WebParityRoute("Titles and promotions", "/job-history/", "Who has held which Town job since 2009, with the day each began and the vote behind it."),
                 WebParityRoute("Town jobs and staffing", "/workforce-by-title/", "How many employees hold each job title and work in each department, 2022 to 2025."),
                 WebParityRoute("Organization chart", "/workforce-by-title/#organization", "How the Town is organized, from the offices residents elect to every department."),
                 WebParityRoute("Information and budget officers", "/information-and-budget-officers/", "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here."),
