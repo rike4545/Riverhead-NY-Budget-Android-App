@@ -48,7 +48,12 @@ data class PayrollRecordRaw(
     val y: Int,
     val n: String,
     val d: String? = null,
+    /** The job held that year. Two, joined by "; ", when the person changed jobs during it. */
     val t: String? = null,
+    /** The one of two jobs held longer that year, where [t] has two. */
+    val j: String? = null,
+    /** The payroll report's own title, where it is another job: it gives the one on file when the Town made the report. */
+    val x: String? = null,
     /**
      * Payroll file number. Stable per person and survives a name change — three
      * people in this dataset appear under two surnames — so it is the right
@@ -66,21 +71,24 @@ data class PayrollRecordRaw(
     /** Gross pay. */
     val g: Double = 0.0,
     /**
-     * Which of this row's descriptive fields the Town's export for the year
-     * leaves out: "d" department, "t" title, "c" pay class, "u" union.
+     * Which of this row's descriptive fields are not the payroll report's own:
+     * "d" department, "t" title, "c" pay class, "u" union.
      *
-     * The export only carries title, department and pay class from 2022 onward.
-     * Upper case ("T", "D") comes from a Town Board resolution of the year: the
-     * January salary list, or the one named in [q]. Lower case is carried from
-     * the same person's other years, where the record supports it, so a promotion
-     * is never written into an earlier year. Either way the field is flagged here
-     * so it can be shown as such, and excluded from any analysis that needs the
-     * export's own values.
+     * The report has no titles before 2022, and from 2022 it gives the title on
+     * file when it was made. Upper case ("T", "D") is from the Town Board's
+     * records of the year: the January salary list, the resolutions named in
+     * [q], or both ("L"). Lower case is carried from the same person's other
+     * years, where the record supports it, so a promotion is never written into
+     * an earlier year.
      */
     val i: String? = null,
-    /** The resolution a title comes from ("2018-522"), when it is not the January salary list. */
+    /** The resolutions a title comes from ("2018-522"), when it is not only the January salary list. */
     val q: String? = null,
 ) {
-    val titleIsInferred: Boolean get() = i?.contains("t", ignoreCase = true) == true
+    /** The one job to count this person under for the year. */
+    val job: String get() = (j ?: t)?.trim().orEmpty()
+
+    /** Carried from another year, so not known to be the job held in this one. */
+    val titleIsCarried: Boolean get() = i?.contains('t') == true
     val departmentIsInferred: Boolean get() = i?.contains("d", ignoreCase = true) == true
 }

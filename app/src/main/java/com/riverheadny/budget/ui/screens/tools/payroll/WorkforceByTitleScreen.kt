@@ -133,7 +133,7 @@ fun WorkforceByTitleScreen() {
         HeroCard(
             eyebrow = "People & Pay",
             title = "Workforce by Title",
-            body = "How many people hold each job title, and how each title's headcount has changed. Titles are available 2022 onward; seasonal roles (lifeguards, recreation aides) run high in summer.",
+            body = "How many people hold each job title, and how each title's headcount has changed. The Town’s payroll reports give titles from 2022; seasonal roles (lifeguards, recreation aides) run high in summer.",
         )
 
         OutlinedTextField(

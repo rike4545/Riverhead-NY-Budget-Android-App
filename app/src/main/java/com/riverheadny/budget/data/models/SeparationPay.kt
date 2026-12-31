@@ -71,14 +71,21 @@ object SeparationPay {
      * code doesn't make someone a different kind of person, and emitting both
      * produced two rows for what is really one group. Only "department head /
      * contractual" has no corresponding raw code, so it keeps its own bucket.
+     *
+     * Titles before 2022 are the Board's own words for the job ("Councilwoman",
+     * "Chair, Planning Board"); later ones can be the report's ("Town Tax
+     * Receiver", "Member of Planning Board"). Riverhead elects all of [ELECTED].
      */
+    private val ELECTED = Regex("^(?:(?:town )?supervisor|council(?:man|woman|person| member)|town (?:clerk|justice)|assessor|member of board of assessors|superintendent of highways|receiver of taxes|town tax receiver)\\b")
+    private val BOARD_SEAT = Regex("^(?:member|chair|vice chair)\\b")
+
     private fun groupOf(r: PayrollRecordRaw): String {
         val union = r.u?.trim().orEmpty()
         if (union.isNotEmpty()) return union
         val payClass = r.c?.trim()?.lowercase().orEmpty()
-        val title = r.t?.trim()?.lowercase().orEmpty()
-        if (payClass == "elected" || title == "town clerk" || title == "supervisor") return "ELE"
-        if (title.startsWith("member of")) return "APT"
+        val title = r.job.lowercase()
+        if (payClass == "elected" || ELECTED.containsMatchIn(title)) return "ELE"
+        if (BOARD_SEAT.containsMatchIn(title)) return "APT"
         if (payClass.contains("dept head") || payClass.contains("contractual")) return "~appointed"
         return "~unknown"
     }
