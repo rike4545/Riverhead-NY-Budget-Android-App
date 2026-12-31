@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
@@ -22,12 +25,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.riverheadny.budget.data.models.OvertimeStaffing
 import com.riverheadny.budget.data.models.PayrollYearSummary
 import com.riverheadny.budget.data.models.TopEarner
 import com.riverheadny.budget.ui.components.HeroCard
+import com.riverheadny.budget.ui.components.LinkCard
 import com.riverheadny.budget.ui.components.LoadStateView
 import com.riverheadny.budget.ui.components.MetricRow
 import com.riverheadny.budget.ui.components.PageColumn
+import com.riverheadny.budget.ui.components.SectionTitle
+import com.riverheadny.budget.ui.components.ToolLink
 import com.riverheadny.budget.ui.components.currency
 import com.riverheadny.budget.ui.theme.MutedText
 
@@ -39,14 +46,37 @@ fun PayrollScreen(viewModel: PayrollViewModel = viewModel()) {
         HeroCard(
             eyebrow = "Tools",
             title = "Payroll Explorer",
-            body = "Actual Town employee earnings, SeeThroughNY-style — real pay, not budgeted salary lines.",
+            body = "What the Town paid its employees each year, from its own payroll reports: real pay, not budgeted salary lines.",
         )
 
         LoadStateView(state) { summary ->
             val years = summary.yearSummaries.sortedByDescending { it.year }
             years.forEach { year -> YearCard(year) }
         }
+
+        SeeThroughNyNote()
     }
+}
+
+/** The same note as the website's /payroll/#seethroughny. Link only: no figure of SeeThroughNY's is copied. */
+@Composable
+private fun SeeThroughNyNote() {
+    SectionTitle("Another place to look up public pay")
+    ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("SeeThroughNY has only part of a town’s payroll", fontWeight = FontWeight.SemiBold)
+            Text(
+                "SeeThroughNY, run by the Empire Center, is a public search of government pay across New York. Its town figures come from the State retirement system, so they count only pay that goes toward a State pension. By its own notes, it leaves out anyone who retired during the year and retirees who came back to work. Most part-time and seasonal staff choose whether to join the retirement system, so some of them may be missing too. Its year runs from April through March.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Text(
+                "It helps when you want a year before 2018, another town or a school district. The records in this app come from the Town itself and are more complete.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+    LinkCard(ToolLink("Search town pay on SeeThroughNY", "Towns across New York, 2009 onward", Icons.Filled.Search, "https://www.seethroughny.net/payrolls/towns"))
+    LinkCard(ToolLink("SeeThroughNY’s notes on town pay", "Where its figures come from and who is left out", Icons.Filled.Description, "https://www.seethroughny.net/data-notes/municipal/"))
 }
 
 @Composable
@@ -66,6 +96,14 @@ private fun YearCard(year: PayrollYearSummary) {
             if (expanded) {
                 Text("Top earners", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
                 year.topEarners.take(10).forEach { TopEarnerRow(it) }
+                if (year.year < OvertimeStaffing.TITLE_DATA_FROM) {
+                    Text(
+                        "The Town’s payroll report has no job titles for this year. These come from the Town Board’s own resolutions at the time.",
+                        color = MutedText,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
             } else {
                 Text("Tap to see top earners", color = MutedText, style = MaterialTheme.typography.labelSmall)
             }
