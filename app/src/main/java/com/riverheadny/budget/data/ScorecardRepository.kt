@@ -275,11 +275,11 @@ class ScorecardRepository {
         val employeeByKey = mutableMapOf<String, Triple<String, String?, String?>>()
         val employeeYear = mutableMapOf<String, Int>()
         payrollRecords.forEach { rec ->
-            val key = payrollNameKey(rec.n) ?: return@forEach
+            val key = payrollNameKey(rec.person) ?: return@forEach
             val existingYear = employeeYear[key]
             if (existingYear == null || rec.y > existingYear) {
                 employeeYear[key] = rec.y
-                employeeByKey[key] = Triple(rec.n, rec.d?.ifBlank { null }, rec.t?.ifBlank { null })
+                employeeByKey[key] = Triple(rec.person, rec.d?.ifBlank { null }, rec.t?.ifBlank { null })
             }
         }
 

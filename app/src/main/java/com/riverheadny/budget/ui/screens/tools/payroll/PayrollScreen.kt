@@ -1,12 +1,15 @@
 package com.riverheadny.budget.ui.screens.tools.payroll
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -20,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -36,6 +40,7 @@ import com.riverheadny.budget.ui.components.PageColumn
 import com.riverheadny.budget.ui.components.SectionTitle
 import com.riverheadny.budget.ui.components.ToolLink
 import com.riverheadny.budget.ui.components.currency
+import com.riverheadny.budget.ui.theme.BrandBlue
 import com.riverheadny.budget.ui.theme.MutedText
 
 @Composable
@@ -49,13 +54,33 @@ fun PayrollScreen(viewModel: PayrollViewModel = viewModel()) {
             body = "What the Town paid its employees each year, from its own payroll reports: real pay, not budgeted salary lines.",
         )
 
+        LinkCard(ToolLink("What the Town paid each person", "Every employee’s totals by year, on the website. Choose “See details” there for their full Town service.", Icons.Filled.People, "$SITE/payroll/"))
+
         LoadStateView(state) { summary ->
             val years = summary.yearSummaries.sortedByDescending { it.year }
             years.forEach { year -> YearCard(year) }
         }
 
+        PrivacyNote()
         SeeThroughNyNote()
     }
+}
+
+private const val SITE = "https://rike4545.github.io/Riverhead-NY-Budget-Web-App"
+
+/** The website's /payroll/#privacy, in short. */
+@Composable
+private fun PrivacyNote() {
+    SectionTitle("What’s public, and what we leave out")
+    ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+            Text(
+                "New York’s Freedom of Information Law makes a public employee’s name, title and pay public. It also protects personal details. So we show what the Town paid first, and the rest when you choose “See details.” Home addresses, phone numbers, payroll file numbers and anything medical are left out.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+    LinkCard(ToolLink("What the law says", "And how to ask for a correction", Icons.Filled.Description, "$SITE/payroll/#privacy"))
 }
 
 /** The same note as the website's /payroll/#seethroughny. Link only: no figure of SeeThroughNY's is copied. */
@@ -113,15 +138,25 @@ private fun YearCard(year: PayrollYearSummary) {
     }
 }
 
+/** Someone's name and what the Town paid them that year. Their job and overtime open on request, as on the website. */
 @Composable
 private fun TopEarnerRow(earner: TopEarner) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(earner.name, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-            earner.title?.takeIf { it.isNotBlank() }?.let {
-                Text(it, style = MaterialTheme.typography.labelSmall, color = MutedText)
-            }
+    var open by remember(earner.name) { mutableStateOf(false) }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button) { open = !open }
+            .padding(vertical = 6.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(earner.name, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+            Text(currency(earner.gross), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
         }
-        Text(currency(earner.gross), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+        Text(if (open) "Hide details" else "See details", color = BrandBlue, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+        if (open) {
+            Text(earner.title?.takeIf { it.isNotBlank() } ?: "Job not on record", style = MaterialTheme.typography.bodySmall)
+            Text("Overtime: ${currency(earner.overtime)}", style = MaterialTheme.typography.bodySmall)
+        }
     }
 }

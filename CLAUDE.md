@@ -108,6 +108,9 @@ Kotlin project before pushing.
   overwrites them from the website, whose `shared-data/manifest.json` lists
   them. Other bundled data is copied by hand, so check it against the website's
   current file before trusting it.
+- A list of employees starts with a name and a total, and their job and kinds of pay open on request. The app holds no
+  payroll file number. Follow someone from year to year by `PayrollRecordRaw.person`, never by `n`: the reports write some
+  names two ways. `PayrollPrivacyTest` checks all three.
 - `usesCleartextTraffic` stays false: every link is https.
 - Commit messages and pull requests say what changed and why, in prose.
 

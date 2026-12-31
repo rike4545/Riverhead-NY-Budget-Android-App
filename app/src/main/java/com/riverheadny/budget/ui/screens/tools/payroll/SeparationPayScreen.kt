@@ -50,7 +50,7 @@ fun SeparationPayScreen(viewModel: SeparationPayViewModel = viewModel()) {
             ElevatedCard(colors = CardDefaults.elevatedCardColors()) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Where end-of-career money actually shows up", fontWeight = FontWeight.Bold, color = BrandNavy)
-                    Text(SeparationPay.OVERTIME_FINDING, style = MaterialTheme.typography.bodySmall, color = Color.DarkGray)
+                    Text(SeparationPay.overtimeFinding(s.endOfCareer), style = MaterialTheme.typography.bodySmall, color = Color.DarkGray)
                 }
             }
 

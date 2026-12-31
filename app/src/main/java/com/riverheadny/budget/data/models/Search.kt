@@ -100,11 +100,32 @@ sealed interface SearchTarget {
 }
 
 private val FUND_ROUTE = Regex("""^/funds/([A-Z0-9]+)/?$""")
+private const val SITE = "https://rike4545.github.io/Riverhead-NY-Budget-Web-App"
 
 fun SearchEntry.destination(): SearchTarget = when {
     target.startsWith("http") -> SearchTarget.External(target)
+    // One employee, or one department's: the app's payroll screen has the year's totals, and the website has each person.
+    target.startsWith("/payroll") && '?' in target -> SearchTarget.External(SITE + target)
     target.startsWith("/payroll") -> SearchTarget.Payroll
     target.startsWith("/meetings") -> SearchTarget.Meetings
     else -> FUND_ROUTE.find(target)?.groupValues?.get(1)
         ?.let { SearchTarget.Fund(it) } ?: SearchTarget.None
+}
+
+private val PAY_TOTAL = Regex("""^20\d\d (gross pay|authorized salary)$""")
+
+/**
+ * What a result says under a name. An employee's pay starts with the year's total. Their job, overtime or raise is there only
+ * when the search asked about it, as on the website, or when it is the only reason they were found. Every other record says
+ * all it has.
+ */
+fun SearchEntry.contextFor(query: String): String {
+    val q = query.trim().lowercase()
+    val parts = context.split(" · ")
+    val total = if (type == SearchKind.Payroll.key || type == SearchKind.Salary.key) parts.indexOfFirst { PAY_TOTAL.matches(it) } else -1
+    if (total < 0 || q.isEmpty()) return context
+    fun asked(side: List<String>) = if (q in side.joinToString(" · ").lowercase()) side else emptyList()
+    val shown = asked(parts.take(total)) + parts[total] + asked(parts.drop(total + 1))
+    val foundByName = q in name.lowercase() || q in parts[total]
+    return if (shown.size == 1 && !foundByName) context else shown.joinToString(" · ")
 }

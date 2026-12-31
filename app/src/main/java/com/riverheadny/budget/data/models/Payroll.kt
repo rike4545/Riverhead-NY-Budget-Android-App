@@ -54,12 +54,8 @@ data class PayrollRecordRaw(
     val j: String? = null,
     /** The payroll report's own title, where it is another job: it gives the one on file when the Town made the report. */
     val x: String? = null,
-    /**
-     * Payroll file number. Stable per person and survives a name change — three
-     * people in this dataset appear under two surnames — so it is the right
-     * identity key for anything that tracks someone across years.
-     */
-    val f: String? = null,
+    /** The person's later name, on a year whose report writes it another way: an earlier surname, or no middle initial. */
+    val w: String? = null,
     /** Pay class, e.g. "PBA 8-40". Names the bargaining unit in many cases. */
     val c: String? = null,
     /** Union / group code: PBA, SOA, CSE, NON, ELE, APT, CON. */
@@ -85,6 +81,12 @@ data class PayrollRecordRaw(
     /** The resolutions a title comes from ("2018-522"), when it is not only the January salary list. */
     val q: String? = null,
 ) {
+    /**
+     * Who the row is about, whichever way the year's report writes the name. Anything that follows someone from year to year
+     * goes by this, so a new surname isn't one person leaving and another being hired.
+     */
+    val person: String get() = w ?: n
+
     /** The one job to count this person under for the year. */
     val job: String get() = (j ?: t)?.trim().orEmpty()
 
