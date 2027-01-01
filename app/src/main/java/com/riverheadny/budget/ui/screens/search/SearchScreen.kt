@@ -42,6 +42,7 @@ import com.riverheadny.budget.data.LoadState
 import com.riverheadny.budget.data.models.SearchEntry
 import com.riverheadny.budget.data.models.SearchKind
 import com.riverheadny.budget.data.models.SearchTarget
+import com.riverheadny.budget.data.models.contextFor
 import com.riverheadny.budget.data.models.destination
 import com.riverheadny.budget.ui.components.HeroCard
 import com.riverheadny.budget.ui.components.PageColumn
@@ -145,7 +146,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = view
                             color = Color.DarkGray,
                         )
                     } else {
-                        results.hits.forEach { ResultCard(it, navController) }
+                        results.hits.forEach { ResultCard(it, query, navController) }
                     }
                 } else {
                     Text(
@@ -175,7 +176,7 @@ private fun resultSummary(total: Int, shown: Int, kind: SearchKind?): String {
 }
 
 @Composable
-private fun ResultCard(entry: SearchEntry, navController: NavController) {
+private fun ResultCard(entry: SearchEntry, query: String, navController: NavController) {
     val context = LocalContext.current
     val target = entry.destination()
     val external = target is SearchTarget.External
@@ -204,15 +205,16 @@ private fun ResultCard(entry: SearchEntry, navController: NavController) {
                 if (external) {
                     Icon(
                         Icons.Filled.OpenInNew,
-                        contentDescription = "Opens the document on the Town website",
+                        contentDescription = if (entry.target.startsWith("http")) "Opens the document on the Town website" else "Opens on the website",
                         tint = MutedText,
                         modifier = Modifier.width(16.dp),
                     )
                 }
             }
             Text(entry.name, fontWeight = FontWeight.SemiBold)
-            if (entry.context.isNotBlank()) {
-                Text(entry.context, color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
+            val line = entry.contextFor(query)
+            if (line.isNotBlank()) {
+                Text(line, color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
             }
             entry.value?.let {
                 Text(currency(it), fontWeight = FontWeight.Bold, color = BrandNavy)

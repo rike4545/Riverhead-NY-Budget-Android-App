@@ -38,7 +38,9 @@ Board member voted, or where a number came from. Links to Town services follow.
   arithmetic shown, lines that are budgeted too low or come and go, what changed
   from year to year, snow costs, and road spending per mile.
 - **Who works here:** payroll, job titles, overtime, separation pay, health
-  insurance buy-backs, police pay steps, and pay in other towns.
+  insurance buy-backs, police pay steps, and pay in other towns. A list of employees
+  starts with a name and a total. "See details" opens the rest, and each person's
+  years and full Town service are on the website.
 - **The 2027 model:** this app's own projection, spending cuts and simulator, made
   in September 2026, before the Board adopted the budget on November 17. Each
   screen sets the model beside what was adopted.
@@ -122,7 +124,8 @@ node scripts/verify-web-parity.mjs ../Riverhead-NY-Budget-Web-App/web/lib/site-m
 ```
 
 GitHub runs both on every pull request. The unit tests cover how the app reads the
-Board's meetings (`MeetingFilesTest.kt`).
+Board's meetings (`MeetingFilesTest.kt`) and what it holds and shows about Town
+employees (`PayrollPrivacyTest.kt`).
 
 ## How it is put together
 
